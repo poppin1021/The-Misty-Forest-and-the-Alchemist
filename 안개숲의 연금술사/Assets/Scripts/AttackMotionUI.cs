@@ -12,6 +12,7 @@ public class AttackMotionUI : MonoBehaviour
     [SerializeField] private float returnDuration = 0.18f;
 
     private RectTransform targetRect;
+    public bool IsPlaying { get; private set; }
 
     private void Awake()
     {
@@ -31,6 +32,7 @@ public class AttackMotionUI : MonoBehaviour
         Vector2 attackPosition =
             startPosition + Vector2.left * lungeDistance;
 
+        IsPlaying = true;
         try
         {
             yield return MoveTo(
@@ -46,6 +48,7 @@ public class AttackMotionUI : MonoBehaviour
         }
         finally
         {
+            IsPlaying = false;
             // 연출이 끝나거나 중단되면 원래 위치로 돌려놓는다.
             if (targetRect != null)
             {

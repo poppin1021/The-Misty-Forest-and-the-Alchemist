@@ -131,9 +131,12 @@ public class BagController : MonoBehaviour
     private TMP_Text playerBuffText;
     private CombatFeedbackUI combatFeedback;
     [SerializeField] private string battleAreaName = "안개숲 · 숲 입구";
-    private BattleHudUI battleHud;
-    private TurnBannerUI turnBanner;
+    [Header("Canvas의 상단 UI와 턴 연출")]
+    [SerializeField] private BattleHudUI battleHud;
+    [SerializeField] private TurnBannerUI turnBanner;
+    [SerializeField] private IngredientTooltipUI ingredientTooltip;
     private bool isTurnAnnouncing;
+    internal int EnemyTooltipRevision { get; private set; }
 
     // 1. 게임 초기화와 턴 진행
     private void Start()
@@ -341,6 +344,7 @@ public class BagController : MonoBehaviour
         float remainingDelay = Mathf.Max(0f, enemyAttackDelay - (Time.time - announcementStarted));
         if (remainingDelay > 0f) yield return new WaitForSeconds(remainingDelay);
         ApplyPoisonBeforeEnemyAction();
+        if (CheckBattleEnd()) yield break;
         if (enemyHP > 0)
         {
             if (battleHud != null) battleHud.ShowProgress("적이 공격합니다");
@@ -350,6 +354,7 @@ public class BagController : MonoBehaviour
                 EnemyTurn();
         }
 
+        if (CheckBattleEnd()) yield break;
         yield return new WaitForSeconds(enemyTurnEndDelay);
         enemyVulnerableTurns = Mathf.Max(0, enemyVulnerableTurns - 1);
         enemyBurnStacks = Mathf.Max(0, enemyBurnStacks - 1);
@@ -363,10 +368,9 @@ public class BagController : MonoBehaviour
     // 약화를 반영한 피해를 방어도로 먼저 막고, 남은 피해를 체력에 적용한다.
     private void EnemyTurn()
     {
-        int attackDamage = enemyAttackDamage;
+        int attackDamage = GetNextEnemyAttackDamage();
         if (enemyWeakTurns > 0)
         {
-            attackDamage = Mathf.FloorToInt(attackDamage * 0.75f);
             enemyWeakTurns--;
             ShowCombatFeedback(enemyTarget, "약화 적용", CombatFeedbackKind.Debuff);
         }
@@ -391,6 +395,7 @@ public class BagController : MonoBehaviour
         UpdatePlayerStatusUI();
         UpdateEnemyStatusUI();
         Debug.Log("적 공격! 방어한 피해: " + blockedDamage + ", 받은 피해: " + hpDamage);
+        CheckBattleEnd();
     }
 
     private bool CanPlayerAct()
@@ -754,7 +759,7 @@ public class BagController : MonoBehaviour
 
     public void ToggleBagPanel()
     {
-        if (isTurnAnnouncing || (battleHud != null && battleHud.IsPanelOpen)) return;
+        if (isBattleOver || isTurnAnnouncing || (battleHud != null && battleHud.IsPanelOpen)) return;
         bool shouldOpen = !bagPanel.activeSelf;
         bagPanel.SetActive(shouldOpen);
 
@@ -763,6 +768,21 @@ public class BagController : MonoBehaviour
             bagPanel.transform.SetAsLastSibling();
             RefreshBagUI();
         }
+    }
+
+    public bool TryCloseBattleMenu()
+    {
+        if (battleHud != null && battleHud.IsPanelOpen)
+        {
+            battleHud.ClosePanel();
+            return true;
+        }
+        if (bagPanel.activeSelf)
+        {
+            CloseBagPanel();
+            return true;
+        }
+        return false;
     }
 
     public void CloseBagPanel()
@@ -814,6 +834,7 @@ public class BagController : MonoBehaviour
     // 7. 재료 버튼과 전투 UI 갱신
     private void RefreshHandUI()
     {
+        if (ingredientTooltip != null) ingredientTooltip.Hide();
         ClearTokenButtons(handArea);
         ClearTokenButtons(cauldronArea);
 
@@ -871,6 +892,10 @@ public class BagController : MonoBehaviour
 
         Button button = newButton.GetComponent<Button>();
         button.interactable = CanPlayerAct();
+
+        IngredientTooltipTrigger hover = newButton.GetComponent<IngredientTooltipTrigger>();
+        if (hover == null) hover = newButton.AddComponent<IngredientTooltipTrigger>();
+        hover.Initialize(ingredientTooltip, token, this);
 
         return button;
     }
@@ -989,8 +1014,78 @@ public class BagController : MonoBehaviour
         }
     }
 
+    // 공격 예고와 실제 공격이 같은 약화 계산을 사용한다.
+    private int GetNextEnemyAttackDamage()
+    {
+        return enemyWeakTurns > 0
+            ? Mathf.FloorToInt(enemyAttackDamage * 0.75f) : enemyAttackDamage;
+    }
+
+    public string GetEnemyIntentTooltip()
+    {
+        int poisonDamage = PotionEffects.CalculatePoisonDamage(enemyPoisonStacks);
+        if (enemyHP > 0 && poisonDamage >= enemyHP)
+            return "적의 현재 체력 " + enemyHP + "\n행동 전 중독 피해 " + poisonDamage
+                + "\n\n중독으로 쓰러질 예정입니다.\n예상 공격 피해 0\n예상 체력 피해 0";
+
+        int attack = GetNextEnemyAttackDamage();
+        int blocked = Mathf.Min(playerArmor, attack);
+        StringBuilder text = new StringBuilder();
+        text.AppendLine("기본 공격력 " + enemyAttackDamage);
+        if (enemyWeakTurns > 0)
+        {
+            text.AppendLine("약화 적용 · 공격 피해 25% 감소");
+            text.AppendLine("남은 약화 " + enemyWeakTurns + "회");
+        }
+        text.AppendLine("예상 공격 피해 " + attack);
+        if (poisonDamage > 0) text.AppendLine("적 행동 전 중독 피해 " + poisonDamage);
+        text.AppendLine();
+        text.AppendLine("현재 방어도 " + playerArmor);
+        text.AppendLine("방어도로 막는 피해 " + blocked);
+        text.Append("예상 체력 피해 " + (attack - blocked));
+        return text.ToString();
+    }
+
+    public bool TryGetEnemyStatusTooltip(int line, out string title, out string description)
+    {
+        title = description = "";
+        if (line < 0) return false;
+        int index = 0;
+        if (enemyWeakTurns > 0 && index++ == line)
+        {
+            title = "약화";
+            description = "남은 공격 " + enemyWeakTurns + "회\n\n적의 공격 피해가 25% 감소합니다."
+                + "\n피해량의 소수점 이하는 버립니다.\n적이 공격할 때마다 남은 횟수가 1 감소합니다.";
+            return true;
+        }
+        if (enemyVulnerableTurns > 0 && index++ == line)
+        {
+            title = "취약";
+            description = "남은 기간 " + enemyVulnerableTurns + "턴\n\n적이 받는 직접 피해가 50% 증가합니다."
+                + "\n피해량의 소수점 이하는 올립니다.\n적 턴 종료 시 남은 기간이 1턴 감소합니다.";
+            return true;
+        }
+        if (enemyPoisonStacks > 0 && index++ == line)
+        {
+            title = "중독";
+            description = "현재 " + enemyPoisonStacks + "중첩\n\n적 행동 전에 피해 "
+                + PotionEffects.CalculatePoisonDamage(enemyPoisonStacks) + "을 줍니다."
+                + "\n발동 후 중첩이 1 감소합니다.";
+            return true;
+        }
+        if (enemyBurnStacks > 0 && index == line)
+        {
+            title = "화상";
+            description = "현재 " + enemyBurnStacks + "중첩\n\n직접 피해를 주는 물약이 적중할 때마다 추가 피해 "
+                + enemyBurnStacks + "을 줍니다.\n적 턴 종료 시 중첩이 1 감소합니다.";
+            return true;
+        }
+        return false;
+    }
+
     private void UpdateEnemyStatusUI()
     {
+        EnemyTooltipRevision++;
         if (enemyHP <= 0 || playerHP <= 0)
         {
             enemyIntentText.text = "";
@@ -998,8 +1093,7 @@ public class BagController : MonoBehaviour
             return;
         }
 
-        int nextAttack = enemyWeakTurns > 0
-            ? Mathf.FloorToInt(enemyAttackDamage * 0.75f) : enemyAttackDamage;
+        int nextAttack = GetNextEnemyAttackDamage();
         enemyIntentText.text = enemyPoisonStacks >= enemyHP
             ? "중독으로 쓰러질 예정" : "ATK " + nextAttack;
 
@@ -1014,6 +1108,7 @@ public class BagController : MonoBehaviour
     // 체력 숫자와 방어도 테두리를 함께 갱신한다.
     private void UpdatePlayerStatusUI()
     {
+        EnemyTooltipRevision++;
         if (battleHud != null)
             battleHud.SetPlayerStatus(playerHP, playerMaxHP, playerArmor, hasAfterheat);
         bool hasArmor = playerArmor > 0;
@@ -1262,6 +1357,21 @@ public class BagController : MonoBehaviour
         return true;
     }
 
+    public IEnumerator WaitForFinalCombatVisuals()
+    {
+        while (isPotionFlying
+            || (playerHitReaction != null && playerHitReaction.IsPlaying)
+            || (enemyHitReaction != null && enemyHitReaction.IsPlaying)
+            || (enemyAttackMotion != null && enemyAttackMotion.IsPlaying))
+            yield return null;
+    }
+
+    public Image GetDefeatedVisual(bool isVictory)
+    {
+        RectTransform target = isVictory ? enemyTarget : playerTarget;
+        return target != null ? target.GetComponent<Image>() : null;
+    }
+
     // 전투 종료를 한 번만 처리하고 결과 화면을 요청한다.
     private bool CheckBattleEnd()
     {
@@ -1407,12 +1517,16 @@ public class BagController : MonoBehaviour
     private void CreateAdditionalCombatUI()
     {
         Canvas rootCanvas = handArea.GetComponentInParent<Canvas>().rootCanvas;
+        if (ingredientTooltip == null)
+            ingredientTooltip = rootCanvas.GetComponentInChildren<IngredientTooltipUI>(true);
         tokenChoiceUI = TokenChoiceUI.Create(rootCanvas.transform, playerStatusText.font);
         combatFeedback = CombatFeedbackUI.Create(rootCanvas.transform, playerStatusText.font);
-        Sprite portrait = playerTarget != null ? playerTarget.GetComponent<Image>()?.sprite : null;
-        battleHud = BattleHudUI.Create(rootCanvas.transform, playerStatusText.font, portrait,
-            this, FindAnyObjectByType<PauseMenuController>(), battleAreaName);
-        turnBanner = TurnBannerUI.Create(rootCanvas.transform, playerStatusText.font, battleHud.TurnText);
+        if (battleHud == null) battleHud = rootCanvas.GetComponentInChildren<BattleHudUI>(true);
+        if (turnBanner == null) turnBanner = rootCanvas.GetComponentInChildren<TurnBannerUI>(true);
+        if (battleHud != null)
+            battleHud.Initialize(this, FindAnyObjectByType<PauseMenuController>(), battleAreaName);
+        if (turnBanner != null && battleHud != null)
+            turnBanner.Initialize(battleHud.TurnText);
 
         playerBuffText = Instantiate(playerStatusText, playerHPBar.transform);
         playerBuffText.name = "PlayerBuffText";

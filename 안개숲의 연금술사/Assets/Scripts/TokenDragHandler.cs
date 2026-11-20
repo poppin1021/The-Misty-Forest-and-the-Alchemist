@@ -53,6 +53,8 @@ public class TokenDragHandler : MonoBehaviour,
             return;
         }
 
+        GetComponent<IngredientTooltipTrigger>()?.HideForDrag();
+
         Canvas rootCanvas = GetComponentInParent<Canvas>().rootCanvas;
         canvasRect = rootCanvas.transform as RectTransform;
 
@@ -63,6 +65,8 @@ public class TokenDragHandler : MonoBehaviour,
         previewRect.SetAsLastSibling();
 
         dragPreview.GetComponent<TokenDragHandler>().enabled = false;
+        IngredientTooltipTrigger previewTooltip = dragPreview.GetComponent<IngredientTooltipTrigger>();
+        if (previewTooltip != null) previewTooltip.enabled = false;
         dragPreview.GetComponent<Button>().enabled = false;
         CanvasGroup previewGroup = dragPreview.GetComponent<CanvasGroup>();
         if (previewGroup == null)

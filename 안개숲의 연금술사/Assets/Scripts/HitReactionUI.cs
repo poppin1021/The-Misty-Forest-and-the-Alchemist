@@ -13,6 +13,8 @@ public class HitReactionUI : MonoBehaviour
     private RectTransform targetRect;
     private Coroutine hitRoutine;
 
+    public bool IsPlaying => hitRoutine != null;
+
     private Vector2 originalPosition;
     private Color originalColor;
 

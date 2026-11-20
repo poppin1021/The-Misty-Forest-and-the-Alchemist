@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -23,15 +24,41 @@ public class PauseMenuController : MonoBehaviour
 
     public void UseSettingsButton(Button button)
     {
-        if (pauseButton != null) pauseButton.gameObject.SetActive(false);
+        if (pauseButton != null && pauseButton != button)
+        {
+            pauseButton.onClick.RemoveListener(OpenPauseMenu);
+            pauseButton.gameObject.SetActive(false);
+        }
         pauseButton = button;
+        pauseButton.onClick.RemoveListener(OpenPauseMenu);
+        for (int i = 0; i < pauseButton.onClick.GetPersistentEventCount(); i++)
+        {
+            if (pauseButton.onClick.GetPersistentTarget(i) == this
+                && pauseButton.onClick.GetPersistentMethodName(i) == nameof(OpenPauseMenu)) return;
+        }
         pauseButton.onClick.AddListener(OpenPauseMenu);
     }
 
     private void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            HandleEscape();
+
         pauseButton.interactable =
             !isPaused && !isLeaving && bagController.CanPauseBattle();
+    }
+
+    // 열린 창을 먼저 닫고, 전투 화면에서는 일시정지를 전환한다.
+    private void HandleEscape()
+    {
+        if (isLeaving || SceneTransition.IsTransitioning) return;
+        if (isPaused)
+        {
+            ResumeGame();
+            return;
+        }
+        if (bagController.TryCloseBattleMenu()) return;
+        OpenPauseMenu();
     }
 
     public void OpenPauseMenu()

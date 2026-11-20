@@ -1,66 +1,40 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 상단의 현재 턴 표시와 턴 전환 때 나타나는 중앙 안내를 함께 관리한다.
+// Canvas에 배치한 턴 안내를 갱신하고, 편집한 위치를 기준으로 전환 연출을 재생한다.
 public class TurnBannerUI : MonoBehaviour
 {
-    [SerializeField] private float appearDuration = 0.16f;
-    [SerializeField] private float holdDuration = 0.45f;
-    [SerializeField] private float disappearDuration = 0.16f;
+    [Header("Canvas 연결")]
+    [SerializeField] private TMP_Text currentTurnText;
+    [SerializeField] private TMP_Text roundText;
+    [SerializeField] private TMP_Text ownerText;
+    [SerializeField] private CanvasGroup announcement;
+    [SerializeField] private RectTransform bannerRect;
+    [SerializeField] private Image topLine;
+    [SerializeField] private Image bottomLine;
 
-    private TMP_Text currentTurnText;
-    private TMP_Text roundText;
-    private TMP_Text ownerText;
-    private CanvasGroup announcement;
-    private RectTransform bannerRect;
-    private Image topLine;
-    private Image bottomLine;
+    [Header("턴별 색상")]
+    [SerializeField] private Color playerTurnColor = new Color32(143, 214, 255, 255);
+    [SerializeField] private Color enemyTurnColor = new Color32(255, 144, 124, 255);
+    [SerializeField] private Color battleEndedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+
+    [Header("전환 시간과 이동 거리")]
+    [SerializeField, Min(0f)] private float appearDuration = 0.16f;
+    [SerializeField, Min(0f)] private float holdDuration = 0.45f;
+    [SerializeField, Min(0f)] private float disappearDuration = 0.16f;
+    [SerializeField, Min(0f)] private float appearDistance = 110f;
+    [SerializeField, Min(0f)] private float disappearDistance = 80f;
+
+    private Vector2 restPosition;
     private int animationVersion;
 
-    public static TurnBannerUI Create(Transform parent, TMP_FontAsset font, TMP_Text currentTurn)
+    public void Initialize(TMP_Text currentTurn)
     {
-        GameObject root = new GameObject("TurnPresentation", typeof(RectTransform));
-        root.layer = parent.gameObject.layer;
-        root.transform.SetParent(parent, false);
-        Stretch(root.GetComponent<RectTransform>());
-        TurnBannerUI ui = root.AddComponent<TurnBannerUI>();
-        ui.currentTurnText = currentTurn;
-        ui.Build(font);
-        return ui;
-    }
-
-    private void Build(TMP_FontAsset font)
-    {
-        GameObject overlay = new GameObject("TurnAnnouncement", typeof(RectTransform), typeof(CanvasGroup));
-        overlay.layer = gameObject.layer;
-        overlay.transform.SetParent(transform, false);
-        Stretch(overlay.GetComponent<RectTransform>());
-        announcement = overlay.GetComponent<CanvasGroup>();
-        announcement.interactable = false;
-        announcement.alpha = 0f;
-        announcement.blocksRaycasts = false;
-
-        Image shade = Panel("TurnInputBlocker", overlay.transform, new Color(0f, 0f, 0f, 0.08f));
-        Stretch(shade.rectTransform);
-        shade.raycastTarget = true;
-        Image banner = Panel("TurnBanner", overlay.transform, new Color(0.05f, 0.08f, 0.12f, 0.92f));
-        bannerRect = banner.rectTransform;
-        bannerRect.anchorMin = new Vector2(0f, 0.5f);
-        bannerRect.anchorMax = new Vector2(1f, 0.5f);
-        bannerRect.anchoredPosition = new Vector2(0f, 70f);
-        bannerRect.sizeDelta = new Vector2(0f, 176f);
-
-        topLine = Panel("TopLine", banner.transform, Color.white);
-        SetLine(topLine.rectTransform, 1f);
-        bottomLine = Panel("BottomLine", banner.transform, Color.white);
-        SetLine(bottomLine.rectTransform, 0f);
-        roundText = Label("RoundNumber", banner.transform, font, 27f);
-        Center(roundText.rectTransform, 38f, new Vector2(1000f, 42f));
-        ownerText = Label("TurnOwner", banner.transform, font, 46f);
-        Center(ownerText.rectTransform, -20f, new Vector2(1100f, 74f));
-        overlay.SetActive(false);
+        currentTurnText = currentTurn;
+        restPosition = bannerRect.anchoredPosition;
+        HideAnnouncement();
     }
 
     public void SetCurrentTurn(int turnNumber, bool enemyTurn)
@@ -70,7 +44,7 @@ public class TurnBannerUI : MonoBehaviour
         currentTurnText.color = TurnColor(enemyTurn);
     }
 
-    // BagController가 기다릴 수 있는 코루틴으로 제공해 실제 행동과 순서를 맞춘다.
+    // 전투 코루틴이 안내가 끝날 때까지 기다린 뒤 다음 행동을 진행한다.
     public IEnumerator Play(int turnNumber, bool enemyTurn, bool continuing = false)
     {
         int version = ++animationVersion;
@@ -85,11 +59,11 @@ public class TurnBannerUI : MonoBehaviour
         announcement.blocksRaycasts = true;
         float direction = enemyTurn ? 1f : -1f;
 
-        yield return Fade(0f, 1f, direction * 110f, 0f, appearDuration, version);
+        yield return Fade(0f, 1f, direction * appearDistance, 0f, appearDuration, version);
         if (version != animationVersion) yield break;
         yield return new WaitForSeconds(Mathf.Max(0f, holdDuration));
         if (version != animationVersion) yield break;
-        yield return Fade(1f, 0f, 0f, -direction * 80f, disappearDuration, version);
+        yield return Fade(1f, 0f, 0f, -direction * disappearDistance, disappearDuration, version);
         if (version == animationVersion) HideAnnouncement();
     }
 
@@ -102,10 +76,15 @@ public class TurnBannerUI : MonoBehaviour
             elapsed += Time.deltaTime;
             float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
             announcement.alpha = Mathf.Lerp(from, to, progress);
-            bannerRect.anchoredPosition = new Vector2(Mathf.Lerp(startX, endX, progress), 70f);
+            bannerRect.anchoredPosition = restPosition
+                + new Vector2(Mathf.Lerp(startX, endX, progress), 0f);
             yield return null;
         }
-        if (version == animationVersion) announcement.alpha = to;
+        if (version == animationVersion)
+        {
+            announcement.alpha = to;
+            bannerRect.anchoredPosition = restPosition + new Vector2(endX, 0f);
+        }
     }
 
     public void SetBattleEnded()
@@ -113,68 +92,19 @@ public class TurnBannerUI : MonoBehaviour
         animationVersion++;
         HideAnnouncement();
         currentTurnText.text = "전투 종료";
-        currentTurnText.color = new Color(0.85f, 0.85f, 0.85f, 1f);
+        currentTurnText.color = battleEndedColor;
     }
 
     private void HideAnnouncement()
     {
         announcement.blocksRaycasts = false;
         announcement.alpha = 0f;
+        bannerRect.anchoredPosition = restPosition;
         announcement.gameObject.SetActive(false);
     }
 
-    private static Color TurnColor(bool enemyTurn)
+    private Color TurnColor(bool enemyTurn)
     {
-        return enemyTurn ? new Color32(255, 144, 124, 255) : new Color32(143, 214, 255, 255);
-    }
-
-    private static Image Panel(string name, Transform parent, Color color)
-    {
-        GameObject item = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        item.layer = parent.gameObject.layer;
-        item.transform.SetParent(parent, false);
-        Image image = item.GetComponent<Image>();
-        image.color = color;
-        image.raycastTarget = false;
-        return image;
-    }
-
-    private static TMP_Text Label(string name, Transform parent, TMP_FontAsset font, float size)
-    {
-        GameObject item = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
-        item.layer = parent.gameObject.layer;
-        item.transform.SetParent(parent, false);
-        TMP_Text text = item.GetComponent<TMP_Text>();
-        text.font = font;
-        text.fontSize = size;
-        text.fontStyle = FontStyles.Bold;
-        text.alignment = TextAlignmentOptions.Center;
-        text.color = new Color(0.92f, 0.94f, 0.97f, 1f);
-        text.raycastTarget = false;
-        return text;
-    }
-
-    private static void Stretch(RectTransform rect)
-    {
-        rect.anchorMin = Vector2.zero;
-        rect.anchorMax = Vector2.one;
-        rect.offsetMin = rect.offsetMax = Vector2.zero;
-    }
-
-    private static void Center(RectTransform rect, float y, Vector2 size)
-    {
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-        rect.pivot = new Vector2(0.5f, 0.5f);
-        rect.anchoredPosition = new Vector2(0f, y);
-        rect.sizeDelta = size;
-    }
-
-    private static void SetLine(RectTransform rect, float y)
-    {
-        rect.anchorMin = new Vector2(0f, y);
-        rect.anchorMax = new Vector2(1f, y);
-        rect.pivot = new Vector2(0.5f, y);
-        rect.anchoredPosition = Vector2.zero;
-        rect.sizeDelta = new Vector2(0f, 3f);
+        return enemyTurn ? enemyTurnColor : playerTurnColor;
     }
 }
