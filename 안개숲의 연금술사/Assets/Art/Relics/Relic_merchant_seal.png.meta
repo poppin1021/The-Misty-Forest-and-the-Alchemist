@@ -1,0 +1,1510 @@
+fileFormatVersion: 2
+guid: 7ddce52477ab870418289ec1f532ab58
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7148435020083034397
+    second: Relic_merchant_seal_0
+  - first:
+      213: 3143548204830670958
+    second: Relic_merchant_seal_1
+  - first:
+      213: -4193538385670058288
+    second: Relic_merchant_seal_2
+  - first:
+      213: -590250114034657413
+    second: Relic_merchant_seal_3
+  - first:
+      213: -5798291648856181200
+    second: Relic_merchant_seal_4
+  - first:
+      213: 3554996160776870913
+    second: Relic_merchant_seal_5
+  - first:
+      213: 596738592007249769
+    second: Relic_merchant_seal_6
+  - first:
+      213: 1777146621900792022
+    second: Relic_merchant_seal_7
+  - first:
+      213: 2818967919319145056
+    second: Relic_merchant_seal_8
+  - first:
+      213: 8047994450130633602
+    second: Relic_merchant_seal_9
+  - first:
+      213: -5535095545995320061
+    second: Relic_merchant_seal_10
+  - first:
+      213: -1028673806199569382
+    second: Relic_merchant_seal_11
+  - first:
+      213: 7174890558977042774
+    second: Relic_merchant_seal_12
+  - first:
+      213: -5270461970508553239
+    second: Relic_merchant_seal_13
+  - first:
+      213: 6342016302018278268
+    second: Relic_merchant_seal_14
+  - first:
+      213: 784772198818255642
+    second: Relic_merchant_seal_15
+  - first:
+      213: -8619975913672087986
+    second: Relic_merchant_seal_16
+  - first:
+      213: 3235027852670124841
+    second: Relic_merchant_seal_17
+  - first:
+      213: -4234972397890441087
+    second: Relic_merchant_seal_18
+  - first:
+      213: -6003055039113034689
+    second: Relic_merchant_seal_19
+  - first:
+      213: -1114255234721140688
+    second: Relic_merchant_seal_20
+  - first:
+      213: 3875214111620322712
+    second: Relic_merchant_seal_21
+  - first:
+      213: -6908901201275189945
+    second: Relic_merchant_seal_22
+  - first:
+      213: -7683642930595891184
+    second: Relic_merchant_seal_23
+  - first:
+      213: -9180522323575879162
+    second: Relic_merchant_seal_24
+  - first:
+      213: 3307305892407530438
+    second: Relic_merchant_seal_25
+  - first:
+      213: 5437623789403565676
+    second: Relic_merchant_seal_26
+  - first:
+      213: 5461883955423803470
+    second: Relic_merchant_seal_27
+  - first:
+      213: 2077573198901811698
+    second: Relic_merchant_seal_28
+  - first:
+      213: 919187004165560341
+    second: Relic_merchant_seal_29
+  - first:
+      213: -3803420588824446093
+    second: Relic_merchant_seal_30
+  - first:
+      213: 3825852266419520148
+    second: Relic_merchant_seal_31
+  - first:
+      213: -1580997854893655118
+    second: Relic_merchant_seal_32
+  - first:
+      213: -3106177579863958142
+    second: Relic_merchant_seal_33
+  - first:
+      213: -7307609415325474288
+    second: Relic_merchant_seal_34
+  - first:
+      213: 2279270537187526150
+    second: Relic_merchant_seal_35
+  - first:
+      213: -6096555286575545454
+    second: Relic_merchant_seal_36
+  - first:
+      213: -2846715452414344797
+    second: Relic_merchant_seal_37
+  - first:
+      213: -2046910799733978797
+    second: Relic_merchant_seal_38
+  - first:
+      213: -6862210258511385847
+    second: Relic_merchant_seal_39
+  - first:
+      213: 3201334806720608168
+    second: Relic_merchant_seal_40
+  - first:
+      213: 8420360017865210077
+    second: Relic_merchant_seal_41
+  - first:
+      213: -8827832914609208329
+    second: Relic_merchant_seal_42
+  - first:
+      213: 8837663106141633558
+    second: Relic_merchant_seal_43
+  - first:
+      213: 1236812977288228526
+    second: Relic_merchant_seal_44
+  - first:
+      213: -4483705018616430720
+    second: Relic_merchant_seal_45
+  - first:
+      213: -6962411416607096536
+    second: Relic_merchant_seal_46
+  - first:
+      213: -5023272028903257809
+    second: Relic_merchant_seal_47
+  - first:
+      213: -3282842482078400309
+    second: Relic_merchant_seal_48
+  - first:
+      213: 3583752814140107337
+    second: Relic_merchant_seal_49
+  - first:
+      213: -78570926373919798
+    second: Relic_merchant_seal_50
+  - first:
+      213: -6564344597116310417
+    second: Relic_merchant_seal_51
+  - first:
+      213: -6594761106610111381
+    second: Relic_merchant_seal_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Relic_merchant_seal_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1252
+        height: 1248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19f208d6c7543360800000000000000
+      internalID: 7148435020083034397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_1
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 1221
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e60cf33ef6020ab20800000000000000
+      internalID: 3143548204830670958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_2
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 1233
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0decb2a7e0f8dc5c0800000000000000
+      internalID: -4193538385670058288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_3
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1227
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77945806a20fc7f0800000000000000
+      internalID: -590250114034657413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 797
+        width: 132
+        height: 411
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03630dd4774588fa0800000000000000
+      internalID: -5798291648856181200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_5
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1197
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c9bfc4c22e55130800000000000000
+      internalID: 3554996160776870913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_6
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 1197
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fdb58769a084800800000000000000
+      internalID: 596738592007249769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_7
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 1165
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0ae28df61b9a810800000000000000
+      internalID: 1777146621900792022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_8
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 1164
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a5d38136cfe1720800000000000000
+      internalID: 2818967919319145056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_9
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1157
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2830a52ff4830bf60800000000000000
+      internalID: 8047994450130633602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_10
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1140
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3052a175de36f23b0800000000000000
+      internalID: -5535095545995320061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_11
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1148
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14c9b79f9a69b1f0800000000000000
+      internalID: -1028673806199569382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_12
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1132
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659612ef2f4529360800000000000000
+      internalID: 7174890558977042774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_13
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1132
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3e1ad03ce8bd6b0800000000000000
+      internalID: -5270461970508553239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_14
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 1116
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c733989a93e530850800000000000000
+      internalID: 6342016302018278268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_15
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 1111
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a131a2c282214ea00800000000000000
+      internalID: 784772198818255642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_16
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 1118
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46e62db391bf5880800000000000000
+      internalID: -8619975913672087986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_17
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 1110
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923c5ec21b025ec20800000000000000
+      internalID: 3235027852670124841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_18
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1099
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180f72eba0b5a35c0800000000000000
+      internalID: -4234972397890441087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_19
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 980
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f348c8a5f3dd0bca0800000000000000
+      internalID: -6003055039113034689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_20
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 933
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030b35184ce5980f0800000000000000
+      internalID: -1114255234721140688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_21
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 923
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895d5b7e3b687c530800000000000000
+      internalID: 3875214111620322712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_22
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 922
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74509bd56f6ae10a0800000000000000
+      internalID: -6908901201275189945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_23
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 921
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018f3ecd6773e5590800000000000000
+      internalID: -7683642930595891184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_24
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 883
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a47b2569b389080800000000000000
+      internalID: -9180522323575879162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_25
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 889
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3d180bf29e5ed20800000000000000
+      internalID: 3307305892407530438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_26
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 869
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6eec95d602567b40800000000000000
+      internalID: 5437623789403565676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 399
+        width: 73
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e48f077e4828ccb40800000000000000
+      internalID: 5461883955423803470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_28
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 379
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f91a6321d505dc10800000000000000
+      internalID: 2077573198901811698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 407
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5189171d5bb91cc00800000000000000
+      internalID: 919187004165560341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_30
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 618
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b36b73029873bc0800000000000000
+      internalID: -3803420588824446093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_31
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 343
+        width: 23
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4920f07bd58281530800000000000000
+      internalID: 3825852266419520148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_32
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 339
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbb864d3da2f0ae0800000000000000
+      internalID: -1580997854893655118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_33
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 345
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d1de6c2f3a4e4d0800000000000000
+      internalID: -3106177579863958142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_34
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 304
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 012a93244f7269a90800000000000000
+      internalID: -7307609415325474288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_35
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 298
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606831c3a7891af10800000000000000
+      internalID: 2279270537187526150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_36
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 262
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293822e844fa46ba0800000000000000
+      internalID: -6096555286575545454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_37
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 272
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a14a3ae06f6e78d0800000000000000
+      internalID: -2846715452414344797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_38
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 206
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35902fef879e793e0800000000000000
+      internalID: -2046910799733978797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_39
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 198
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90b236f902884c0a0800000000000000
+      internalID: -6862210258511385847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_40
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 180
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7fca99b0d6d6c20800000000000000
+      internalID: 3201334806720608168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_41
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 120
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8f1c1c2d02bd470800000000000000
+      internalID: 8420360017865210077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_42
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 118
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3873c6cbc3d7580800000000000000
+      internalID: -8827832914609208329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_43
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 95
+        width: 23
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cb52665cfa5aa70800000000000000
+      internalID: 8837663106141633558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_44
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 55
+        width: 25
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeabd499da0a2110800000000000000
+      internalID: 1236812977288228526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_45
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 85
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f3bbf8a0ea6c1c0800000000000000
+      internalID: -4483705018616430720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_46
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 17
+        width: 33
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821820d74bb806f90800000000000000
+      internalID: -6962411416607096536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_47
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 52
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29c01344b0c94ab0800000000000000
+      internalID: -5023272028903257809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_48
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 39
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0c722e7200172d0800000000000000
+      internalID: -3282842482078400309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_49
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 23
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94aa0a9623c0cb130800000000000000
+      internalID: 3583752814140107337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_50
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 31
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac32fc3a82cd8eef0800000000000000
+      internalID: -78570926373919798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_51
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 29
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ca0a94e53c6e4a0800000000000000
+      internalID: -6564344597116310417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_merchant_seal_52
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 0
+        width: 46
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c31fdc6b3ba74a0800000000000000
+      internalID: -6594761106610111381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Relic_merchant_seal_0: 7148435020083034397
+      Relic_merchant_seal_1: 3143548204830670958
+      Relic_merchant_seal_10: -5535095545995320061
+      Relic_merchant_seal_11: -1028673806199569382
+      Relic_merchant_seal_12: 7174890558977042774
+      Relic_merchant_seal_13: -5270461970508553239
+      Relic_merchant_seal_14: 6342016302018278268
+      Relic_merchant_seal_15: 784772198818255642
+      Relic_merchant_seal_16: -8619975913672087986
+      Relic_merchant_seal_17: 3235027852670124841
+      Relic_merchant_seal_18: -4234972397890441087
+      Relic_merchant_seal_19: -6003055039113034689
+      Relic_merchant_seal_2: -4193538385670058288
+      Relic_merchant_seal_20: -1114255234721140688
+      Relic_merchant_seal_21: 3875214111620322712
+      Relic_merchant_seal_22: -6908901201275189945
+      Relic_merchant_seal_23: -7683642930595891184
+      Relic_merchant_seal_24: -9180522323575879162
+      Relic_merchant_seal_25: 3307305892407530438
+      Relic_merchant_seal_26: 5437623789403565676
+      Relic_merchant_seal_27: 5461883955423803470
+      Relic_merchant_seal_28: 2077573198901811698
+      Relic_merchant_seal_29: 919187004165560341
+      Relic_merchant_seal_3: -590250114034657413
+      Relic_merchant_seal_30: -3803420588824446093
+      Relic_merchant_seal_31: 3825852266419520148
+      Relic_merchant_seal_32: -1580997854893655118
+      Relic_merchant_seal_33: -3106177579863958142
+      Relic_merchant_seal_34: -7307609415325474288
+      Relic_merchant_seal_35: 2279270537187526150
+      Relic_merchant_seal_36: -6096555286575545454
+      Relic_merchant_seal_37: -2846715452414344797
+      Relic_merchant_seal_38: -2046910799733978797
+      Relic_merchant_seal_39: -6862210258511385847
+      Relic_merchant_seal_4: -5798291648856181200
+      Relic_merchant_seal_40: 3201334806720608168
+      Relic_merchant_seal_41: 8420360017865210077
+      Relic_merchant_seal_42: -8827832914609208329
+      Relic_merchant_seal_43: 8837663106141633558
+      Relic_merchant_seal_44: 1236812977288228526
+      Relic_merchant_seal_45: -4483705018616430720
+      Relic_merchant_seal_46: -6962411416607096536
+      Relic_merchant_seal_47: -5023272028903257809
+      Relic_merchant_seal_48: -3282842482078400309
+      Relic_merchant_seal_49: 3583752814140107337
+      Relic_merchant_seal_5: 3554996160776870913
+      Relic_merchant_seal_50: -78570926373919798
+      Relic_merchant_seal_51: -6564344597116310417
+      Relic_merchant_seal_52: -6594761106610111381
+      Relic_merchant_seal_6: 596738592007249769
+      Relic_merchant_seal_7: 1777146621900792022
+      Relic_merchant_seal_8: 2818967919319145056
+      Relic_merchant_seal_9: 8047994450130633602
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

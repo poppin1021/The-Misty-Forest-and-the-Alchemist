@@ -1,0 +1,12 @@
+﻿안개숲의 연금술사 무료 효과음 출처
+
+제작자: Kenney
+라이선스: CC0 1.0 Universal. 원본 라이선스는 Licenses 폴더에 보관.
+
+Interface Sounds: https://kenney.nl/assets/interface-sounds
+Impact Sounds: https://kenney.nl/assets/impact-sounds
+RPG Audio: https://kenney.nl/assets/rpg-audio
+이용 안내: https://kenney.nl/support
+
+공식 무료 다운로드로 받은 원본 OGG 중 17개를 선택했습니다. 원본 음원은 변형하지 않았고 재생 음량과 작은 피치 변화는 Unity에서 조절합니다.
+게임의 전체 음량 설정을 따릅니다. GameAudioLibrary 에셋에서 용도별 클립, 음량, 연속 재생 간격을 수정할 수 있습니다.

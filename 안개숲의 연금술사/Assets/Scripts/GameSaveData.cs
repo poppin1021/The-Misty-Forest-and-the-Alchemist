@@ -1,35 +1,39 @@
-using System;
+ï»¿using System;
 
-// ½½·Ô ÇÏ³ª¿¡ ÀúÀåÇÒ °ÔÀÓ ÁøÇà Á¤º¸´Ù.
+// ìŠ¬ë¡¯ í•˜ë‚˜ì— ì €ì¥í•  ê²Œì„ ì§„í–‰ ì •ë³´ë‹¤.
 [Serializable]
 public class GameSaveData
 {
     public int saveVersion = 1;
     public string savedAt = "";
     public string sceneName = "Prologue";
-    // ½ºÅä¸®¸¦ ¿Ï·áÇÏ°Å³ª °Ç³Ê¶Ù¾ú´ÂÁö ÀúÀåÇÑ´Ù.
+    // ìŠ¤í† ë¦¬ë¥¼ ì™„ë£Œí•˜ê±°ë‚˜ ê±´ë„ˆë›°ì—ˆëŠ”ì§€ ì €ì¥í•œë‹¤.
     public bool hasSeenPrologue = false;
 
-    // ÇöÀç Å×½ºÆ® ÀüÅõ¿Í °°Àº ÃÊ±â ¼öÄ¡´Ù.
-    public int playerHP = 40;
+    // í˜„ì¬ í…ŒìŠ¤íŠ¸ ì „íˆ¬ì™€ ê°™ì€ ì´ˆê¸° ìˆ˜ì¹˜ë‹¤.
+    public int playerHP = 60;
     public int playerMaxHP = 60;
     public int battleNumber = 1;
+    public ForestRunData forestRun;
+    public bool runEnded;
+    public CombatState combatState;
+    public TutorialState tutorial;
 
-    // Ãâ¹ß Àü »óÁ¡ÀÇ ÄÚÀÎ°ú °¡°İ¡¤Àç°í¡¤Àå¹Ù±¸´Ï¸¦ º¸°üÇÑ´Ù.
+    // ì¶œë°œ ì „ ìƒì ì˜ ì½”ì¸ê³¼ ê°€ê²©Â·ì¬ê³ Â·ì¥ë°”êµ¬ë‹ˆë¥¼ ë³´ê´€í•œë‹¤.
     public int coins = PreparationMarket.StartingCoins;
     public PreparationShopData preparationShop;
 
     public string[] bagTokens =
 {
-    "È«µî¿­¸Å", "È«µî¿­¸Å", "È«µî¿­¸Å",
-    "°©°¢ÀÙ", "°©°¢ÀÙ",
-    "»õ»ì²É", "»õ»ì²É",
-    "½Ãµê¹ö¼¸",
-    "¹Ù¶÷¾¾¾Ñ",
-    "Á¹À½³ª¹æ ³¯°³°¡·ç"
+    "í™ë“±ì—´ë§¤", "í™ë“±ì—´ë§¤", "í™ë“±ì—´ë§¤",
+    "ê°‘ê°ì", "ê°‘ê°ì",
+    "ìƒˆì‚´ê½ƒ", "ìƒˆì‚´ê½ƒ",
+    "ì‹œë“¦ë²„ì„¯",
+    "ë°”ëŒì”¨ì•—",
+    "ì¡¸ìŒë‚˜ë°© ë‚ ê°œê°€ë£¨"
 };
 
-    // ÀüÅõ Áß ÀúÀåÀÎÁö ±¸ºĞÇÑ´Ù. ±âÁ¸ ÀúÀå ÆÄÀÏÀº false·Î Ã³¸®ÇÑ´Ù.
+    // ì „íˆ¬ ì¤‘ ì €ì¥ì¸ì§€ êµ¬ë¶„í•œë‹¤. ê¸°ì¡´ ì €ì¥ íŒŒì¼ì€ falseë¡œ ì²˜ë¦¬í•œë‹¤.
     public bool hasBattleState = false;
 
     public int turnNumber = 1;
@@ -37,8 +41,8 @@ public class GameSaveData
 
     public int playerArmor = 0;
 
-    public int enemyHP = 30;
-    public int enemyMaxHP = 30;
+    public int enemyHP = 33;
+    public int enemyMaxHP = 33;
     public int enemyAttackDamage = 8;
     public int enemyWeakTurns = 0;
     public int enemyVulnerableTurns = 0;
@@ -46,7 +50,7 @@ public class GameSaveData
     public int enemyBurnStacks = 0;
     public bool hasAfterheat = false;
 
-    // ÇöÀç ÅÏ¿¡ ³²¾Æ ÀÖ´Â Àç·á¿Í ¿¹¾àµÈ ¹°¾à È¿°ú
+    // í˜„ì¬ í„´ì— ë‚¨ì•„ ìˆëŠ” ì¬ë£Œì™€ ì˜ˆì•½ëœ ë¬¼ì•½ íš¨ê³¼
     public string[] remainingTokens = new string[0];
     public string[] handTokens = new string[0];
     public string[] cauldronTokens = new string[0];

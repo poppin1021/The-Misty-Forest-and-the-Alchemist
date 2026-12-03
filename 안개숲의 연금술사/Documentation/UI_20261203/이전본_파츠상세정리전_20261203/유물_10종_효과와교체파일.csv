@@ -1,0 +1,11 @@
+﻿ID,이름,현재 효과,교체 파일,원본 px
+R01,불씨석 부적,공격 물약의 직접 피해 +2,Relic_ember_charm.png,256×256
+R02,나무껍질 브로치,방어 물약의 방어도 +3,Relic_bark_brooch.png,256×256
+R03,이슬 보관병,회복 물약의 회복량 +3,Relic_dew_vial.png,256×256
+R04,나방 등불,전투 시작 시 방어도 6,Relic_moth_lantern.png,256×256
+R05,떠돌이의 인장,전투 승리 시 코인 6 추가,Relic_merchant_seal.png,256×256
+R06,이끼 심장석,획득 시 최대 체력과 현재 체력 +8,Relic_moss_heart.png,256×256
+R07,약초 찻잔,전투 승리 시 체력 4 회복,Relic_herbal_cup.png,256×256
+R08,야영지의 불씨,휴식 회복량 +6,Relic_camp_twig.png,256×256
+R09,유리 모래시계,매 전투 첫 제조 시 재료 1개 추가 추출,Relic_glass_hourglass.png,256×256
+R10,연금술사의 나무 숟가락,한 전투에서 3회 제조마다 방어도 3,Relic_alchemy_spoon.png,256×256

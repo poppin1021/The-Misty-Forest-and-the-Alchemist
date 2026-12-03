@@ -72,7 +72,7 @@ public static class PotionEffects
                 + (potion.chooseOneDraw ? " (그중 1개 직접 선택)" : ""));
         if (potion.weakTurns > 0) lines.Add("약화 " + potion.weakTurns + "회: 적 공격력 25% 감소");
         if (potion.vulnerableTurns > 0) lines.Add("취약 " + potion.vulnerableTurns + "턴: 직접 피해 50% 증가");
-        if (potion.poisonStacks > 0) lines.Add("중독 " + potion.poisonStacks + ": 적 행동 전 피해, 이후 1 감소");
+        if (potion.poisonStacks > 0) lines.Add("중독 " + potion.poisonStacks + ": 적 행동 전 고정 피해, " + (potion.poisonTurns > 0 ? potion.poisonTurns : 3) + "턴 유지 · 재부여 시 기간 갱신");
         if (potion.burnStacks > 0) lines.Add("화상 " + potion.burnStacks + ": 직접 공격에 추가 피해, 적 턴 종료 시 1 감소");
         if (potion.healthCost > 0) lines.Add("체력 " + potion.healthCost + " 소모 (방어도 무시)");
         if (potion.repeatNextTurn)

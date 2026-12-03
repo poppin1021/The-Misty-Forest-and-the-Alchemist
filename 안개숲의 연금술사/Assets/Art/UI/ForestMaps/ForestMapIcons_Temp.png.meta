@@ -1,0 +1,433 @@
+fileFormatVersion: 2
+guid: 5ff302107644c71428d5ec335c636758
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8733259613781598616
+    second: ForestMapIcons_Temp_0
+  - first:
+      213: -5286518137450050002
+    second: ForestMapIcons_Temp_1
+  - first:
+      213: -6665434694517920719
+    second: ForestMapIcons_Temp_2
+  - first:
+      213: -4535927890819029850
+    second: ForestMapIcons_Temp_3
+  - first:
+      213: 3717548452156170744
+    second: ForestMapIcons_Temp_4
+  - first:
+      213: -1293428157301825621
+    second: ForestMapIcons_Temp_5
+  - first:
+      213: -5457663120879390599
+    second: ForestMapIcons_Temp_6
+  - first:
+      213: -1831020473335528044
+    second: ForestMapIcons_Temp_7
+  - first:
+      213: -3436083950978804328
+    second: ForestMapIcons_Temp_8
+  - first:
+      213: -8772621183971549656
+    second: ForestMapIcons_Temp_9
+  - first:
+      213: -7042593237281697636
+    second: ForestMapIcons_Temp_10
+  - first:
+      213: -4908045753727773162
+    second: ForestMapIcons_Temp_11
+  - first:
+      213: 1144612693737457708
+    second: ForestMapIcons_Temp_12
+  - first:
+      213: 3129959154924804286
+    second: ForestMapIcons_Temp_13
+  - first:
+      213: 4416062312163137164
+    second: ForestMapIcons_Temp_14
+  - first:
+      213: -5705344062467153712
+    second: ForestMapIcons_Temp_15
+  - first:
+      213: 6051056691951213035
+    second: ForestMapIcons_Temp_16
+  - first:
+      213: 544738572172964896
+    second: ForestMapIcons_Temp_17
+  - first:
+      213: -3694751796730293985
+    second: ForestMapIcons_Temp_18
+  - first:
+      213: -6651272577310413401
+    second: ForestMapIcons_Temp_19
+  - first:
+      213: -7870494404384417567
+    second: ForestMapIcons_Temp_20
+  - first:
+      213: -8331304314067361103
+    second: ForestMapIcons_Temp_21
+  - first:
+      213: -3339798582799861851
+    second: ForestMapIcons_Temp_22
+  - first:
+      213: -2660227965190958768
+    second: ForestMapIcons_Temp_23
+  - first:
+      213: 3055983879319744975
+    second: ForestMapIcons_Temp_24
+  - first:
+      213: -6284803506239195843
+    second: ForestMapIcons_Temp_25
+  - first:
+      213: -2724028510515818342
+    second: ForestMapIcons_Temp_26
+  - first:
+      213: 6473487700432163495
+    second: ForestMapIcons_Temp_27
+  - first:
+      213: 6140244225957937799
+    second: ForestMapIcons_Temp_28
+  - first:
+      213: 593030786434118959
+    second: ForestMapIcons_Temp_29
+  - first:
+      213: 6505462787132165046
+    second: ForestMapIcons_Temp_30
+  - first:
+      213: -2684368546738488274
+    second: ForestMapIcons_Temp_31
+  - first:
+      213: -3513363772137043958
+    second: ForestMapIcons_Temp_32
+  - first:
+      213: -3035753751106566277
+    second: ForestMapIcons_Temp_33
+  - first:
+      213: -7311232907304488142
+    second: ForestMapIcons_Temp_34
+  - first:
+      213: 7030568747232210476
+    second: ForestMapIcons_Temp_35
+  - first:
+      213: -8993364624455875459
+    second: ForestMapIcons_Temp_36
+  - first:
+      213: 6468228733384546309
+    second: ForestMapIcons_Temp_37
+  - first:
+      213: -2701013173177531067
+    second: ForestMapIcons_Temp_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: battle
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 491
+        width: 337
+        height: 344
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 722cbc002c6e20b47b704f583f22a065
+      internalID: -471951655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: elite
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 482
+        width: 360
+        height: 344
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96194500c520f914bbe050426631e56b
+      internalID: -1448798960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: forage
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 480
+        width: 350
+        height: 365
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1faf13f76d25adf479493cb51ab23be8
+      internalID: 367034297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: event
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 464
+        width: 342
+        height: 390
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee17039abb282743a43f021191be1e4
+      internalID: 533177315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: merchant
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 42
+        width: 362
+        height: 342
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11567fbf5b0f9a449b71116d57a700f3
+      internalID: -538171832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rest
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 43
+        width: 309
+        height: 353
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2bf0839619fd4343b898531d82ccac2
+      internalID: 320969171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: boss
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 13
+        width: 378
+        height: 398
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e9629b43b5a2724597eb54ed1db13a1
+      internalID: -1350731862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unknown
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 84
+        width: 373
+        height: 273
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0482ff12b5eac4b41a8906b769720287
+      internalID: 839936752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5c6ef6e3828640f468d8929100392c86
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      battle: -471951655
+      boss: -1350731862
+      elite: -1448798960
+      event: 533177315
+      forage: 367034297
+      merchant: -538171832
+      rest: 320969171
+      unknown: 839936752
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

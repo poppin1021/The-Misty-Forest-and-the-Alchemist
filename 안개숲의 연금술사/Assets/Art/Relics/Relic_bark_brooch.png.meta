@@ -1,0 +1,5384 @@
+fileFormatVersion: 2
+guid: 82fed822b4a09e24ebde275cc9b2e9a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 10300428919760797
+    second: Relic_bark_brooch_0
+  - first:
+      213: -1129078685935019523
+    second: Relic_bark_brooch_1
+  - first:
+      213: -8933492241923387449
+    second: Relic_bark_brooch_2
+  - first:
+      213: -8452499951098972231
+    second: Relic_bark_brooch_3
+  - first:
+      213: 4915069524340473739
+    second: Relic_bark_brooch_4
+  - first:
+      213: -4446531534495054171
+    second: Relic_bark_brooch_5
+  - first:
+      213: 6541616090566135820
+    second: Relic_bark_brooch_6
+  - first:
+      213: 4018910650881596318
+    second: Relic_bark_brooch_7
+  - first:
+      213: 4692412105249501230
+    second: Relic_bark_brooch_8
+  - first:
+      213: 6024237796895104592
+    second: Relic_bark_brooch_9
+  - first:
+      213: -6060156165138222215
+    second: Relic_bark_brooch_10
+  - first:
+      213: -4700706984137541882
+    second: Relic_bark_brooch_11
+  - first:
+      213: -3192726758278915600
+    second: Relic_bark_brooch_12
+  - first:
+      213: 677826215240846367
+    second: Relic_bark_brooch_13
+  - first:
+      213: -6933644125955467101
+    second: Relic_bark_brooch_14
+  - first:
+      213: 277194491138781475
+    second: Relic_bark_brooch_15
+  - first:
+      213: -5025162963814985504
+    second: Relic_bark_brooch_16
+  - first:
+      213: 3746866441394141224
+    second: Relic_bark_brooch_17
+  - first:
+      213: 4877451565825921860
+    second: Relic_bark_brooch_18
+  - first:
+      213: 6124306681966458505
+    second: Relic_bark_brooch_19
+  - first:
+      213: -569895330031559241
+    second: Relic_bark_brooch_20
+  - first:
+      213: 4468070927519115030
+    second: Relic_bark_brooch_21
+  - first:
+      213: -6966937759693836454
+    second: Relic_bark_brooch_22
+  - first:
+      213: -9195348015859393723
+    second: Relic_bark_brooch_23
+  - first:
+      213: 4069633312532791098
+    second: Relic_bark_brooch_24
+  - first:
+      213: 2568839638471932825
+    second: Relic_bark_brooch_25
+  - first:
+      213: 1166836808278689575
+    second: Relic_bark_brooch_26
+  - first:
+      213: 7294449168928980960
+    second: Relic_bark_brooch_27
+  - first:
+      213: -718380616127178915
+    second: Relic_bark_brooch_28
+  - first:
+      213: 9142503904156705627
+    second: Relic_bark_brooch_29
+  - first:
+      213: -8554207436756175727
+    second: Relic_bark_brooch_30
+  - first:
+      213: -8731634240709635491
+    second: Relic_bark_brooch_31
+  - first:
+      213: -2738652906661286393
+    second: Relic_bark_brooch_32
+  - first:
+      213: 2888388721228364373
+    second: Relic_bark_brooch_33
+  - first:
+      213: -4968880587664694844
+    second: Relic_bark_brooch_34
+  - first:
+      213: -4164150766722184572
+    second: Relic_bark_brooch_35
+  - first:
+      213: -9185322725738921145
+    second: Relic_bark_brooch_36
+  - first:
+      213: -8104210952197222289
+    second: Relic_bark_brooch_37
+  - first:
+      213: -5821396103127885255
+    second: Relic_bark_brooch_38
+  - first:
+      213: 7877097609805298202
+    second: Relic_bark_brooch_39
+  - first:
+      213: -2859006120141040402
+    second: Relic_bark_brooch_40
+  - first:
+      213: 5210603423086578933
+    second: Relic_bark_brooch_41
+  - first:
+      213: -3752840212877117456
+    second: Relic_bark_brooch_42
+  - first:
+      213: 1982407007985521357
+    second: Relic_bark_brooch_43
+  - first:
+      213: -1926007135602219158
+    second: Relic_bark_brooch_44
+  - first:
+      213: -6809288000553355709
+    second: Relic_bark_brooch_45
+  - first:
+      213: 9202525687515168268
+    second: Relic_bark_brooch_46
+  - first:
+      213: -545325812084299611
+    second: Relic_bark_brooch_47
+  - first:
+      213: 7337552966806730659
+    second: Relic_bark_brooch_48
+  - first:
+      213: 6195701075340741908
+    second: Relic_bark_brooch_49
+  - first:
+      213: -5482394499529455512
+    second: Relic_bark_brooch_50
+  - first:
+      213: 8347831137254687475
+    second: Relic_bark_brooch_51
+  - first:
+      213: -6900507181023827401
+    second: Relic_bark_brooch_52
+  - first:
+      213: -4329457311221908914
+    second: Relic_bark_brooch_53
+  - first:
+      213: -8634526972333380892
+    second: Relic_bark_brooch_54
+  - first:
+      213: 3596050114718152664
+    second: Relic_bark_brooch_55
+  - first:
+      213: -8085748657109103426
+    second: Relic_bark_brooch_56
+  - first:
+      213: 7675237781419383901
+    second: Relic_bark_brooch_57
+  - first:
+      213: -4456057129188289870
+    second: Relic_bark_brooch_58
+  - first:
+      213: -7372640382872663505
+    second: Relic_bark_brooch_59
+  - first:
+      213: 9211551761235203270
+    second: Relic_bark_brooch_60
+  - first:
+      213: -2004031395450765570
+    second: Relic_bark_brooch_61
+  - first:
+      213: -2697561904219824120
+    second: Relic_bark_brooch_62
+  - first:
+      213: 2477545575542622613
+    second: Relic_bark_brooch_63
+  - first:
+      213: 2092664866764346843
+    second: Relic_bark_brooch_64
+  - first:
+      213: -7840369552118903268
+    second: Relic_bark_brooch_65
+  - first:
+      213: 6340638074722921323
+    second: Relic_bark_brooch_66
+  - first:
+      213: -6279349434775194827
+    second: Relic_bark_brooch_67
+  - first:
+      213: -5663179478801647640
+    second: Relic_bark_brooch_68
+  - first:
+      213: -7778285783319092493
+    second: Relic_bark_brooch_69
+  - first:
+      213: 2149048126484072204
+    second: Relic_bark_brooch_70
+  - first:
+      213: -3989840605167457007
+    second: Relic_bark_brooch_71
+  - first:
+      213: 2600933247935598860
+    second: Relic_bark_brooch_72
+  - first:
+      213: -3570648419759414411
+    second: Relic_bark_brooch_73
+  - first:
+      213: -7535996635333176281
+    second: Relic_bark_brooch_74
+  - first:
+      213: 7173153330453880888
+    second: Relic_bark_brooch_75
+  - first:
+      213: 1469807803276162255
+    second: Relic_bark_brooch_76
+  - first:
+      213: 503342572913828090
+    second: Relic_bark_brooch_77
+  - first:
+      213: -5420448913800640935
+    second: Relic_bark_brooch_78
+  - first:
+      213: -4341033490125343269
+    second: Relic_bark_brooch_79
+  - first:
+      213: 3332180011517818506
+    second: Relic_bark_brooch_80
+  - first:
+      213: -5201231545770826480
+    second: Relic_bark_brooch_81
+  - first:
+      213: 8919674338912658638
+    second: Relic_bark_brooch_82
+  - first:
+      213: -7257729144361983036
+    second: Relic_bark_brooch_83
+  - first:
+      213: 8614439847372812972
+    second: Relic_bark_brooch_84
+  - first:
+      213: -7360255280973951808
+    second: Relic_bark_brooch_85
+  - first:
+      213: -4880331438268534067
+    second: Relic_bark_brooch_86
+  - first:
+      213: -285483395568158403
+    second: Relic_bark_brooch_87
+  - first:
+      213: 2964955755201511471
+    second: Relic_bark_brooch_88
+  - first:
+      213: -6413662004839791888
+    second: Relic_bark_brooch_89
+  - first:
+      213: 2217460493837221221
+    second: Relic_bark_brooch_90
+  - first:
+      213: -17711937290729070
+    second: Relic_bark_brooch_91
+  - first:
+      213: -7190758939716236556
+    second: Relic_bark_brooch_92
+  - first:
+      213: 626928510396901944
+    second: Relic_bark_brooch_93
+  - first:
+      213: -7107241949303802734
+    second: Relic_bark_brooch_94
+  - first:
+      213: -8708506271758154558
+    second: Relic_bark_brooch_95
+  - first:
+      213: 2468134008174554993
+    second: Relic_bark_brooch_96
+  - first:
+      213: 7416509544281944094
+    second: Relic_bark_brooch_97
+  - first:
+      213: 3126669645562312523
+    second: Relic_bark_brooch_98
+  - first:
+      213: 6555430802386136258
+    second: Relic_bark_brooch_99
+  - first:
+      213: -7799981720279117907
+    second: Relic_bark_brooch_100
+  - first:
+      213: 9029162403362246127
+    second: Relic_bark_brooch_101
+  - first:
+      213: 1579186091153723161
+    second: Relic_bark_brooch_102
+  - first:
+      213: -1069279257355160678
+    second: Relic_bark_brooch_103
+  - first:
+      213: 403304371723117243
+    second: Relic_bark_brooch_104
+  - first:
+      213: 2089299704064705293
+    second: Relic_bark_brooch_105
+  - first:
+      213: -3256309708162864749
+    second: Relic_bark_brooch_106
+  - first:
+      213: 2677048609655655917
+    second: Relic_bark_brooch_107
+  - first:
+      213: 7760627164185988061
+    second: Relic_bark_brooch_108
+  - first:
+      213: 3926963313044563393
+    second: Relic_bark_brooch_109
+  - first:
+      213: -1934963450275078401
+    second: Relic_bark_brooch_110
+  - first:
+      213: -2231422908300655492
+    second: Relic_bark_brooch_111
+  - first:
+      213: -6964655546794026458
+    second: Relic_bark_brooch_112
+  - first:
+      213: 6146336428437815180
+    second: Relic_bark_brooch_113
+  - first:
+      213: 4086550736885543098
+    second: Relic_bark_brooch_114
+  - first:
+      213: -5970027203894821245
+    second: Relic_bark_brooch_115
+  - first:
+      213: 1982449923939923059
+    second: Relic_bark_brooch_116
+  - first:
+      213: 6155602449644614416
+    second: Relic_bark_brooch_117
+  - first:
+      213: -7816441399060348614
+    second: Relic_bark_brooch_118
+  - first:
+      213: 4120302905354831293
+    second: Relic_bark_brooch_119
+  - first:
+      213: -4417382547821366849
+    second: Relic_bark_brooch_120
+  - first:
+      213: 8130199317752147166
+    second: Relic_bark_brooch_121
+  - first:
+      213: 3442858700205446675
+    second: Relic_bark_brooch_122
+  - first:
+      213: 496374577194668955
+    second: Relic_bark_brooch_123
+  - first:
+      213: 7388854586135102391
+    second: Relic_bark_brooch_124
+  - first:
+      213: 2964111418419172
+    second: Relic_bark_brooch_125
+  - first:
+      213: -120044367227806094
+    second: Relic_bark_brooch_126
+  - first:
+      213: -4235090980849490756
+    second: Relic_bark_brooch_127
+  - first:
+      213: -4632608274678286189
+    second: Relic_bark_brooch_128
+  - first:
+      213: 8811711193284692613
+    second: Relic_bark_brooch_129
+  - first:
+      213: -2635977414017397064
+    second: Relic_bark_brooch_130
+  - first:
+      213: -2332779862056683242
+    second: Relic_bark_brooch_131
+  - first:
+      213: 5031278857700660915
+    second: Relic_bark_brooch_132
+  - first:
+      213: 8740106784586824572
+    second: Relic_bark_brooch_133
+  - first:
+      213: -6184547009119823231
+    second: Relic_bark_brooch_134
+  - first:
+      213: -8416255393923297305
+    second: Relic_bark_brooch_135
+  - first:
+      213: -236660947281908314
+    second: Relic_bark_brooch_136
+  - first:
+      213: -5300679418626622530
+    second: Relic_bark_brooch_137
+  - first:
+      213: -2499200331426581243
+    second: Relic_bark_brooch_138
+  - first:
+      213: 5330183853372825839
+    second: Relic_bark_brooch_139
+  - first:
+      213: 8608231697193240523
+    second: Relic_bark_brooch_140
+  - first:
+      213: -978912041582267524
+    second: Relic_bark_brooch_141
+  - first:
+      213: 3594531992473033597
+    second: Relic_bark_brooch_142
+  - first:
+      213: -534010092218305948
+    second: Relic_bark_brooch_143
+  - first:
+      213: -6857269393872566134
+    second: Relic_bark_brooch_144
+  - first:
+      213: 2451193898182364064
+    second: Relic_bark_brooch_145
+  - first:
+      213: 151421474514947645
+    second: Relic_bark_brooch_146
+  - first:
+      213: 4239421002443515324
+    second: Relic_bark_brooch_147
+  - first:
+      213: -2858440071353224561
+    second: Relic_bark_brooch_148
+  - first:
+      213: 1576571450468301681
+    second: Relic_bark_brooch_149
+  - first:
+      213: 5932428904903367410
+    second: Relic_bark_brooch_150
+  - first:
+      213: 1180874147518919869
+    second: Relic_bark_brooch_151
+  - first:
+      213: -2889897809594021001
+    second: Relic_bark_brooch_152
+  - first:
+      213: -2879542711882536203
+    second: Relic_bark_brooch_153
+  - first:
+      213: 4389364142491051084
+    second: Relic_bark_brooch_154
+  - first:
+      213: 1217301306442150442
+    second: Relic_bark_brooch_155
+  - first:
+      213: 5957828633876741204
+    second: Relic_bark_brooch_156
+  - first:
+      213: 2892541019027387583
+    second: Relic_bark_brooch_157
+  - first:
+      213: -6347709071182472497
+    second: Relic_bark_brooch_158
+  - first:
+      213: -3568705837248584783
+    second: Relic_bark_brooch_159
+  - first:
+      213: 3427711305492589557
+    second: Relic_bark_brooch_160
+  - first:
+      213: 4781048585453795657
+    second: Relic_bark_brooch_161
+  - first:
+      213: -5182945420066311384
+    second: Relic_bark_brooch_162
+  - first:
+      213: 9105709471516602224
+    second: Relic_bark_brooch_163
+  - first:
+      213: -9034724856531116546
+    second: Relic_bark_brooch_164
+  - first:
+      213: 3783369007185513819
+    second: Relic_bark_brooch_165
+  - first:
+      213: 149670180062753123
+    second: Relic_bark_brooch_166
+  - first:
+      213: 9035643324354675214
+    second: Relic_bark_brooch_167
+  - first:
+      213: -6803285259437486240
+    second: Relic_bark_brooch_168
+  - first:
+      213: 1817579921171556829
+    second: Relic_bark_brooch_169
+  - first:
+      213: 831269048585878183
+    second: Relic_bark_brooch_170
+  - first:
+      213: 8511799741471588167
+    second: Relic_bark_brooch_171
+  - first:
+      213: 8725499556132501171
+    second: Relic_bark_brooch_172
+  - first:
+      213: -4044606889122932335
+    second: Relic_bark_brooch_173
+  - first:
+      213: -7047283987916506560
+    second: Relic_bark_brooch_174
+  - first:
+      213: -8568121387397552516
+    second: Relic_bark_brooch_175
+  - first:
+      213: -8010983210392467347
+    second: Relic_bark_brooch_176
+  - first:
+      213: -7122229188475942393
+    second: Relic_bark_brooch_177
+  - first:
+      213: -5009136978651712620
+    second: Relic_bark_brooch_178
+  - first:
+      213: -4525752545748640691
+    second: Relic_bark_brooch_179
+  - first:
+      213: 702237239054991542
+    second: Relic_bark_brooch_180
+  - first:
+      213: 7532745659321900751
+    second: Relic_bark_brooch_181
+  - first:
+      213: -1443002872090569858
+    second: Relic_bark_brooch_182
+  - first:
+      213: 4136969156693078703
+    second: Relic_bark_brooch_183
+  - first:
+      213: -4743508338785564793
+    second: Relic_bark_brooch_184
+  - first:
+      213: -4368836975059990920
+    second: Relic_bark_brooch_185
+  - first:
+      213: 2379635700095914155
+    second: Relic_bark_brooch_186
+  - first:
+      213: -4191164813986573594
+    second: Relic_bark_brooch_187
+  - first:
+      213: -5538985793726702478
+    second: Relic_bark_brooch_188
+  - first:
+      213: 9041410169454064515
+    second: Relic_bark_brooch_189
+  - first:
+      213: -4519315727344109652
+    second: Relic_bark_brooch_190
+  - first:
+      213: -1370056937116216320
+    second: Relic_bark_brooch_191
+  - first:
+      213: -1512400763992734762
+    second: Relic_bark_brooch_192
+  - first:
+      213: -6416147569323210081
+    second: Relic_bark_brooch_193
+  - first:
+      213: 6812116042410135973
+    second: Relic_bark_brooch_194
+  - first:
+      213: -69385063314439863
+    second: Relic_bark_brooch_195
+  - first:
+      213: -3416125280990416227
+    second: Relic_bark_brooch_196
+  - first:
+      213: 786395250129223822
+    second: Relic_bark_brooch_197
+  - first:
+      213: -238494009515183815
+    second: Relic_bark_brooch_198
+  - first:
+      213: 398367137416547608
+    second: Relic_bark_brooch_199
+  - first:
+      213: 5179306941949357976
+    second: Relic_bark_brooch_200
+  - first:
+      213: 6880796128769727689
+    second: Relic_bark_brooch_201
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Relic_bark_brooch_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1156
+        width: 88
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97ebce7f28942000800000000000000
+      internalID: 10300428919760797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_1
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1241
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9d061dae4b450f0800000000000000
+      internalID: -1129078685935019523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_2
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 1149
+        width: 72
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfc27c332cd50480800000000000000
+      internalID: -8933492241923387449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_3
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1201
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b73db6e310b2ba80800000000000000
+      internalID: -8452499951098972231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_4
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1213
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f79a4f0b5d53440800000000000000
+      internalID: 4915069524340473739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_5
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 1205
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a689dbc02fba42c0800000000000000
+      internalID: -4446531534495054171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_6
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1219
+        width: 35
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c009c27ec2d78ca50800000000000000
+      internalID: 6541616090566135820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_7
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 1197
+        width: 82
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9bd4d1a1f906c730800000000000000
+      internalID: 4018910650881596318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_8
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 1058
+        width: 108
+        height: 178
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20b321c2fbce1140800000000000000
+      internalID: 4692412105249501230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_9
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 958
+        height: 1204
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e1a66cb546a9350800000000000000
+      internalID: 6024237796895104592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_10
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1189
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973fa8d631006eba0800000000000000
+      internalID: -6060156165138222215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_11
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1191
+        width: 73
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607b84147ebb3ceb0800000000000000
+      internalID: -4700706984137541882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_12
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 1193
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f996ebdde721b3d0800000000000000
+      internalID: -3192726758278915600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_13
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 1156
+        width: 50
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cc0eaf95f186900800000000000000
+      internalID: 677826215240846367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_14
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1181
+        width: 33
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a85379476fb6cf90800000000000000
+      internalID: -6933644125955467101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_15
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 1157
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321b50acbeac8d300800000000000000
+      internalID: 277194491138781475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_16
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 1156
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e0db5ba8e8034ab0800000000000000
+      internalID: -5025162963814985504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_17
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 1160
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828312c3d2b8ff330800000000000000
+      internalID: 3746866441394141224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_18
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 1138
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4431a367b5030b340800000000000000
+      internalID: 4877451565825921860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1030
+        width: 112
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9867922ba78edf450800000000000000
+      internalID: 6124306681966458505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1070
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd905e77335718f0800000000000000
+      internalID: -569895330031559241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_21
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 1115
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617e602f5d6c10e30800000000000000
+      internalID: 4468070927519115030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_22
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 992
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f613d1507705f90800000000000000
+      internalID: -6966937759693836454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_23
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1110
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b9b98d2bf836080800000000000000
+      internalID: -9195348015859393723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_24
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 1014
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ffc979fed3a7830800000000000000
+      internalID: 4069633312532791098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_25
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 1035
+        width: 25
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99bff087a0a56a320800000000000000
+      internalID: 2568839638471932825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_26
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1036
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7274d4c15ef613010800000000000000
+      internalID: 1166836808278689575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_27
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 933
+        width: 166
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efb72a1fd61b3560800000000000000
+      internalID: 7294449168928980960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_28
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 1110
+        width: 33
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d579632c2acc706f0800000000000000
+      internalID: -718380616127178915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_29
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 1066
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53e1ec9cd2b0ee70800000000000000
+      internalID: 9142503904156705627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_30
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 1036
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194b42d88a9594980800000000000000
+      internalID: -8554207436756175727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_31
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 1075
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d525dd59be003d680800000000000000
+      internalID: -8731634240709635491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_32
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 936
+        width: 105
+        height: 197
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70eec5ff0b95ef9d0800000000000000
+      internalID: -2738652906661286393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_33
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 1084
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55abf061d3e951820800000000000000
+      internalID: 2888388721228364373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_34
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 1084
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c169e88e6dfa0bb0800000000000000
+      internalID: -4968880587664694844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_35
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 970
+        width: 41
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a8a56b0f6f536c0800000000000000
+      internalID: -4164150766722184572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_36
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 993
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743420995ad278080800000000000000
+      internalID: -9185322725738921145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_37
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 970
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f605471b31f088f80800000000000000
+      internalID: -8104210952197222289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_38
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 829
+        width: 100
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93a1838561f363fa0800000000000000
+      internalID: -5821396103127885255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_39
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 954
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1af58d9a82115d60800000000000000
+      internalID: 7877097609805298202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_40
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 937
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee45356d415c258d0800000000000000
+      internalID: -2859006120141040402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_41
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 891
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc8282d438cf4840800000000000000
+      internalID: 5210603423086578933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_42
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 907
+        width: 27
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f778a4b5bb3bebc0800000000000000
+      internalID: -3752840212877117456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_43
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 915
+        width: 40
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc2d837abace28b10800000000000000
+      internalID: 1982407007985521357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_44
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 911
+        width: 57
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a67ef8fe6b27545e0800000000000000
+      internalID: -1926007135602219158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_45
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 922
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346ffa104ac8081a0800000000000000
+      internalID: -6809288000553355709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_46
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 915
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ebfb01b50f5bf70800000000000000
+      internalID: 9202525687515168268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_47
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 837
+        width: 146
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a82ddb201d9e68f0800000000000000
+      internalID: -545325812084299611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 891
+        width: 29
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7f02b1c8934d560800000000000000
+      internalID: 7337552966806730659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_49
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 849
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41dc0324d4d8bf550800000000000000
+      internalID: 6195701075340741908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_50
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 841
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868cdf8ef3f9ae3b0800000000000000
+      internalID: -5482394499529455512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_51
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 859
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2c20dc03479d370800000000000000
+      internalID: 8347831137254687475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_52
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 857
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73aea0187497c30a0800000000000000
+      internalID: -6900507181023827401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 730
+        width: 156
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a766e838daae3c0800000000000000
+      internalID: -4329457311221908914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_54
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 843
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea2a82677ffb2880800000000000000
+      internalID: -8634526972333380892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_55
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 803
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d73742d68cb7e130800000000000000
+      internalID: 3596050114718152664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_56
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 789
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc8bedbf66a9cf80800000000000000
+      internalID: -8085748657109103426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_57
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 779
+        width: 16
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5cd828d81ce38a60800000000000000
+      internalID: 7675237781419383901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_58
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 790
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b292e376a7e822c0800000000000000
+      internalID: -4456057129188289870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_59
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 793
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2acc2a32ae1fa990800000000000000
+      internalID: -7372640382872663505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_60
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 785
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c45c8e958106df70800000000000000
+      internalID: 9211551761235203270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_61
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 676
+        width: 80
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe3d6b40104034e0800000000000000
+      internalID: -2004031395450765570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_62
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 763
+        width: 27
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800e95b8db5509ad0800000000000000
+      internalID: -2697561904219824120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 757
+        width: 5
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5990f090392026220800000000000000
+      internalID: 2477545575542622613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_64
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 705
+        width: 59
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5dd61eb93aa0d10800000000000000
+      internalID: 2092664866764346843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_65
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 698
+        width: 46
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e0a22be69613390800000000000000
+      internalID: -7840369552118903268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_66
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 745
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b2d2d1cb87ef750800000000000000
+      internalID: 6340638074722921323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_67
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 742
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533bcaf55f44bd8a0800000000000000
+      internalID: -6279349434775194827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_68
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 749
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7feb2d4485861b0800000000000000
+      internalID: -5663179478801647640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_69
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 741
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f26bcb8a4afd0490800000000000000
+      internalID: -7778285783319092493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_70
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 722
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c074d4882e3f2dd10800000000000000
+      internalID: 2149048126484072204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_71
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 729
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11d6092db1d31a8c0800000000000000
+      internalID: -3989840605167457007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_72
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 688
+        width: 42
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0154b7320f581420800000000000000
+      internalID: 2600933247935598860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_73
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 730
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5732e6a2e22827ec0800000000000000
+      internalID: -3570648419759414411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_74
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 709
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7245d62dcf2ca6790800000000000000
+      internalID: -7535996635333176281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_75
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 696
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8302d15f2f82c8360800000000000000
+      internalID: 7173153330453880888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_76
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 712
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc47f52e86ec56410800000000000000
+      internalID: 1469807803276162255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_77
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 596
+        width: 96
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af02cda376b3cf600800000000000000
+      internalID: 503342572913828090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_78
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 690
+        width: 36
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956c2c18e62b6c4b0800000000000000
+      internalID: -5420448913800640935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_79
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 680
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd5310f5a0d81c3c0800000000000000
+      internalID: -4341033490125343269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_80
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 642
+        width: 29
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a863d2ad0184e3e20800000000000000
+      internalID: 3332180011517818506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_81
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 680
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01526c7677381d7b0800000000000000
+      internalID: -5201231545770826480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_82
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 681
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec46e038d8c09cb70800000000000000
+      internalID: 8919674338912658638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_83
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 681
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3ed4adbcd574b90800000000000000
+      internalID: -7257729144361983036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_84
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 682
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca270a16663ac8770800000000000000
+      internalID: 8614439847372812972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_85
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 692
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccca5971de1bd990800000000000000
+      internalID: -7360255280973951808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_86
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 680
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc235dbf964954cb0800000000000000
+      internalID: -4880331438268534067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_87
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 680
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3933e14d52c90cf0800000000000000
+      internalID: -285483395568158403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_88
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 658
+        width: 31
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f204983ec83a52920800000000000000
+      internalID: 2964955755201511471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_89
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 664
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2ca1c33681ef6a0800000000000000
+      internalID: -6413662004839791888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_90
+      rect:
+        serializedVersion: 2
+        x: 1065
+        y: 658
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d31ae029006ce10800000000000000
+      internalID: 2217460493837221221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_91
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 658
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299808d361311cff0800000000000000
+      internalID: -17711937290729070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_92
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 672
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4facfb4b7da453c90800000000000000
+      internalID: -7190758939716236556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_93
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 519
+        width: 158
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83aa5c9982c43b800800000000000000
+      internalID: 626928510396901944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_94
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 656
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294fdf65a110e5d90800000000000000
+      internalID: -7107241949303802734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_95
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 650
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4089b7fab252780800000000000000
+      internalID: -8708506271758154558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_96
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 648
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f2e4fbdc2904220800000000000000
+      internalID: 2468134008174554993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_97
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 242
+        width: 98
+        height: 414
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10383cd22cbce660800000000000000
+      internalID: 7416509544281944094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_98
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 602
+        width: 33
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47fcb11a79246b20800000000000000
+      internalID: 3126669645562312523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_99
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 626
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc21e5259199fa50800000000000000
+      internalID: 6555430802386136258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_100
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 632
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf093493f5e0c390800000000000000
+      internalID: -7799981720279117907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_101
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 594
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed08b70e570e4d70800000000000000
+      internalID: 9029162403362246127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_102
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 620
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f847d02656ae510800000000000000
+      internalID: 1579186091153723161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_103
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 586
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93f6a34e282921f0800000000000000
+      internalID: -1069279257355160678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_104
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 521
+        width: 41
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb22be47033d89500800000000000000
+      internalID: 403304371723117243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_105
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 590
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d030b12e20faefc10800000000000000
+      internalID: 2089299704064705293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_106
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 600
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399eb46b2934fc2d0800000000000000
+      internalID: -3256309708162864749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_107
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 552
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded8af0e689c62520800000000000000
+      internalID: 2677048609655655917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_108
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 517
+        width: 38
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb8d8bc94943bb60800000000000000
+      internalID: 7760627164185988061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_109
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 566
+        width: 22
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c52308c3506f7630800000000000000
+      internalID: 3926963313044563393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_110
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 546
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe5dfc6ef0a525e0800000000000000
+      internalID: -1934963450275078401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_111
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 537
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74021fffa46801e0800000000000000
+      internalID: -2231422908300655492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_112
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 546
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a53663ea2985f90800000000000000
+      internalID: -6964655546794026458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_113
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 519
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f341fba6c2c4550800000000000000
+      internalID: 6146336428437815180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_114
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 525
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab07ca46e3856b830800000000000000
+      internalID: 4086550736885543098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_115
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 479
+        width: 48
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e3e6c73e3362da0800000000000000
+      internalID: -5970027203894821245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_116
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 361
+        width: 67
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374707dc3b3138b10800000000000000
+      internalID: 1982449923939923059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_117
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 521
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013779d60d71d6550800000000000000
+      internalID: 6155602449644614416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_118
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 463
+        width: 23
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31c959f5fb668390800000000000000
+      internalID: -7816441399060348614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_119
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 503
+        width: 19
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db54fa089a14e2930800000000000000
+      internalID: 4120302905354831293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_120
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 511
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb1f8102afd42b2c0800000000000000
+      internalID: -4417382547821366849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_121
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 479
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc6dbf243544d070800000000000000
+      internalID: 8130199317752147166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_122
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 511
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316db9d2fbd77cf20800000000000000
+      internalID: 3442858700205446675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_123
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 499
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93193d4c0a73e600800000000000000
+      internalID: 496374577194668955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_124
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 489
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b34997291c7a8660800000000000000
+      internalID: 7388854586135102391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_125
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 501
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e76b28f7d78a0000800000000000000
+      internalID: 2964111418419172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_126
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 497
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e9916b844855ef0800000000000000
+      internalID: -120044367227806094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_127
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 479
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4610ff03fe935c0800000000000000
+      internalID: -4235090980849490756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_128
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 489
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398f34c915ba5bfb0800000000000000
+      internalID: -4632608274678286189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_129
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 501
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a4113d4ac794a70800000000000000
+      internalID: 8811711193284692613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_130
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 397
+        width: 80
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be4a8902802b6bd0800000000000000
+      internalID: -2635977414017397064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_131
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 439
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6193de6331d40afd0800000000000000
+      internalID: -2332779862056683242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_132
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 457
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b65e27d671b2d540800000000000000
+      internalID: 5031278857700660915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_133
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 438
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b774240d81b4970800000000000000
+      internalID: 8740106784586824572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_134
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 445
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a55b823431c2aa0800000000000000
+      internalID: -6184547009119823231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_135
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 403
+        width: 27
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef8c3a7f44733b80800000000000000
+      internalID: -8416255393923297305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_136
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 441
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aded015f1637bcf0800000000000000
+      internalID: -236660947281908314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_137
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 445
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebb398827243076b0800000000000000
+      internalID: -5300679418626622530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_138
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 79
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 505b7c63a8e015dd0800000000000000
+      internalID: -2499200331426581243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_139
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 401
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe06fcf59fd98f940800000000000000
+      internalID: 5330183853372825839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_140
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 319
+        width: 86
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc70677ce15967770800000000000000
+      internalID: 8608231697193240523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_141
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 393
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73f2274fa43a62f0800000000000000
+      internalID: -978912041582267524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_142
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 314
+        width: 81
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bd1217dc752e130800000000000000
+      internalID: 3594531992473033597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_143
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 268
+        width: 77
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 462bad286a0d698f0800000000000000
+      internalID: -534010092218305948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_144
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 381
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88411151d516d0a0800000000000000
+      internalID: -6857269393872566134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_145
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 351
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abc3c80dd3640220800000000000000
+      internalID: 2451193898182364064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_146
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 349
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3e44df5705f91200800000000000000
+      internalID: 151421474514947645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_147
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 304
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5e9f7b0f275da30800000000000000
+      internalID: 4239421002443515324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_148
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 276
+        width: 17
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f82bf3756e7c458d0800000000000000
+      internalID: -2858440071353224561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_149
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 296
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b7f24916b11e510800000000000000
+      internalID: 1576571450468301681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_150
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 302
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa560c58a8345250800000000000000
+      internalID: 5932428904903367410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_151
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 310
+        width: 41
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4be47d7ce436010800000000000000
+      internalID: 1180874147518919869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_152
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 312
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b08f5e04505e7d0800000000000000
+      internalID: -2889897809594021001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_153
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 290
+        width: 26
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa2da6f82fc908d0800000000000000
+      internalID: -2879542711882536203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_154
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 278
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4424078e672aec30800000000000000
+      internalID: 4389364142491051084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_155
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 304
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a227a13b619b4e010800000000000000
+      internalID: 1217301306442150442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_156
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 296
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45cbfda93957ea250800000000000000
+      internalID: 5957828633876741204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_157
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 272
+        width: 26
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4bf514bbe542820800000000000000
+      internalID: 2892541019027387583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_158
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 252
+        width: 24
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcad4aa3b3868e7a0800000000000000
+      internalID: -6347709071182472497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_159
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 286
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b36fe6e2f8697ec0800000000000000
+      internalID: -3568705837248584783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_160
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 290
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbe974854da19f20800000000000000
+      internalID: 3427711305492589557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_161
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 283
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9497bdd7b52b95240800000000000000
+      internalID: 4781048585453795657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_162
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 244
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823b5b2d99a7218b0800000000000000
+      internalID: -5182945420066311384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_163
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 240
+        width: 32
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f28ad258afd5e70800000000000000
+      internalID: 9105709471516602224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_164
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 256
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd121b6c953e9280800000000000000
+      internalID: -9034724856531116546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_165
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 250
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5dc38f111a318430800000000000000
+      internalID: 3783369007185513819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_166
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 220
+        width: 49
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361fb1c5c3cb31200800000000000000
+      internalID: 149670180062753123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_167
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 196
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e024a490bbd056d70800000000000000
+      internalID: 9035643324354675214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_168
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 180
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06fc3951a10e591a0800000000000000
+      internalID: -6803285259437486240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_169
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 184
+        width: 26
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd92050fe47593910800000000000000
+      internalID: 1817579921171556829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_170
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 198
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aafcb1abc2498b00800000000000000
+      internalID: 831269048585878183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_171
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 216
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ffca574ccff1670800000000000000
+      internalID: 8511799741471588167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_172
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 182
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b63b1bdd93371970800000000000000
+      internalID: 8725499556132501171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_173
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 232
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199dabda67baed7c0800000000000000
+      internalID: -4044606889122932335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_174
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 172
+        width: 36
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a30f41d84033e90800000000000000
+      internalID: -7047283987916506560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_175
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 166
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c76edb77efae71980800000000000000
+      internalID: -8568121387397552516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_176
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 200
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6840f2d63543d090800000000000000
+      internalID: -8010983210392467347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_177
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 77
+        width: 97
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a09fbc942c82d90800000000000000
+      internalID: -7122229188475942393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_178
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 105
+        width: 43
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493f03c1578fb7ab0800000000000000
+      internalID: -5009136978651712620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_179
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 156
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c1551c90c4131c0800000000000000
+      internalID: -4525752545748640691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_180
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 53
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b08ced5c09deb900800000000000000
+      internalID: 702237239054991542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_181
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 124
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fce5f375440b98860800000000000000
+      internalID: 7532745659321900751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_182
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 99
+        width: 34
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e735c2f788c69fbe0800000000000000
+      internalID: -1443002872090569858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_183
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 134
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa230778787796930800000000000000
+      internalID: 4136969156693078703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_184
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 119
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787459d4c4cab2eb0800000000000000
+      internalID: -4743508338785564793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_185
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 114
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87605f31be5ce53c0800000000000000
+      internalID: -4368836975059990920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_186
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 112
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba01e07bf0a260120800000000000000
+      internalID: 2379635700095914155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_187
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 69
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2d633becdf5d5c0800000000000000
+      internalID: -4191164813986573594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_188
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 25
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c1cf474c19123b0800000000000000
+      internalID: -5538985793726702478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_189
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 55
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383f9ea45aa897d70800000000000000
+      internalID: 9041410169454064515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_190
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 9
+        width: 49
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca771d35a4a2841c0800000000000000
+      internalID: -4519315727344109652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_191
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 13
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 004d02d79749cfce0800000000000000
+      internalID: -1370056937116216320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_192
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 0
+        width: 124
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d30f28a48fd20be0800000000000000
+      internalID: -1512400763992734762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_193
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 58
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a0108a7c345f6a0800000000000000
+      internalID: -6416147569323210081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_194
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1989cc27f798e50800000000000000
+      internalID: 6812116042410135973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_195
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 78
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941cc6c07ae790ff0800000000000000
+      internalID: -69385063314439863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_196
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 53
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92b556082c7790d0800000000000000
+      internalID: -3416125280990416227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_197
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 118
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80c1014056d9ea00800000000000000
+      internalID: 786395250129223822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_198
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 25
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931f9c146f2b0bcf0800000000000000
+      internalID: -238494009515183815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_199
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 0
+        width: 139
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d07e30dc8478500800000000000000
+      internalID: 398367137416547608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_200
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 23
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f2b99f83890e740800000000000000
+      internalID: 5179306941949357976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_bark_brooch_201
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 15
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ccd3338f9f7d7f50800000000000000
+      internalID: 6880796128769727689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Relic_bark_brooch_0: 10300428919760797
+      Relic_bark_brooch_1: -1129078685935019523
+      Relic_bark_brooch_10: -6060156165138222215
+      Relic_bark_brooch_100: -7799981720279117907
+      Relic_bark_brooch_101: 9029162403362246127
+      Relic_bark_brooch_102: 1579186091153723161
+      Relic_bark_brooch_103: -1069279257355160678
+      Relic_bark_brooch_104: 403304371723117243
+      Relic_bark_brooch_105: 2089299704064705293
+      Relic_bark_brooch_106: -3256309708162864749
+      Relic_bark_brooch_107: 2677048609655655917
+      Relic_bark_brooch_108: 7760627164185988061
+      Relic_bark_brooch_109: 3926963313044563393
+      Relic_bark_brooch_11: -4700706984137541882
+      Relic_bark_brooch_110: -1934963450275078401
+      Relic_bark_brooch_111: -2231422908300655492
+      Relic_bark_brooch_112: -6964655546794026458
+      Relic_bark_brooch_113: 6146336428437815180
+      Relic_bark_brooch_114: 4086550736885543098
+      Relic_bark_brooch_115: -5970027203894821245
+      Relic_bark_brooch_116: 1982449923939923059
+      Relic_bark_brooch_117: 6155602449644614416
+      Relic_bark_brooch_118: -7816441399060348614
+      Relic_bark_brooch_119: 4120302905354831293
+      Relic_bark_brooch_12: -3192726758278915600
+      Relic_bark_brooch_120: -4417382547821366849
+      Relic_bark_brooch_121: 8130199317752147166
+      Relic_bark_brooch_122: 3442858700205446675
+      Relic_bark_brooch_123: 496374577194668955
+      Relic_bark_brooch_124: 7388854586135102391
+      Relic_bark_brooch_125: 2964111418419172
+      Relic_bark_brooch_126: -120044367227806094
+      Relic_bark_brooch_127: -4235090980849490756
+      Relic_bark_brooch_128: -4632608274678286189
+      Relic_bark_brooch_129: 8811711193284692613
+      Relic_bark_brooch_13: 677826215240846367
+      Relic_bark_brooch_130: -2635977414017397064
+      Relic_bark_brooch_131: -2332779862056683242
+      Relic_bark_brooch_132: 5031278857700660915
+      Relic_bark_brooch_133: 8740106784586824572
+      Relic_bark_brooch_134: -6184547009119823231
+      Relic_bark_brooch_135: -8416255393923297305
+      Relic_bark_brooch_136: -236660947281908314
+      Relic_bark_brooch_137: -5300679418626622530
+      Relic_bark_brooch_138: -2499200331426581243
+      Relic_bark_brooch_139: 5330183853372825839
+      Relic_bark_brooch_14: -6933644125955467101
+      Relic_bark_brooch_140: 8608231697193240523
+      Relic_bark_brooch_141: -978912041582267524
+      Relic_bark_brooch_142: 3594531992473033597
+      Relic_bark_brooch_143: -534010092218305948
+      Relic_bark_brooch_144: -6857269393872566134
+      Relic_bark_brooch_145: 2451193898182364064
+      Relic_bark_brooch_146: 151421474514947645
+      Relic_bark_brooch_147: 4239421002443515324
+      Relic_bark_brooch_148: -2858440071353224561
+      Relic_bark_brooch_149: 1576571450468301681
+      Relic_bark_brooch_15: 277194491138781475
+      Relic_bark_brooch_150: 5932428904903367410
+      Relic_bark_brooch_151: 1180874147518919869
+      Relic_bark_brooch_152: -2889897809594021001
+      Relic_bark_brooch_153: -2879542711882536203
+      Relic_bark_brooch_154: 4389364142491051084
+      Relic_bark_brooch_155: 1217301306442150442
+      Relic_bark_brooch_156: 5957828633876741204
+      Relic_bark_brooch_157: 2892541019027387583
+      Relic_bark_brooch_158: -6347709071182472497
+      Relic_bark_brooch_159: -3568705837248584783
+      Relic_bark_brooch_16: -5025162963814985504
+      Relic_bark_brooch_160: 3427711305492589557
+      Relic_bark_brooch_161: 4781048585453795657
+      Relic_bark_brooch_162: -5182945420066311384
+      Relic_bark_brooch_163: 9105709471516602224
+      Relic_bark_brooch_164: -9034724856531116546
+      Relic_bark_brooch_165: 3783369007185513819
+      Relic_bark_brooch_166: 149670180062753123
+      Relic_bark_brooch_167: 9035643324354675214
+      Relic_bark_brooch_168: -6803285259437486240
+      Relic_bark_brooch_169: 1817579921171556829
+      Relic_bark_brooch_17: 3746866441394141224
+      Relic_bark_brooch_170: 831269048585878183
+      Relic_bark_brooch_171: 8511799741471588167
+      Relic_bark_brooch_172: 8725499556132501171
+      Relic_bark_brooch_173: -4044606889122932335
+      Relic_bark_brooch_174: -7047283987916506560
+      Relic_bark_brooch_175: -8568121387397552516
+      Relic_bark_brooch_176: -8010983210392467347
+      Relic_bark_brooch_177: -7122229188475942393
+      Relic_bark_brooch_178: -5009136978651712620
+      Relic_bark_brooch_179: -4525752545748640691
+      Relic_bark_brooch_18: 4877451565825921860
+      Relic_bark_brooch_180: 702237239054991542
+      Relic_bark_brooch_181: 7532745659321900751
+      Relic_bark_brooch_182: -1443002872090569858
+      Relic_bark_brooch_183: 4136969156693078703
+      Relic_bark_brooch_184: -4743508338785564793
+      Relic_bark_brooch_185: -4368836975059990920
+      Relic_bark_brooch_186: 2379635700095914155
+      Relic_bark_brooch_187: -4191164813986573594
+      Relic_bark_brooch_188: -5538985793726702478
+      Relic_bark_brooch_189: 9041410169454064515
+      Relic_bark_brooch_19: 6124306681966458505
+      Relic_bark_brooch_190: -4519315727344109652
+      Relic_bark_brooch_191: -1370056937116216320
+      Relic_bark_brooch_192: -1512400763992734762
+      Relic_bark_brooch_193: -6416147569323210081
+      Relic_bark_brooch_194: 6812116042410135973
+      Relic_bark_brooch_195: -69385063314439863
+      Relic_bark_brooch_196: -3416125280990416227
+      Relic_bark_brooch_197: 786395250129223822
+      Relic_bark_brooch_198: -238494009515183815
+      Relic_bark_brooch_199: 398367137416547608
+      Relic_bark_brooch_2: -8933492241923387449
+      Relic_bark_brooch_20: -569895330031559241
+      Relic_bark_brooch_200: 5179306941949357976
+      Relic_bark_brooch_201: 6880796128769727689
+      Relic_bark_brooch_21: 4468070927519115030
+      Relic_bark_brooch_22: -6966937759693836454
+      Relic_bark_brooch_23: -9195348015859393723
+      Relic_bark_brooch_24: 4069633312532791098
+      Relic_bark_brooch_25: 2568839638471932825
+      Relic_bark_brooch_26: 1166836808278689575
+      Relic_bark_brooch_27: 7294449168928980960
+      Relic_bark_brooch_28: -718380616127178915
+      Relic_bark_brooch_29: 9142503904156705627
+      Relic_bark_brooch_3: -8452499951098972231
+      Relic_bark_brooch_30: -8554207436756175727
+      Relic_bark_brooch_31: -8731634240709635491
+      Relic_bark_brooch_32: -2738652906661286393
+      Relic_bark_brooch_33: 2888388721228364373
+      Relic_bark_brooch_34: -4968880587664694844
+      Relic_bark_brooch_35: -4164150766722184572
+      Relic_bark_brooch_36: -9185322725738921145
+      Relic_bark_brooch_37: -8104210952197222289
+      Relic_bark_brooch_38: -5821396103127885255
+      Relic_bark_brooch_39: 7877097609805298202
+      Relic_bark_brooch_4: 4915069524340473739
+      Relic_bark_brooch_40: -2859006120141040402
+      Relic_bark_brooch_41: 5210603423086578933
+      Relic_bark_brooch_42: -3752840212877117456
+      Relic_bark_brooch_43: 1982407007985521357
+      Relic_bark_brooch_44: -1926007135602219158
+      Relic_bark_brooch_45: -6809288000553355709
+      Relic_bark_brooch_46: 9202525687515168268
+      Relic_bark_brooch_47: -545325812084299611
+      Relic_bark_brooch_48: 7337552966806730659
+      Relic_bark_brooch_49: 6195701075340741908
+      Relic_bark_brooch_5: -4446531534495054171
+      Relic_bark_brooch_50: -5482394499529455512
+      Relic_bark_brooch_51: 8347831137254687475
+      Relic_bark_brooch_52: -6900507181023827401
+      Relic_bark_brooch_53: -4329457311221908914
+      Relic_bark_brooch_54: -8634526972333380892
+      Relic_bark_brooch_55: 3596050114718152664
+      Relic_bark_brooch_56: -8085748657109103426
+      Relic_bark_brooch_57: 7675237781419383901
+      Relic_bark_brooch_58: -4456057129188289870
+      Relic_bark_brooch_59: -7372640382872663505
+      Relic_bark_brooch_6: 6541616090566135820
+      Relic_bark_brooch_60: 9211551761235203270
+      Relic_bark_brooch_61: -2004031395450765570
+      Relic_bark_brooch_62: -2697561904219824120
+      Relic_bark_brooch_63: 2477545575542622613
+      Relic_bark_brooch_64: 2092664866764346843
+      Relic_bark_brooch_65: -7840369552118903268
+      Relic_bark_brooch_66: 6340638074722921323
+      Relic_bark_brooch_67: -6279349434775194827
+      Relic_bark_brooch_68: -5663179478801647640
+      Relic_bark_brooch_69: -7778285783319092493
+      Relic_bark_brooch_7: 4018910650881596318
+      Relic_bark_brooch_70: 2149048126484072204
+      Relic_bark_brooch_71: -3989840605167457007
+      Relic_bark_brooch_72: 2600933247935598860
+      Relic_bark_brooch_73: -3570648419759414411
+      Relic_bark_brooch_74: -7535996635333176281
+      Relic_bark_brooch_75: 7173153330453880888
+      Relic_bark_brooch_76: 1469807803276162255
+      Relic_bark_brooch_77: 503342572913828090
+      Relic_bark_brooch_78: -5420448913800640935
+      Relic_bark_brooch_79: -4341033490125343269
+      Relic_bark_brooch_8: 4692412105249501230
+      Relic_bark_brooch_80: 3332180011517818506
+      Relic_bark_brooch_81: -5201231545770826480
+      Relic_bark_brooch_82: 8919674338912658638
+      Relic_bark_brooch_83: -7257729144361983036
+      Relic_bark_brooch_84: 8614439847372812972
+      Relic_bark_brooch_85: -7360255280973951808
+      Relic_bark_brooch_86: -4880331438268534067
+      Relic_bark_brooch_87: -285483395568158403
+      Relic_bark_brooch_88: 2964955755201511471
+      Relic_bark_brooch_89: -6413662004839791888
+      Relic_bark_brooch_9: 6024237796895104592
+      Relic_bark_brooch_90: 2217460493837221221
+      Relic_bark_brooch_91: -17711937290729070
+      Relic_bark_brooch_92: -7190758939716236556
+      Relic_bark_brooch_93: 626928510396901944
+      Relic_bark_brooch_94: -7107241949303802734
+      Relic_bark_brooch_95: -8708506271758154558
+      Relic_bark_brooch_96: 2468134008174554993
+      Relic_bark_brooch_97: 7416509544281944094
+      Relic_bark_brooch_98: 3126669645562312523
+      Relic_bark_brooch_99: 6555430802386136258
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

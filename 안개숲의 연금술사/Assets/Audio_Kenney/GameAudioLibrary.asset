@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 736f3f133c3dcc94690ef97142342b66, type: 3}
+  m_Name: GameAudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioLibrary
+  cues:
+  - sound: 0
+    clips:
+    - {fileID: 8300000, guid: 2b593b0e05a36144db03a7069fb1a1cf, type: 3}
+    volume: 0.22
+    pitchVariation: 0.025
+    minimumInterval: 0.045
+    menuSound: 1
+  - sound: 4
+    clips:
+    - {fileID: 8300000, guid: c6dc7df5bbcf24941b8509c7c05613ff, type: 3}
+    volume: 0.28
+    pitchVariation: 0
+    minimumInterval: 0.06
+    menuSound: 0
+  - sound: 6
+    clips:
+    - {fileID: 8300000, guid: 2f52b9a198b40e747a922e2d049733d0, type: 3}
+    volume: 0.38
+    pitchVariation: 0
+    minimumInterval: 0.06
+    menuSound: 0
+  - sound: 17
+    clips:
+    - {fileID: 8300000, guid: 6431024885753c447b2ef021d5c87473, type: 3}
+    volume: 0.3
+    pitchVariation: 0
+    minimumInterval: 0.06
+    menuSound: 0

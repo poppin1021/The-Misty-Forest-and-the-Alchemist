@@ -16,6 +16,11 @@ public class BattleResultController : MonoBehaviour
     [Header("결과 화면 버튼")]
     [SerializeField] private Button retryButton;
     [SerializeField] private Button returnToTitleButton;
+    [SerializeField] private Button continueExplorationButton;
+    private bool forestVictory;
+    private bool tutorialVictory;
+    private bool isDefeat;
+    private bool defeatFinalized;
 
     [Header("Canvas 연출 연결")]
     [SerializeField] private RectTransform resultWindow;
@@ -61,8 +66,13 @@ public class BattleResultController : MonoBehaviour
         }
         windowRestScale = resultWindow.localScale;
         resultPanel.SetActive(false);
-        retryButton.onClick.AddListener(RetryBattle);
+        if (retryButton != null) retryButton.gameObject.SetActive(false);
         returnToTitleButton.onClick.AddListener(ReturnToTitle);
+        if (continueExplorationButton != null)
+        {
+            continueExplorationButton.onClick.AddListener(ContinueExploration);
+            continueExplorationButton.gameObject.SetActive(false);
+        }
     }
 
     // 전투 입력은 BagController에서 즉시 잠그고, 표시 연출은 여기서 순서대로 진행한다.
@@ -70,20 +80,31 @@ public class BattleResultController : MonoBehaviour
     {
         if (hasResult) return;
         hasResult = true;
+        tutorialVictory = isVictory && TutorialFlow.IsBattle(GameSession.CurrentSave);
+        forestVictory = isVictory && ForestJourney.IsActiveBattle(GameSession.CurrentSave);
+        isDefeat = !isVictory;
+        if (retryButton != null) retryButton.gameObject.SetActive(false);
+        if (continueExplorationButton != null)
+        {
+            continueExplorationButton.gameObject.SetActive(forestVictory || tutorialVictory);
+            continueExplorationButton.interactable = false;
+            continueExplorationButton.GetComponentInChildren<TMP_Text>(true).text =
+                tutorialVictory ? "숲으로 들어가기" : GameSession.CurrentSave?.forestRun?.activePath?.kind == ForestNodeKind.Boss ? "탐험 결과" : "보상 받기";
+        }
         isPresenting = true;
-        retryButton.interactable = false;
         returnToTitleButton.interactable = false;
         resultTitleText.text = isVictory ? "전투 승리" : "전투 패배";
         resultMessageText.text = isVictory
-            ? "숲의 짐승을 물리쳤습니다."
-            : "숲의 짐승에게 쓰러졌습니다.\n재료 조합을 바꿔 다시 도전해보세요.";
+            ? (tutorialVictory ? "첫 물약으로 길을 열었습니다.\n이제 안개의 원인을 찾아 숲으로 들어갑시다." : "숲의 짐승을 물리쳤습니다.")
+            : "마기에 잠식된 숲에서 쓰러졌습니다.\n이번 탐험은 끝났습니다. 새 게임으로 다시 시작하세요.";
+        if (isDefeat) FinalizeDefeat();
         presentationRoutine = StartCoroutine(PresentResult(isVictory));
     }
 
     private IEnumerator PresentResult(bool isVictory)
     {
         yield return bagController.WaitForFinalCombatVisuals();
-        if (resultDelay > 0f) yield return new WaitForSecondsRealtime(resultDelay);
+        if (resultDelay > 0f) yield return BattlePacing.WaitRealtime(resultDelay);
         yield return AnimateDefeat(bagController.GetDefeatedVisual(isVictory));
 
         resultVisibility.alpha = 0f;
@@ -95,12 +116,14 @@ public class BattleResultController : MonoBehaviour
         resultPanel.SetActive(true);
         yield return FadeBackdrop();
         yield return RevealWindow();
+        GameAudioPlayer.Emit(isVictory ? GameSfx.Victory : GameSfx.Defeat);
+        if (forestVictory || tutorialVictory) EnsureForestVictorySaved();
 
         isPresenting = false;
         presentationRoutine = null;
         resultVisibility.interactable = true;
-        retryButton.interactable = true;
         returnToTitleButton.interactable = true;
+        if (continueExplorationButton != null) continueExplorationButton.interactable = true;
         if (isVictory) victoryPresented?.Invoke();
     }
 
@@ -115,7 +138,7 @@ public class BattleResultController : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < defeatDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += BattlePacing.UnscaledDeltaTime;
             float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / defeatDuration));
             rect.anchoredPosition = Vector2.Lerp(defeatedStartPosition, endPosition, progress);
             image.color = Color.Lerp(defeatedStartColor, defeatedTint, progress);
@@ -130,7 +153,7 @@ public class BattleResultController : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < backdropFadeDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += BattlePacing.UnscaledDeltaTime;
             resultVisibility.alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / backdropFadeDuration));
             yield return null;
         }
@@ -142,7 +165,7 @@ public class BattleResultController : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < windowFadeDuration)
         {
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += BattlePacing.UnscaledDeltaTime;
             float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / windowFadeDuration));
             windowVisibility.alpha = progress;
             resultWindow.localScale = windowRestScale * Mathf.Lerp(initialWindowScale, 1f, progress);
@@ -169,42 +192,45 @@ public class BattleResultController : MonoBehaviour
     }
 
 
-    // 현재 재료 구성을 유지한 재도전 상태를 저장하고 전투를 다시 연다.
-    private void RetryBattle()
+    private bool FinalizeDefeat()
     {
-        if (!CanLeave())
+        if (!isDefeat || defeatFinalized) return true;
+        defeatFinalized = RunLifecycle.End(GameSession.SlotNumber, GameSession.CurrentSave, out string message);
+        if (!defeatFinalized) resultMessageText.text = message;
+        return defeatFinalized;
+    }
+
+    private bool EnsureForestVictorySaved()
+    {
+        if (tutorialVictory)
         {
-            return;
+            if (GameSession.CurrentSave?.tutorial?.completed == true) return true;
+            GameSaveData nextTutorial = bagController.CreateTutorialVictoryData();
+            if (nextTutorial == null) { resultMessageText.text = "숲 입구 진행을 확인하지 못했습니다."; return false; }
+            if (!ForestJourney.Commit(nextTutorial, out string error)) { resultMessageText.text = error; return false; }
+            return true;
         }
+        if (!forestVictory) return true;
+        ForestRunData run = GameSession.CurrentSave?.forestRun;
+        if (run != null && (run.phase == ForestPhase.Reward || run.phase == ForestPhase.Cleared)) return true;
+        GameSaveData next = bagController.CreateForestVictoryData();
+        if (next == null) { resultMessageText.text = "탐험 진행을 확인하지 못했습니다."; return false; }
+        bool gainedCoins = next.coins > GameSession.CurrentSave.coins;
+        if (!ForestJourney.Commit(next, out string message)) { resultMessageText.text = message; return false; }
+        if (gainedCoins) GameAudioPlayer.Emit(GameSfx.Coin);
+        int healed = next.forestRun?.lastVictoryHeal ?? 0;
+        if (healed > 0) resultMessageText.text += "\n약초 찻잔: 체력 " + healed + " 회복";
+        return true;
+    }
 
-        GameSaveData retryData =
-            bagController.CreateRetryData();
-
-        if (!Application.CanStreamedLevelBeLoaded(retryData.sceneName))
-        {
-            resultMessageText.text =
-                "전투 씬을 불러올 수 없습니다.\nScene List를 확인해주세요.";
-            return;
-        }
-
-        int slotNumber = GameSession.SlotNumber;
-
-        // 타이틀에서 슬롯을 선택하고 들어온 경우 파일에도 저장한다.
-        if (slotNumber >= 1 && slotNumber <= 3)
-        {
-            if (!SaveSystem.Save(slotNumber, retryData))
-            {
-                resultMessageText.text =
-                    "재도전 정보를 저장하지 못했습니다.\n다시 시도해주세요.";
-                return;
-            }
-        }
-
-        GameSession.SelectSave(slotNumber, retryData);
-
+    public void ContinueExploration()
+    {
+        if (!CanLeave() || (!forestVictory && !tutorialVictory)) return;
+        if (!Application.CanStreamedLevelBeLoaded(ForestJourney.Scene))
+        { resultMessageText.text = "Exploration 씬을 찾지 못했습니다."; return; }
+        if (!EnsureForestVictorySaved()) return;
         BeginLeaving();
-        if (!SceneTransition.LoadScene(retryData.sceneName, CancelLeaving))
-            CancelLeaving();
+        if (!SceneTransition.LoadScene(ForestJourney.Scene, CancelLeaving)) CancelLeaving();
     }
 
     private void ReturnToTitle()
@@ -221,6 +247,8 @@ public class BattleResultController : MonoBehaviour
             return;
         }
 
+        if (!EnsureForestVictorySaved() || !FinalizeDefeat()) return;
+        if (isDefeat) GameSession.Clear();
         BeginLeaving();
         if (!SceneTransition.LoadScene("Title", CancelLeaving))
             CancelLeaving();
@@ -238,7 +266,6 @@ public class BattleResultController : MonoBehaviour
     {
         isLeaving = true;
 
-        retryButton.interactable = false;
         returnToTitleButton.interactable = false;
 
         Time.timeScale = 1f;
@@ -247,7 +274,6 @@ public class BattleResultController : MonoBehaviour
     private void CancelLeaving()
     {
         isLeaving = false;
-        retryButton.interactable = true;
         returnToTitleButton.interactable = true;
         resultMessageText.text = "화면을 전환하지 못했습니다. 다시 시도해주세요.";
     }

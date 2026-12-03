@@ -46,6 +46,7 @@ public class SaveSlotController : MonoBehaviour
 
     private void OnEnable()
     {
+        bool played = TutorialHistory.HasPlayed;
         CancelDelete();
     }
 
@@ -99,7 +100,7 @@ public class SaveSlotController : MonoBehaviour
                 continue;
             }
 
-            if (!hasSave)
+            if (!hasSave || RunLifecycle.HasEnded(data))
             {
                 buttonText.text =
                     "슬롯 " + slotNumber + "\n새로 시작하기";
@@ -110,7 +111,9 @@ public class SaveSlotController : MonoBehaviour
                     "슬롯 " + slotNumber
                     + "\n이어하기"
                     + "\nHP " + data.playerHP
-                    + " / " + data.playerMaxHP;
+                    + " / " + data.playerMaxHP
+                    + (!ForestJourney.HasRun(data) ? "" : data.forestRun.phase == ForestPhase.Cleared
+                        ? "  ·  첫 구역 클리어" : "  ·  탐험 " + Mathf.Min(ForestJourney.RoundsFor(data.forestRun), data.forestRun.completedRounds + 1) + " / " + ForestJourney.RoundsFor(data.forestRun));
             }
             else
             {
@@ -198,6 +201,11 @@ public class SaveSlotController : MonoBehaviour
             Debug.LogError("저장 데이터를 불러오지 못했습니다.");
             return;
         }
+
+        if (RunLifecycle.HasEnded(data)) { data = new GameSaveData(); hasSave = false; }
+
+        if (!hasSave) TutorialFlow.Begin(data);
+        else TutorialHistory.ApplyToLoaded(data);
 
         if (!Application.CanStreamedLevelBeLoaded(data.sceneName))
         {

@@ -1,0 +1,35 @@
+도감, 남은 재료 가방, 턴 전환 수정
+2026년 12월 3일
+
+이번 변경
+- 물약 도감은 기본 조합 10종과 첨가제 조합 60종을 이미지와 이름으로 표시합니다.
+- 도감의 물약에 마우스를 올리면 필요한 재료와 효과가 나옵니다.
+- 하단 가방에는 아직 꺼내지 않은 재료만 이미지, 이름, 수량으로 표시합니다.
+- 가방의 재료가 모두 떨어지면 빈 가방 안내를 표시합니다.
+- 턴 전환 시 전체 화면의 가림막은 투명하게 하고, 중앙 안내 띠만 어두운 43% 불투명도로 표시합니다.
+
+나중에 물약 그림을 교체하는 방법
+1. 새 PNG를 Assets/Art/Potion에 넣고 Texture Type을 Sprite (2D and UI)로 설정합니다.
+2. 같은 폴더의 PotionVisualLibrary.asset을 선택합니다.
+3. Entries에서 해당 물약 이름의 Sprite 칸에 새 그림을 넣습니다.
+   비어 있는 칸은 기존 4종의 임시 물약 이미지를 사용합니다.
+   여기서 연결한 그림은 도감, 조합 후보, 날아가는 물약에 공통 적용됩니다.
+
+전투에서 사용하는 재료 그림은 BagManager의 Bag Controller에 있는 재료 아이콘 칸에서 교체합니다.
+전투 손패, 상단 전체 재료 주머니, 하단 남은 재료 가방은 이 연결을 공통 사용합니다.
+시작 상점의 재료 그림은 PreparationController의 Ingredient Sprites에서 연결합니다.
+
+Canvas에서 수정할 곳
+- 도감: BattleHud / MenuOverlay / MenuWindow / CodexPage / RecipeScroll / Viewport / PotionGalleryContent
+- 남은 가방: BagPanel / BagWindow / RemainingMaterialsGrid
+- 턴 배경: TurnPresentation / TurnAnnouncement / TurnBanner의 Image Color
+- 전체 화면 입력판: TurnPresentation / TurnAnnouncement / TurnInputBlocker. 현재 알파는 0입니다.
+
+현재 표시 크기 (1920×1080 기준)
+- 도감 항목 270×154, 물약 이미지 영역 76×80, 이름 영역 246×58
+- 가방 항목 430×156, 재료 이미지 영역 88×112
+- 그림은 Preserve Aspect를 사용하므로 원본 비율이 유지됩니다.
+- 바뀌는 이름, 수량, 효과 설명은 이미지에 합치지 않고 TMP로 표시합니다.
+
+메뉴의 항목은 씬에 저장되어 있습니다. 재생 중 UI 위치를 다시 생성하지 않습니다.
+Tools 메뉴의 배치 도구는 레이아웃을 초기 배치할 때 사용하므로, 수동 편집 후에는 반복 실행할 필요가 없습니다.

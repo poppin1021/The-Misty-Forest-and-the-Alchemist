@@ -1,4 +1,5 @@
-using System;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using TMPro;
@@ -11,6 +12,9 @@ public class BattleHudUI : MonoBehaviour
 {
     [Header("상단 상태 표시")]
     [SerializeField] private TMP_Text healthText;
+    [SerializeField] private TMP_Text armorText;
+    [SerializeField] private TMP_Text coinText;
+    [SerializeField] private bool iconLabels;
     [SerializeField] private TMP_Text locationText;
     [SerializeField] private TMP_Text currentTurnText;
     [SerializeField] private TMP_Text pouchCountText;
@@ -31,12 +35,15 @@ public class BattleHudUI : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private RectTransform mapPage;
     [SerializeField] private TMP_Text mapLocationText;
+    [SerializeField] private ForestMapUI forestMap;
     [SerializeField] private RectTransform pouchPage;
     [SerializeField] private RectTransform codexPage;
 
     [Header("전체 재료 주머니")]
     [SerializeField] private GameObject emptyPouchMessage;
     [SerializeField] private PouchSlot[] pouchSlots;
+
+    [SerializeField] private PotionCodexUI potionGallery;
 
     [Header("물약 도감")]
     [SerializeField] private ScrollRect codexScroll;
@@ -56,6 +63,8 @@ public class BattleHudUI : MonoBehaviour
         public TMP_Text amountText;
     }
 
+    [SerializeField] private HorizontalForestMapUI routeMap;
+    private Coroutine closingMap;
     private BagController battle;
     private float progressUntil;
     private string basicRecipes;
@@ -67,9 +76,10 @@ public class BattleHudUI : MonoBehaviour
     public void Initialize(BagController controller, PauseMenuController pauseMenu, string area)
     {
         battle = controller;
-        locationText.text = area;
+        var run = GameSession.CurrentSave?.forestRun;
+        locationText.text = iconLabels ? "안개숲 · " + (run?.activePath?.round ?? 1) + " / " + ForestJourney.RoundsFor(run) : area;
         mapLocationText.text = "현재 위치\n" + area;
-        pouchCountText.text = $"주머니 {battle.PouchIngredients.Count}";
+        UpdateCounters();
         modal.gameObject.SetActive(false);
         ClearProgress();
         if (pauseMenu != null) pauseMenu.UseSettingsButton(settingsButton);
@@ -78,8 +88,10 @@ public class BattleHudUI : MonoBehaviour
 
     public void SetPlayerStatus(int hp, int maxHp, int armor, bool afterheat)
     {
-        healthText.text = $"연금술사    체력 {hp} / {maxHp}    방어도 {armor}"
-            + (afterheat ? "    잔열" : "");
+        if (iconLabels) {
+            healthText.text = $"{hp} / {maxHp}";
+            if (armorText != null) armorText.text = armor.ToString();
+        } else healthText.text = $"연금술사    체력 {hp} / {maxHp}    방어도 {armor}" + (afterheat ? "    잔열" : "");
     }
 
     public void ShowProgress(string message)
@@ -98,6 +110,7 @@ public class BattleHudUI : MonoBehaviour
     private void LateUpdate()
     {
         if (battle == null) return;
+        UpdateCounters();
         bool available = battle.CanOpenBattleMenu();
         mapButton.interactable = available;
         pouchButton.interactable = available;
@@ -110,9 +123,21 @@ public class BattleHudUI : MonoBehaviour
         }
     }
 
+    private int lastCoins = -1, lastCount = -1;
+    private void UpdateCounters()
+    {
+        int coins = GameSession.CurrentSave?.coins ?? 0;
+        int count = battle?.PouchIngredients.Count ?? 0;
+        if (lastCoins != coins && coinText != null) coinText.text = coins.ToString();
+        if (lastCount != count && pouchCountText != null) pouchCountText.text = iconLabels ? count.ToString() : "주머니 " + count;
+        lastCoins = coins; lastCount = count;
+    }
+
     public void OpenMap()
     {
         if (!battle.CanOpenBattleMenu()) return;
+        if (routeMap != null) routeMap.Show(GameSession.CurrentSave?.forestRun, false);
+        else if (forestMap != null) forestMap.Refresh(GameSession.CurrentSave?.forestRun);
         OpenPanel("지도", mapPage);
     }
 
@@ -151,6 +176,7 @@ public class BattleHudUI : MonoBehaviour
 
     private void OpenPanel(string title, RectTransform page)
     {
+        if (closingMap != null) { StopCoroutine(closingMap); closingMap = null; }
         modalTitle.text = title;
         mapPage.gameObject.SetActive(page == mapPage);
         pouchPage.gameObject.SetActive(page == pouchPage);
@@ -163,8 +189,19 @@ public class BattleHudUI : MonoBehaviour
     public void ClosePanel()
     {
         if (!IsPanelOpen) return;
+        if (mapPage.gameObject.activeSelf && routeMap != null)
+        {
+            if (closingMap == null) closingMap = StartCoroutine(CloseMapRoutine());
+            return;
+        }
         modal.gameObject.SetActive(false);
         EventSystem.current?.SetSelectedGameObject(null);
+    }
+
+    private IEnumerator CloseMapRoutine()
+    {
+        yield return routeMap.Close();
+        modal.gameObject.SetActive(false); EventSystem.current?.SetSelectedGameObject(null); closingMap = null;
     }
 
     public void ShowBasicRecipes()
@@ -179,16 +216,12 @@ public class BattleHudUI : MonoBehaviour
 
     private void ShowRecipes(bool withAdditives)
     {
-        if (withAdditives)
-            codexText.text = additiveRecipes ?? (additiveRecipes = BuildRecipeList(true));
-        else
-            codexText.text = basicRecipes ?? (basicRecipes = BuildRecipeList(false));
         basicTab.color = withAdditives ? inactiveTabColor : activeTabColor;
         additiveTab.color = withAdditives ? activeTabColor : inactiveTabColor;
-        codexScroll.StopMovement();
-        Canvas.ForceUpdateCanvases();
-        LayoutRebuilder.ForceRebuildLayoutImmediate(codexText.rectTransform);
-        codexScroll.verticalNormalizedPosition = 1f;
+        if (potionGallery != null) { potionGallery.Show(withAdditives,battle); return; }
+        codexText.text = withAdditives ? additiveRecipes ?? (additiveRecipes = BuildRecipeList(true)) : basicRecipes ?? (basicRecipes = BuildRecipeList(false));
+        codexScroll.StopMovement();Canvas.ForceUpdateCanvases();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(codexText.rectTransform);codexScroll.verticalNormalizedPosition = 1f;
     }
 
     private static string BuildRecipeList(bool withAdditives)

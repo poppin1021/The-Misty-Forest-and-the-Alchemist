@@ -20,8 +20,11 @@ public class PreparationController : MonoBehaviour
         new IngredientSelectionCardUI[PreparationMarket.IngredientCount];
 
     private PreparationShopData shop;
-    private TMP_Text marketNewsText;
-    private TMP_Text statusText;
+    [SerializeField] private TMP_Text marketNewsText;
+    [SerializeField] private TMP_Text statusText;
+    [SerializeField] private IngredientTooltipUI ingredientTooltip;
+    [SerializeField] private TutorialDirector tutorialDirector;
+    [SerializeField] private PreparationCartUI cartUI;
     private bool isDeparting;
 
     private void Start()
@@ -44,6 +47,7 @@ public class PreparationController : MonoBehaviour
     // 기존 글꼴과 카드 배치를 활용해 소식과 구매 안내를 표시한다.
     private void CreateMarketUI()
     {
+        if (marketNewsText != null && statusText != null) return;
         GameObject newsPanel = new GameObject(
             "MarketNewsPanel", typeof(RectTransform),
             typeof(CanvasRenderer), typeof(Image)
@@ -103,6 +107,9 @@ public class PreparationController : MonoBehaviour
             cards[i].Initialize(
                 i, PreparationMarket.GetDisplayName(i), icon, ChangeCount
             );
+            var hover = cards[i].GetComponent<ShopIngredientTooltip>();
+            if (hover == null) hover = cards[i].gameObject.AddComponent<ShopIngredientTooltip>();
+            hover.Initialize(ingredientTooltip, i, index => { if (tutorialDirector != null) tutorialDirector.IngredientInspected(index); });
         }
     }
 
@@ -121,6 +128,7 @@ public class PreparationController : MonoBehaviour
             return;
         }
 
+        if (change > 0) GameAudioPlayer.Emit(GameSfx.Coin);
         RefreshUI();
     }
 
@@ -132,10 +140,15 @@ public class PreparationController : MonoBehaviour
 
         selectionCountText.text = "남은 코인 " + remainingCoins
             + " / " + shop.budget + "   |   장바구니 " + totalCount + "개";
+        if (cartUI != null)
+        {
+            selectionCountText.text = "남은 코인 " + remainingCoins + " / " + shop.budget;
+            cartUI.Refresh(shop);
+        }
 
         marketNewsText.text = "<b>오늘의 숲 소식</b>\n"
-            + "<color=#BDE5A8>" + shop.harvestNews + "</color>\n"
-            + "<color=#F2B7A0>" + shop.shortageNews + "</color>";
+            + (cartUI != null ? "<color=#36582B>" : "<color=#BDE5A8>") + shop.harvestNews + "</color>\n"
+            + (cartUI != null ? "<color=#8B352A>" : "<color=#F2B7A0>") + shop.shortageNews + "</color>";
 
         for (int i = 0; i < cards.Length; i++)
         {
@@ -146,20 +159,26 @@ public class PreparationController : MonoBehaviour
             );
         }
 
-        bool hasRecipe = HasRecipe(false);
+        bool hasRecipe = TeaBrewing.HasAttackRecipe(GetCartIngredients());
         departButton.interactable = !isDeparting
-            && totalCount >= PreparationMarket.MinimumItemCount && hasRecipe;
+            && totalCount >= PreparationMarket.MinimumItemCount && hasRecipe
+            && TutorialFlow.CanDepart(GameSession.CurrentSave, shop.cartCounts);
 
         statusText.color = Color.white;
 
-        if (totalCount < PreparationMarket.MinimumItemCount)
+        string requirement = TutorialFlow.ShopRequirement(GameSession.CurrentSave, shop.cartCounts);
+        if (!string.IsNullOrEmpty(requirement))
+        {
+            statusText.text = requirement;
+        }
+        else if (totalCount < PreparationMarket.MinimumItemCount)
         {
             statusText.text = "첫 손패를 채울 수 있도록 재료를 최소 "
                 + PreparationMarket.MinimumItemCount + "개 담아주세요.";
         }
         else if (!hasRecipe)
         {
-            statusText.text = "물약을 제조할 수 있는 재료 조합을 함께 담아주세요.";
+            statusText.text = "적에게 피해를 줄 수 있는 조합을 함께 담아주세요.";
         }
         else if (!HasRecipe(true))
         {
@@ -252,7 +271,8 @@ public class PreparationController : MonoBehaviour
     {
         if (isDeparting
             || PreparationMarket.GetTotalCount(shop) < PreparationMarket.MinimumItemCount
-            || !HasRecipe(false))
+            || !TeaBrewing.HasAttackRecipe(GetCartIngredients())
+            || !TutorialFlow.CanDepart(GameSession.CurrentSave, shop.cartCounts))
         {
             return;
         }
@@ -266,9 +286,9 @@ public class PreparationController : MonoBehaviour
             return;
         }
 
-        if (!Application.CanStreamedLevelBeLoaded("BattleTest"))
+        if (!Application.CanStreamedLevelBeLoaded(ForestJourney.Scene))
         {
-            ShowError("Scene List에 BattleTest 씬을 추가해주세요.");
+            ShowError("Scene List에 Exploration 씬을 추가해주세요.");
             return;
         }
 
@@ -278,9 +298,11 @@ public class PreparationController : MonoBehaviour
         updatedSave.bagTokens = GetCartIngredients().ToArray();
         updatedSave.preparationShop = PreparationMarket.AfterPurchase(shop);
         updatedSave.coins = updatedSave.preparationShop.budget;
-        updatedSave.sceneName = "BattleTest";
+        updatedSave.sceneName = "Preparation";
         updatedSave.hasSeenPrologue = true;
         updatedSave.hasBattleState = false;
+        if (!TutorialFlow.IsShop(updatedSave) || !TutorialFlow.StartBattle(updatedSave))
+            ForestJourney.Start(updatedSave, System.Guid.NewGuid().GetHashCode());
 
         if (!SaveSystem.Save(slotNumber, updatedSave))
         {
@@ -291,8 +313,21 @@ public class PreparationController : MonoBehaviour
         GameSession.SelectSave(slotNumber, updatedSave);
         isDeparting = true;
         RefreshUI();
-        if (!SceneTransition.LoadScene("BattleTest", CancelDeparture))
+        if (!SceneTransition.LoadScene(updatedSave.sceneName, CancelDeparture))
             CancelDeparture();
+    }
+
+    internal bool TutorialReady => shop != null && cards[0] != null;
+    internal int TutorialCount(int index) => shop.cartCounts[index];
+    internal RectTransform TutorialList => ingredientList as RectTransform;
+    internal RectTransform TutorialCard(int index) => cards[index].CardRect;
+    internal RectTransform TutorialCoins => selectionCountText.rectTransform;
+    internal RectTransform TutorialNews => marketNewsText.transform.parent as RectTransform;
+    internal RectTransform TutorialDepart => departButton.transform as RectTransform;
+    internal bool SaveTutorialState(GameSaveData next, out string message)
+    {
+        if (!ForestJourney.Commit(next, out message)) return false;
+        RefreshUI(); return true;
     }
 
     private void ShowError(string message)

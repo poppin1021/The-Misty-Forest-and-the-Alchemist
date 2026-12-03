@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9f4928603d4d134d9a73c27cab05a39, type: 3}
+  m_Name: RelicVisualLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::RelicVisualLibrary
+  entries:
+  - id: ember_charm
+    sprite: {fileID: 8864157808289159853, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: bark_brooch
+    sprite: {fileID: 7979484199179831176, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: dew_vial
+    sprite: {fileID: 1569524561259950364, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: moth_lantern
+    sprite: {fileID: -7949627988815246538, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: merchant_seal
+    sprite: {fileID: -7589133802873096851, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: moss_heart
+    sprite: {fileID: 4041685264555059117, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: herbal_cup
+    sprite: {fileID: 3447704263123544636, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: camp_twig
+    sprite: {fileID: -965246694593475106, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: glass_hourglass
+    sprite: {fileID: 1089550215378912571, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: alchemy_spoon
+    sprite: {fileID: -8512401144108330791, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}

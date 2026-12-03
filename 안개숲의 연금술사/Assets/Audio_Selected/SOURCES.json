@@ -1,0 +1,41 @@
+[
+  {
+    "cue": "PotionThrow",
+    "author": "DustyWind",
+    "id": 715784,
+    "source": "https://freesound.org/people/DustyWind/sounds/715784/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://cdn.freesound.org/previews/715/715784_7943867-hq.mp3",
+    "format": "Freesound public high-quality MP3 preview",
+    "file": "PotionThrow_715784.mp3",
+    "bytes": 23760,
+    "sha256": "6b58e5398290fc83b7b7d5166d942abb59831f977b44a11e51e712cb37bb1c76"
+  },
+  {
+    "cue": "Hit",
+    "author": "thefsoundman",
+    "id": 118513,
+    "source": "https://freesound.org/people/thefsoundman/sounds/118513/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://cdn.freesound.org/previews/118/118513_2136023-hq.mp3",
+    "format": "Freesound public high-quality MP3 preview",
+    "file": "Hit_118513.mp3",
+    "bytes": 9807,
+    "sha256": "3843df72e4433db9cf6ebc68314494ad843b6ab97c2f16df33728cb4488504a3"
+  },
+  {
+    "cue": "Coin",
+    "author": "colorsCrimsonTears",
+    "id": 566201,
+    "source": "https://freesound.org/people/colorsCrimsonTears/sounds/566201/",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "download": "https://cdn.freesound.org/previews/566/566201_11785387-hq.mp3",
+    "format": "Freesound public high-quality MP3 preview",
+    "file": "Coin_566201.mp3",
+    "bytes": 23328,
+    "sha256": "cdc77e20d87a76509abef8b51fbf348a01f4857a86f768f2a295408456ad91c9"
+  }
+]

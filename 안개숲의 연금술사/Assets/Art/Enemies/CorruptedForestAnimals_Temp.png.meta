@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: 61b2892541b3fd84ab21331185347c74
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8370120420372543924
+    second: CorruptedForestAnimals_Temp_0
+  - first:
+      213: 6755776101697579910
+    second: CorruptedForestAnimals_Temp_1
+  - first:
+      213: 1338256251008531592
+    second: CorruptedForestAnimals_Temp_2
+  - first:
+      213: -6833921601446718021
+    second: CorruptedForestAnimals_Temp_3
+  - first:
+      213: -5165071499128451477
+    second: CorruptedForestAnimals_Temp_4
+  - first:
+      213: 4957216188987718708
+    second: CorruptedForestAnimals_Temp_5
+  - first:
+      213: 8190576002043138359
+    second: CorruptedForestAnimals_Temp_6
+  - first:
+      213: 5749226590738449717
+    second: CorruptedForestAnimals_Temp_7
+  - first:
+      213: -3669237768003483541
+    second: CorruptedForestAnimals_Temp_8
+  - first:
+      213: -4836324270361544138
+    second: CorruptedForestAnimals_Temp_9
+  - first:
+      213: 5540668960945024951
+    second: CorruptedForestAnimals_Temp_10
+  - first:
+      213: 1943670500802323901
+    second: CorruptedForestAnimals_Temp_11
+  - first:
+      213: -8378593109526464101
+    second: CorruptedForestAnimals_Temp_12
+  - first:
+      213: -4032468158246042671
+    second: CorruptedForestAnimals_Temp_13
+  - first:
+      213: -8922961411430226467
+    second: CorruptedForestAnimals_Temp_14
+  - first:
+      213: -1425098804890474697
+    second: CorruptedForestAnimals_Temp_15
+  - first:
+      213: -1201883268845932253
+    second: CorruptedForestAnimals_Temp_16
+  - first:
+      213: -3009583763710972156
+    second: CorruptedForestAnimals_Temp_17
+  - first:
+      213: 807412865725406093
+    second: CorruptedForestAnimals_Temp_18
+  - first:
+      213: -3922954974980836850
+    second: CorruptedForestAnimals_Temp_19
+  - first:
+      213: -8150427969107291070
+    second: CorruptedForestAnimals_Temp_20
+  - first:
+      213: -327437259101436712
+    second: CorruptedForestAnimals_Temp_21
+  - first:
+      213: -7287387218029594842
+    second: CorruptedForestAnimals_Temp_22
+  - first:
+      213: 6828410117531880766
+    second: CorruptedForestAnimals_Temp_23
+  - first:
+      213: -9194625425542333670
+    second: CorruptedForestAnimals_Temp_24
+  - first:
+      213: 9105199755767648582
+    second: CorruptedForestAnimals_Temp_25
+  - first:
+      213: -8012875399826947152
+    second: CorruptedForestAnimals_Temp_26
+  - first:
+      213: 8687701594112234032
+    second: CorruptedForestAnimals_Temp_27
+  - first:
+      213: -304480681847011540
+    second: CorruptedForestAnimals_Temp_28
+  - first:
+      213: -1631910383740767801
+    second: CorruptedForestAnimals_Temp_29
+  - first:
+      213: 8007654784949657739
+    second: CorruptedForestAnimals_Temp_30
+  - first:
+      213: -4114773649003073940
+    second: CorruptedForestAnimals_Temp_31
+  - first:
+      213: -8487020582028109029
+    second: CorruptedForestAnimals_Temp_32
+  - first:
+      213: -8221468412216862006
+    second: CorruptedForestAnimals_Temp_33
+  - first:
+      213: 8103568909401020648
+    second: CorruptedForestAnimals_Temp_34
+  - first:
+      213: 3734754172707154605
+    second: CorruptedForestAnimals_Temp_35
+  - first:
+      213: -3945780215621990687
+    second: CorruptedForestAnimals_Temp_36
+  - first:
+      213: 6123805747443090809
+    second: CorruptedForestAnimals_Temp_37
+  - first:
+      213: -4107309240296656399
+    second: CorruptedForestAnimals_Temp_38
+  - first:
+      213: 9193717469134087344
+    second: CorruptedForestAnimals_Temp_39
+  - first:
+      213: -1325418197640915481
+    second: CorruptedForestAnimals_Temp_40
+  - first:
+      213: -6856130379683789683
+    second: CorruptedForestAnimals_Temp_41
+  - first:
+      213: -6082071669786616933
+    second: CorruptedForestAnimals_Temp_42
+  - first:
+      213: 6682241268700353550
+    second: CorruptedForestAnimals_Temp_43
+  - first:
+      213: 1717343462150756774
+    second: CorruptedForestAnimals_Temp_44
+  - first:
+      213: -2131117211797176914
+    second: CorruptedForestAnimals_Temp_45
+  - first:
+      213: 7981733033094959543
+    second: CorruptedForestAnimals_Temp_46
+  - first:
+      213: -5144096952948555944
+    second: CorruptedForestAnimals_Temp_47
+  - first:
+      213: 3798372609130411107
+    second: CorruptedForestAnimals_Temp_48
+  - first:
+      213: 7878880977357884021
+    second: CorruptedForestAnimals_Temp_49
+  - first:
+      213: 5901564932860279859
+    second: CorruptedForestAnimals_Temp_50
+  - first:
+      213: 3962897929031059003
+    second: CorruptedForestAnimals_Temp_51
+  - first:
+      213: 3944098696343305917
+    second: CorruptedForestAnimals_Temp_52
+  - first:
+      213: -8064816855465325266
+    second: CorruptedForestAnimals_Temp_53
+  - first:
+      213: -2273882380370935510
+    second: CorruptedForestAnimals_Temp_54
+  - first:
+      213: 2338491452185806547
+    second: CorruptedForestAnimals_Temp_55
+  - first:
+      213: 1074008546232767633
+    second: CorruptedForestAnimals_Temp_56
+  - first:
+      213: 5505174715333144050
+    second: CorruptedForestAnimals_Temp_57
+  - first:
+      213: -3926806781124898855
+    second: CorruptedForestAnimals_Temp_58
+  - first:
+      213: 2832622866100361898
+    second: CorruptedForestAnimals_Temp_59
+  - first:
+      213: -2985474742929352637
+    second: CorruptedForestAnimals_Temp_60
+  - first:
+      213: -5769687250110802033
+    second: CorruptedForestAnimals_Temp_61
+  - first:
+      213: -1725345495910282085
+    second: CorruptedForestAnimals_Temp_62
+  - first:
+      213: -8691124152588455218
+    second: CorruptedForestAnimals_Temp_63
+  - first:
+      213: 6966710057087967357
+    second: CorruptedForestAnimals_Temp_64
+  - first:
+      213: 8377997164600303184
+    second: CorruptedForestAnimals_Temp_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: roe
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 611
+        width: 352
+        height: 245
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa11c83464ac9014ea72bf9238e779ca
+      internalID: -597377152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wolf
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 610
+        width: 385
+        height: 253
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d6c6832f5766684996f37ff9e164d8f
+      internalID: -1822998213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fox
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 617
+        width: 392
+        height: 223
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a745b208346c1b4ea44b049e8b8c12a
+      internalID: -1413740630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: owl
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 117
+        width: 305
+        height: 288
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0610ce1aa54f147b6c3c3a4ce1973f
+      internalID: -750351563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bear
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 125
+        width: 330
+        height: 276
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9701d8dad28566f4b875a1547c7f21ab
+      internalID: 1282582592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stag
+      rect:
+        serializedVersion: 2
+        x: 1069
+        y: 126
+        width: 388
+        height: 278
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce3338efb4d438e48bcad5604f8dacc3
+      internalID: -926472541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c0728eab68747c04b9bb1c6e7925a494
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bear: 1282582592
+      fox: -1413740630
+      owl: -750351563
+      roe: -597377152
+      stag: -926472541
+      wolf: -1822998213
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

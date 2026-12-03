@@ -1,11 +1,11 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
-// UI ÀÌ¹ÌÁöÀÇ µ¹Áø°ú ¿øÀ§Ä¡ º¹±Í¸¦ Ã³¸®ÇÑ´Ù.
+// UI ì´ë¯¸ì§€ì˜ ëŒì§„ê³¼ ì›ìœ„ì¹˜ ë³µê·€ë¥¼ ì²˜ë¦¬í•œë‹¤.
 [RequireComponent(typeof(RectTransform))]
 public class AttackMotionUI : MonoBehaviour
 {
-    [Header("µ¹Áø °Å¸®¿Í ½Ã°£")]
+    [Header("ëŒì§„ ê±°ë¦¬ì™€ ì‹œê°„")]
     [SerializeField] private float lungeDistance = 100f;
     [SerializeField] private float forwardDuration = 0.12f;
     [SerializeField] private float impactHoldDuration = 0.06f;
@@ -19,7 +19,7 @@ public class AttackMotionUI : MonoBehaviour
         targetRect = GetComponent<RectTransform>();
     }
 
-    // °¡Àå ¾ÕÀ¸·Î ÀÌµ¿ÇÑ ¼ø°£¿¡ Àü´Ş¹ŞÀº °ø°İ ÇÔ¼ö¸¦ ½ÇÇàÇÑ´Ù.
+    // ê°€ì¥ ì•ìœ¼ë¡œ ì´ë™í•œ ìˆœê°„ì— ì „ë‹¬ë°›ì€ ê³µê²© í•¨ìˆ˜ë¥¼ ì‹¤í–‰í•œë‹¤.
     public IEnumerator PlayAttack(System.Action onImpact)
     {
         if (!isActiveAndEnabled)
@@ -33,6 +33,7 @@ public class AttackMotionUI : MonoBehaviour
             startPosition + Vector2.left * lungeDistance;
 
         IsPlaying = true;
+        GameAudioPlayer.Emit(GameSfx.AttackWind);
         try
         {
             yield return MoveTo(
@@ -40,7 +41,7 @@ public class AttackMotionUI : MonoBehaviour
 
             onImpact?.Invoke();
 
-            yield return new WaitForSeconds(
+            yield return BattlePacing.Wait(
                 Mathf.Max(0f, impactHoldDuration));
 
             yield return MoveTo(
@@ -49,7 +50,7 @@ public class AttackMotionUI : MonoBehaviour
         finally
         {
             IsPlaying = false;
-            // ¿¬ÃâÀÌ ³¡³ª°Å³ª Áß´ÜµÇ¸é ¿ø·¡ À§Ä¡·Î µ¹·Á³õ´Â´Ù.
+            // ì—°ì¶œì´ ëë‚˜ê±°ë‚˜ ì¤‘ë‹¨ë˜ë©´ ì›ë˜ ìœ„ì¹˜ë¡œ ëŒë ¤ë†“ëŠ”ë‹¤.
             if (targetRect != null)
             {
                 targetRect.anchoredPosition = startPosition;
@@ -65,7 +66,7 @@ public class AttackMotionUI : MonoBehaviour
 
         while (elapsed < moveDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
 
             float progress =
                 Mathf.Clamp01(elapsed / moveDuration);

@@ -1,0 +1,764 @@
+fileFormatVersion: 2
+guid: 9968144411fd6e045bd216d6233fbbfb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5522958275249275110
+    second: ATTACKICON_0
+  - first:
+      213: -1746193808658033673
+    second: ATTACKICON_1
+  - first:
+      213: -2966487180649828768
+    second: ATTACKICON_2
+  - first:
+      213: 7361621857885823627
+    second: ATTACKICON_3
+  - first:
+      213: 2476071690695797829
+    second: ATTACKICON_4
+  - first:
+      213: 3750843745678843200
+    second: ATTACKICON_5
+  - first:
+      213: 2193562717095426089
+    second: ATTACKICON_6
+  - first:
+      213: -1378544789314971599
+    second: ATTACKICON_7
+  - first:
+      213: 237826843883181608
+    second: ATTACKICON_8
+  - first:
+      213: 6762136054803730261
+    second: ATTACKICON_9
+  - first:
+      213: 8909778681734908225
+    second: ATTACKICON_10
+  - first:
+      213: -7369245301607518474
+    second: ATTACKICON_11
+  - first:
+      213: 1616021369778266457
+    second: ATTACKICON_12
+  - first:
+      213: -887648063933042268
+    second: ATTACKICON_13
+  - first:
+      213: -6794680087113055923
+    second: ATTACKICON_14
+  - first:
+      213: -6475114009534312551
+    second: ATTACKICON_15
+  - first:
+      213: -8169607116680019973
+    second: ATTACKICON_16
+  - first:
+      213: 1319184529247848503
+    second: ATTACKICON_17
+  - first:
+      213: -4301477412431461851
+    second: ATTACKICON_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ATTACKICON_0
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 398
+        width: 136
+        height: 121
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e089891a4d75ac40800000000000000
+      internalID: 5522958275249275110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_1
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 355
+        width: 163
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f393f59bf544c7e0800000000000000
+      internalID: -1746193808658033673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 356
+        width: 117
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06eed9650abe4d6d0800000000000000
+      internalID: -2966487180649828768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_3
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 355
+        width: 205
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b822902831cb92660800000000000000
+      internalID: 7361621857885823627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_4
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 406
+        width: 130
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ce25a7516cc5220800000000000000
+      internalID: 2476071690695797829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_5
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 358
+        width: 162
+        height: 159
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04dde2d838cad0430800000000000000
+      internalID: 3750843745678843200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_6
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 378
+        width: 130
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92873015ba9117e10800000000000000
+      internalID: 2193562717095426089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_7
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 357
+        width: 51
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1385ae561dc6edce0800000000000000
+      internalID: -1378544789314971599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_8
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 159
+        width: 119
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82695b3214eec4300800000000000000
+      internalID: 237826843883181608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_9
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 110
+        width: 147
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f007d1aeee7dd50800000000000000
+      internalID: 6762136054803730261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_10
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 96
+        width: 115
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14948284184e5ab70800000000000000
+      internalID: 8909778681734908225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_11
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 151
+        width: 119
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fea7fe217e2bb990800000000000000
+      internalID: -7369245301607518474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_12
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 106
+        width: 151
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951e21fafd24d6610800000000000000
+      internalID: 1616021369778266457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_13
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 99
+        width: 69
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a135bfe9c07ea3f0800000000000000
+      internalID: -887648063933042268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_14
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 164
+        width: 46
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41c435e57274b1a0800000000000000
+      internalID: -6794680087113055923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_15
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 161
+        width: 115
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f4d8d6d16c326a0800000000000000
+      internalID: -6475114009534312551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_16
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 114
+        width: 150
+        height: 147
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bffb8cf9c99bf9e80800000000000000
+      internalID: -8169607116680019973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_17
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 94
+        width: 91
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738420b075fae4210800000000000000
+      internalID: 1319184529247848503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ATTACKICON_18
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 176
+        width: 48
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52208a665151e44c0800000000000000
+      internalID: -4301477412431461851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentAttack
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 355
+        width: 175
+        height: 164
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f61fae71fc2ee8841ae7d63a0490866c
+      internalID: -1509874823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentPrepare
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 355
+        width: 205
+        height: 168
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f15fa975e2f617f4c86dac3d14da034d
+      internalID: 1111955408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentBleed
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 357
+        width: 183
+        height: 161
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3199ac09424d8f746bfbf827b40deb29
+      internalID: -2109907258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentWeak
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 96
+        width: 161
+        height: 170
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddbac6fb097d866428e4133105f9c076
+      internalID: 1151074811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentCorrupt
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 99
+        width: 189
+        height: 165
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de1a9f50ebba0584f91ec21170867ce1
+      internalID: 1699478979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IntentStrength
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 94
+        width: 179
+        height: 169
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6acd98c2e4b2ba4e88c5010ada4b06f
+      internalID: -427579540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e6b9ba3fd9152db458090dc85348232b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ATTACKICON_0: 5522958275249275110
+      ATTACKICON_1: -1746193808658033673
+      ATTACKICON_10: 8909778681734908225
+      ATTACKICON_11: -7369245301607518474
+      ATTACKICON_12: 1616021369778266457
+      ATTACKICON_13: -887648063933042268
+      ATTACKICON_14: -6794680087113055923
+      ATTACKICON_15: -6475114009534312551
+      ATTACKICON_16: -8169607116680019973
+      ATTACKICON_17: 1319184529247848503
+      ATTACKICON_18: -4301477412431461851
+      ATTACKICON_2: -2966487180649828768
+      ATTACKICON_3: 7361621857885823627
+      ATTACKICON_4: 2476071690695797829
+      ATTACKICON_5: 3750843745678843200
+      ATTACKICON_6: 2193562717095426089
+      ATTACKICON_7: -1378544789314971599
+      ATTACKICON_8: 237826843883181608
+      ATTACKICON_9: 6762136054803730261
+      IntentAttack: -1509874823
+      IntentBleed: -2109907258
+      IntentCorrupt: 1699478979
+      IntentPrepare: 1111955408
+      IntentStrength: -427579540
+      IntentWeak: 1151074811
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

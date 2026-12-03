@@ -368,10 +368,10 @@ public static class EditableBattleUiInstaller
         announcement.alpha = 1f;
         announcement.blocksRaycasts = false;
 
-        Image shade = Panel("TurnInputBlocker", overlay.transform, new Color(0f, 0f, 0f, 0.08f));
+        Image shade = Panel("TurnInputBlocker", overlay.transform, Color.clear);
         Stretch(shade.rectTransform);
         shade.raycastTarget = true;
-        Image banner = Panel("TurnBanner", overlay.transform, new Color(0.05f, 0.08f, 0.12f, 0.92f));
+        Image banner = Panel("TurnBanner", overlay.transform, new Color(0.035f, 0.05f, 0.07f, 0.43f));
         RectTransform bannerRect = banner.rectTransform;
         bannerRect.anchorMin = new Vector2(0f, 0.5f);
         bannerRect.anchorMax = new Vector2(1f, 0.5f);

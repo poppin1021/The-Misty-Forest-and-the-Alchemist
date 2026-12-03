@@ -1,28 +1,59 @@
-using TMPro;
+ï»¿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 
-// Á¶ÇÕ ¸ñ·Ï ÇÑ Ä­ÀÇ Àç·á ÀÌ¹ÌÁö¿Í ¹°¾à ÀÌ¸§À» Ç¥½ÃÇÑ´Ù.
-public class RecipeOptionUI : MonoBehaviour
+// í›„ë³´ì—ëŠ” ì™„ì„± ë¬¼ì•½ê³¼ ì´ë¦„ë§Œ í‘œì‹œí•˜ê³ , ì¡°í•©ë²•ì€ ê³µìš© ì„¤ëª…ì°½ì— í‘œì‹œí•œë‹¤.
+public class RecipeOptionUI : MonoBehaviour, ITooltipSource,
+    IPointerEnterHandler, IPointerMoveHandler, IPointerExitHandler
 {
-    [SerializeField] private Image ingredientIcon;
+    [FormerlySerializedAs("ingredientIcon")]
+    [SerializeField] private Image potionIcon;
     [SerializeField] private TMP_Text potionNameText;
+    private IngredientTooltipUI tooltip;
+    private BagController battle;
+    private ScrollRect scroll;
+    private string title, recipe;
+    private bool hovered;
+    private Vector2 pointer;
+    private Camera pointerCamera;
 
-    public void Setup(
-        Sprite ingredientSprite,
-        string potionName,
-        string requirement)
+    public bool CanShowTooltip => hovered && isActiveAndEnabled && battle != null
+        && battle.CanDragTokens() && !string.IsNullOrEmpty(recipe)
+        && RectTransformUtility.RectangleContainsScreenPoint(transform as RectTransform, pointer, pointerCamera)
+        && (scroll == null || scroll.viewport == null
+            || RectTransformUtility.RectangleContainsScreenPoint(scroll.viewport, pointer, pointerCamera));
+
+    public void Setup(Sprite sprite, string potionName, string requiredIngredients,
+        IngredientTooltipUI tooltipUI, BagController controller)
     {
-        ingredientIcon.sprite = ingredientSprite;
-        ingredientIcon.preserveAspect = true;
-        ingredientIcon.enabled = ingredientSprite != null;
-
+        Clear();
+        potionIcon.sprite = sprite;
+        potionIcon.preserveAspect = true;
+        potionIcon.enabled = sprite != null;
         potionNameText.text = potionName;
-
-        if (!string.IsNullOrEmpty(requirement))
-        {
-            potionNameText.text +=
-                "\n<size=18>" + requirement + "</size>";
-        }
+        title = potionName;
+        recipe = requiredIngredients;
+        tooltip = tooltipUI;
+        battle = controller;
+        scroll = GetComponentInParent<ScrollRect>(true);
     }
+    public void OnPointerEnter(PointerEventData e)
+    {
+        if (e.dragging) return;
+        hovered = true; Track(e);
+        if (tooltip != null && CanShowTooltip)
+            tooltip.Show(this, title, "ë¬¼ì•½ ì¡°í•©ë²•", recipe, pointer, pointerCamera);
+    }
+    public void OnPointerMove(PointerEventData e)
+    {
+        Track(e);
+        if (e.dragging) { Clear(); return; }
+        if (tooltip != null) tooltip.Move(this, pointer, pointerCamera);
+    }
+    public void OnPointerExit(PointerEventData e) { Clear(); }
+    private void OnDisable() { Clear(); }
+    private void Track(PointerEventData e) { pointer = e.position; pointerCamera = e.enterEventCamera; }
+    private void Clear() { hovered = false; if (tooltip != null) tooltip.Hide(this); }
 }

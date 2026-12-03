@@ -1,0 +1,1536 @@
+fileFormatVersion: 2
+guid: b1fe891262691c44fae893ed7283e25a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9162284699931416660
+    second: Relic_camp_twig_0
+  - first:
+      213: 8309998718197220568
+    second: Relic_camp_twig_1
+  - first:
+      213: -3773070997848135977
+    second: Relic_camp_twig_2
+  - first:
+      213: -7048228403598754956
+    second: Relic_camp_twig_3
+  - first:
+      213: -509955291049886612
+    second: Relic_camp_twig_4
+  - first:
+      213: 5544935094797331361
+    second: Relic_camp_twig_5
+  - first:
+      213: -8522446693188100986
+    second: Relic_camp_twig_6
+  - first:
+      213: 7363408688892910168
+    second: Relic_camp_twig_7
+  - first:
+      213: -3908872989496478674
+    second: Relic_camp_twig_8
+  - first:
+      213: 8779403726589451779
+    second: Relic_camp_twig_9
+  - first:
+      213: 7855539444284380085
+    second: Relic_camp_twig_10
+  - first:
+      213: -5689958570293082892
+    second: Relic_camp_twig_11
+  - first:
+      213: 2612215369720661288
+    second: Relic_camp_twig_12
+  - first:
+      213: -3474469412578287849
+    second: Relic_camp_twig_13
+  - first:
+      213: -3628793671686182583
+    second: Relic_camp_twig_14
+  - first:
+      213: 4508392080899583156
+    second: Relic_camp_twig_15
+  - first:
+      213: 6292258426912295197
+    second: Relic_camp_twig_16
+  - first:
+      213: -1387569306043349326
+    second: Relic_camp_twig_17
+  - first:
+      213: -2490343970617534447
+    second: Relic_camp_twig_18
+  - first:
+      213: -2387542073261517197
+    second: Relic_camp_twig_19
+  - first:
+      213: -3467415974868746371
+    second: Relic_camp_twig_20
+  - first:
+      213: -104290156851290093
+    second: Relic_camp_twig_21
+  - first:
+      213: -3341621987561590154
+    second: Relic_camp_twig_22
+  - first:
+      213: -6384980583801536433
+    second: Relic_camp_twig_23
+  - first:
+      213: -5186340447964829675
+    second: Relic_camp_twig_24
+  - first:
+      213: -8196050754441744414
+    second: Relic_camp_twig_25
+  - first:
+      213: -4992207735228192823
+    second: Relic_camp_twig_26
+  - first:
+      213: 4372359056837101968
+    second: Relic_camp_twig_27
+  - first:
+      213: 2201597019360268422
+    second: Relic_camp_twig_28
+  - first:
+      213: 332526466473590702
+    second: Relic_camp_twig_29
+  - first:
+      213: 1811114861991465282
+    second: Relic_camp_twig_30
+  - first:
+      213: -6379668846749559161
+    second: Relic_camp_twig_31
+  - first:
+      213: -1625472476657233915
+    second: Relic_camp_twig_32
+  - first:
+      213: -2728074708210648979
+    second: Relic_camp_twig_33
+  - first:
+      213: 5346226116092622639
+    second: Relic_camp_twig_34
+  - first:
+      213: 9196220263975176555
+    second: Relic_camp_twig_35
+  - first:
+      213: -4831011092849319952
+    second: Relic_camp_twig_36
+  - first:
+      213: 5747498696656837314
+    second: Relic_camp_twig_37
+  - first:
+      213: 1558716539728850298
+    second: Relic_camp_twig_38
+  - first:
+      213: 8581750274680594545
+    second: Relic_camp_twig_39
+  - first:
+      213: -4163332393028873276
+    second: Relic_camp_twig_40
+  - first:
+      213: 1769325594767519545
+    second: Relic_camp_twig_41
+  - first:
+      213: 958183666300859767
+    second: Relic_camp_twig_42
+  - first:
+      213: 4779611449835462272
+    second: Relic_camp_twig_43
+  - first:
+      213: -4915725402098983122
+    second: Relic_camp_twig_44
+  - first:
+      213: -5950300825080230901
+    second: Relic_camp_twig_45
+  - first:
+      213: -7909946256829152120
+    second: Relic_camp_twig_46
+  - first:
+      213: -9061363152609666160
+    second: Relic_camp_twig_47
+  - first:
+      213: -7464893454545673391
+    second: Relic_camp_twig_48
+  - first:
+      213: 7803629668853387229
+    second: Relic_camp_twig_49
+  - first:
+      213: -3410052442947319041
+    second: Relic_camp_twig_50
+  - first:
+      213: -3931057081952537680
+    second: Relic_camp_twig_51
+  - first:
+      213: -7652453951516501440
+    second: Relic_camp_twig_52
+  - first:
+      213: 7150487945163721898
+    second: Relic_camp_twig_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Relic_camp_twig_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1233
+        height: 1231
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45898660469f62f70800000000000000
+      internalID: 9162284699931416660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_1
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1152
+        width: 12
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4c8125ecb035370800000000000000
+      internalID: 8309998718197220568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_2
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1196
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6eee40beb53abc0800000000000000
+      internalID: -3773070997848135977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_3
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1173
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b7dab2c99af2e90800000000000000
+      internalID: -7048228403598754956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_4
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 1206
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cf3a95d564ce8f0800000000000000
+      internalID: -509955291049886612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_5
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 1195
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abedf3271193fc40800000000000000
+      internalID: 5544935094797331361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_6
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 1181
+        width: 92
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c125be2ef2ab980800000000000000
+      internalID: -8522446693188100986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_7
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 1120
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a9c758035103660800000000000000
+      internalID: 7363408688892910168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_8
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1030
+        width: 74
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2471f4e9b4e0c9c0800000000000000
+      internalID: -3908872989496478674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_9
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 1014
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30eda1f8c25b6d970800000000000000
+      internalID: 8779403726589451779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_10
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 978
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3d3af018b740d60800000000000000
+      internalID: 7855539444284380085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_11
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 953
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4cdf6b3d43901b0800000000000000
+      internalID: -5689958570293082892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_12
+      rect:
+        serializedVersion: 2
+        x: 1059
+        y: 955
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8250405e904704420800000000000000
+      internalID: 2612215369720661288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_13
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 956
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f9f405a7438cfc0800000000000000
+      internalID: -3474469412578287849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_14
+      rect:
+        serializedVersion: 2
+        x: 1119
+        y: 950
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949a5fbb16fe3adc0800000000000000
+      internalID: -3628793671686182583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_15
+      rect:
+        serializedVersion: 2
+        x: 1151
+        y: 951
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc243a06b6019e30800000000000000
+      internalID: 4508392080899583156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_16
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 937
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19c01393b7925750800000000000000
+      internalID: 6292258426912295197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_17
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 939
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b60d0c511d5ebce0800000000000000
+      internalID: -1387569306043349326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_18
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 937
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1185ec66a55807dd0800000000000000
+      internalID: -2490343970617534447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_19
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 931
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37692f4522fbdded0800000000000000
+      internalID: -2387542073261517197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_20
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 923
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ffe61ca8341efc0800000000000000
+      internalID: -3467415974868746371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_21
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 931
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3102f47a7ac7d8ef0800000000000000
+      internalID: -104290156851290093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_22
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 867
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672b1c9c18c20a1d0800000000000000
+      internalID: -3341621987561590154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_23
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 787
+        width: 24
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f404eb4fcfdf367a0800000000000000
+      internalID: -6384980583801536433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_24
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 771
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518e0da47da6608b0800000000000000
+      internalID: -5186340447964829675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_25
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 477
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef6d6c6347c14e80800000000000000
+      internalID: -8196050754441744414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_26
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 353
+        width: 31
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c724c0c38d18bab0800000000000000
+      internalID: -4992207735228192823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_27
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 308
+        width: 34
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 099cc3d756dbdac30800000000000000
+      internalID: 4372359056837101968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_28
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 294
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680178513d4ad8e10800000000000000
+      internalID: 2201597019360268422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_29
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 295
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaff2983f0f5d9400800000000000000
+      internalID: 332526466473590702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_30
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 280
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2419e6c0f5f522910800000000000000
+      internalID: 1811114861991465282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_31
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 282
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 786dddc1cfcd677a0800000000000000
+      internalID: -6379668846749559161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_32
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 245
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 500dba405692179e0800000000000000
+      internalID: -1625472476657233915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_33
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 242
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d687060c18ee32ad0800000000000000
+      internalID: -2728074708210648979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_34
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 222
+        width: 12
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f27fd9ab35c913a40800000000000000
+      internalID: 5346226116092622639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_35
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 168
+        width: 38
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b694d7e3b998f9f70800000000000000
+      internalID: 9196220263975176555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_36
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 209
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff9eb0c10dc4fcb0800000000000000
+      internalID: -4831011092849319952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_37
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 168
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca5041fc9733cf40800000000000000
+      internalID: 5747498696656837314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_38
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 172
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d60183f6ca1a510800000000000000
+      internalID: 1558716539728850298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_39
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 150
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170a2712860881770800000000000000
+      internalID: 8581750274680594545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_40
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 144
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c313af2f3fd836c0800000000000000
+      internalID: -4163332393028873276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_41
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 132
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93fef101148ed8810800000000000000
+      internalID: 1769325594767519545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_42
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 128
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775b173c7f62c4d00800000000000000
+      internalID: 958183666300859767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_43
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 95
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08e15d74a47945240800000000000000
+      internalID: 4779611449835462272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_44
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 39
+        width: 104
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f968a9ac5d7cbb0800000000000000
+      internalID: -4915725402098983122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_45
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 101
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c0166fce84c6da0800000000000000
+      internalID: -5950300825080230901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_46
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 57
+        width: 56
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8848441c9c93a3290800000000000000
+      internalID: -7909946256829152120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_47
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 99
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09b13ebc8329f3280800000000000000
+      internalID: -9061363152609666160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_48
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 102
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153aaab24fe576890800000000000000
+      internalID: -7464893454545673391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_49
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 89
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddf84b2a6df0c4c60800000000000000
+      internalID: 7803629668853387229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_50
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 71
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa0ca0de5f0da0d0800000000000000
+      internalID: -3410052442947319041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_51
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 53
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b37f6e59641279c0800000000000000
+      internalID: -3931057081952537680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_52
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 51
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04a13dfeca50dc590800000000000000
+      internalID: -7652453951516501440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Relic_camp_twig_53
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 25
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac4236b6e2ab3360800000000000000
+      internalID: 7150487945163721898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Relic_camp_twig_0: 9162284699931416660
+      Relic_camp_twig_1: 8309998718197220568
+      Relic_camp_twig_10: 7855539444284380085
+      Relic_camp_twig_11: -5689958570293082892
+      Relic_camp_twig_12: 2612215369720661288
+      Relic_camp_twig_13: -3474469412578287849
+      Relic_camp_twig_14: -3628793671686182583
+      Relic_camp_twig_15: 4508392080899583156
+      Relic_camp_twig_16: 6292258426912295197
+      Relic_camp_twig_17: -1387569306043349326
+      Relic_camp_twig_18: -2490343970617534447
+      Relic_camp_twig_19: -2387542073261517197
+      Relic_camp_twig_2: -3773070997848135977
+      Relic_camp_twig_20: -3467415974868746371
+      Relic_camp_twig_21: -104290156851290093
+      Relic_camp_twig_22: -3341621987561590154
+      Relic_camp_twig_23: -6384980583801536433
+      Relic_camp_twig_24: -5186340447964829675
+      Relic_camp_twig_25: -8196050754441744414
+      Relic_camp_twig_26: -4992207735228192823
+      Relic_camp_twig_27: 4372359056837101968
+      Relic_camp_twig_28: 2201597019360268422
+      Relic_camp_twig_29: 332526466473590702
+      Relic_camp_twig_3: -7048228403598754956
+      Relic_camp_twig_30: 1811114861991465282
+      Relic_camp_twig_31: -6379668846749559161
+      Relic_camp_twig_32: -1625472476657233915
+      Relic_camp_twig_33: -2728074708210648979
+      Relic_camp_twig_34: 5346226116092622639
+      Relic_camp_twig_35: 9196220263975176555
+      Relic_camp_twig_36: -4831011092849319952
+      Relic_camp_twig_37: 5747498696656837314
+      Relic_camp_twig_38: 1558716539728850298
+      Relic_camp_twig_39: 8581750274680594545
+      Relic_camp_twig_4: -509955291049886612
+      Relic_camp_twig_40: -4163332393028873276
+      Relic_camp_twig_41: 1769325594767519545
+      Relic_camp_twig_42: 958183666300859767
+      Relic_camp_twig_43: 4779611449835462272
+      Relic_camp_twig_44: -4915725402098983122
+      Relic_camp_twig_45: -5950300825080230901
+      Relic_camp_twig_46: -7909946256829152120
+      Relic_camp_twig_47: -9061363152609666160
+      Relic_camp_twig_48: -7464893454545673391
+      Relic_camp_twig_49: 7803629668853387229
+      Relic_camp_twig_5: 5544935094797331361
+      Relic_camp_twig_50: -3410052442947319041
+      Relic_camp_twig_51: -3931057081952537680
+      Relic_camp_twig_52: -7652453951516501440
+      Relic_camp_twig_53: 7150487945163721898
+      Relic_camp_twig_6: -8522446693188100986
+      Relic_camp_twig_7: 7363408688892910168
+      Relic_camp_twig_8: -3908872989496478674
+      Relic_camp_twig_9: 8779403726589451779
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

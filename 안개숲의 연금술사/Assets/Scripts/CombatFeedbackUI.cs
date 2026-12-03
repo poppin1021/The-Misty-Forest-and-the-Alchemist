@@ -102,14 +102,14 @@ public class CombatFeedbackUI : MonoBehaviour
         }
         occupied[lane] = true;
         position.y += 34f + lane * 64f;
-        if (lane > 0) yield return new WaitForSeconds(lane * messageInterval);
+        if (lane > 0) yield return BattlePacing.Wait(lane * messageInterval);
         TMP_Text label = AcquireText();
         label.text = message;
         label.color = Tint(kind);
         float elapsed = 0f;
         while (elapsed < textDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
             float progress = Mathf.Clamp01(elapsed / textDuration);
             label.rectTransform.anchoredPosition = position + Vector2.up * riseDistance * progress;
             float appear = Mathf.Clamp01(progress / 0.12f);
@@ -138,7 +138,7 @@ public class CombatFeedbackUI : MonoBehaviour
         const float duration = 0.3f;
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
             float progress = Mathf.Clamp01(elapsed / duration);
             rect.sizeDelta = Vector2.one * Mathf.Lerp(42f, 150f, progress);
             tint.a = (1f - progress) * 0.85f;
@@ -199,7 +199,7 @@ public class CombatFeedbackUI : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
             float alpha;
             if (elapsed < riseDuration)
                 alpha = Mathf.Lerp(initialAlpha, damageFlashOpacity,

@@ -21,6 +21,7 @@ public class PotionData
     public int weakTurns;
     public int vulnerableTurns;
     public int poisonStacks;
+    public int poisonTurns = 3;
     public int burnStacks;
 
     public int healthCost;

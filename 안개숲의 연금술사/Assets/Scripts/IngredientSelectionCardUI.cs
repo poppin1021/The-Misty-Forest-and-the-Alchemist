@@ -12,7 +12,8 @@ public class IngredientSelectionCardUI : MonoBehaviour
     [SerializeField] private Button minusButton;
     [SerializeField] private Button plusButton;
 
-    private TMP_Text priceStockText;
+    [SerializeField] private TMP_Text priceStockText;
+    public RectTransform CardRect => transform as RectTransform;
     private int ingredientIndex;
     private Action<int, int> onCountChanged;
 
@@ -20,7 +21,6 @@ public class IngredientSelectionCardUI : MonoBehaviour
     {
         minusButton.onClick.AddListener(() => ChangeCount(-1));
         plusButton.onClick.AddListener(() => ChangeCount(1));
-        ConfigureCompactLayout();
         CreatePriceLabel();
     }
 
@@ -59,6 +59,7 @@ public class IngredientSelectionCardUI : MonoBehaviour
     // 기존 카드 프리팹의 글꼴을 사용해 가격과 재고 표시를 추가한다.
     private void CreatePriceLabel()
     {
+        if (priceStockText != null) return;
         priceStockText = Instantiate(ingredientNameText, transform);
         priceStockText.name = "PriceStockText";
         priceStockText.text = "";

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -48,6 +48,7 @@ public class TurnBannerUI : MonoBehaviour
     public IEnumerator Play(int turnNumber, bool enemyTurn, bool continuing = false)
     {
         int version = ++animationVersion;
+        GameAudioPlayer.Emit(enemyTurn ? GameSfx.EnemyTurn : GameSfx.PlayerTurn);
         SetCurrentTurn(turnNumber, enemyTurn);
         roundText.text = Mathf.Max(1, turnNumber) + "턴" + (continuing ? " · 이어하기" : "");
         ownerText.text = enemyTurn ? "적의 턴" : "플레이어의 턴";
@@ -61,7 +62,7 @@ public class TurnBannerUI : MonoBehaviour
 
         yield return Fade(0f, 1f, direction * appearDistance, 0f, appearDuration, version);
         if (version != animationVersion) yield break;
-        yield return new WaitForSeconds(Mathf.Max(0f, holdDuration));
+        yield return BattlePacing.Wait(Mathf.Max(0f, holdDuration));
         if (version != animationVersion) yield break;
         yield return Fade(1f, 0f, 0f, -direction * disappearDistance, disappearDuration, version);
         if (version == animationVersion) HideAnnouncement();
@@ -73,7 +74,7 @@ public class TurnBannerUI : MonoBehaviour
         duration = Mathf.Max(0.01f, duration);
         while (elapsed < duration && version == animationVersion)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
             float progress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / duration));
             announcement.alpha = Mathf.Lerp(from, to, progress);
             bannerRect.anchoredPosition = restPosition

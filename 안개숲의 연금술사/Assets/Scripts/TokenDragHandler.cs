@@ -48,7 +48,7 @@ public class TokenDragHandler : MonoBehaviour,
         if (eventData.button != PointerEventData.InputButton.Left
             || !sourceButton.interactable
             || bagController == null
-            || !bagController.CanDragTokens())
+            || !bagController.CanDragToken(tokenIndex, fromCauldron))
         {
             return;
         }
@@ -161,7 +161,7 @@ public class TokenDragHandler : MonoBehaviour,
 
         if (sourceButton != null && bagController != null)
         {
-            sourceButton.interactable = bagController.CanDragTokens();
+            sourceButton.interactable = bagController.CanDragToken(tokenIndex, fromCauldron);
         }
     }
 }

@@ -1,0 +1,35 @@
+사용자 MAINUI / ICON1 원화 — 적용 범위 수정 / 2026-12-03
+
+공용 메뉴와 전용 화면의 범위
+- MAINUI.png는 설정, 일시정지, 가방, 도감, 세이브 슬롯, 이벤트/보상/전투 결과 등 공용 창과 버튼에 사용한다.
+- 처음 재료 상점, 지도 수집상 상점, 전투 하단 작업대에는 MAINUI를 사용하지 않는다.
+- 이 세 영역은 이전 전용 스킨인 가죽판·종이 카드·전용 버튼 바탕으로 복구했다.
+- 전투 하단의 손패는 칸 없이 유지하고, 조합 안내는 별도의 종이 판으로 구분한다.
+- 이 세 영역을 위한 새 작화는 전용 이미지로 제작한다. 이번 수정은 기존 전용 스킨으로 돌아가는 작업이다.
+- 새 ICON1 원화의 지도·주머니·도감·설정·체력·방어도·코인·가방 아이콘은 유지한다.
+- 상점에서도 튜토리얼 안내와 재료 툴팁 같은 공통 팝업은 별도로 사용할 수 있다.
+
+수량
+- 일반 전투 승리 재료 보상은 선택한 재료 1개다. 기본 재료와 첨가제 모두 동일하다.
+- 카드 수량, 안내 문구와 실제 지급 규칙을 함께 수정했다.
+- 정예의 유물 보상, 상점 재고, 이벤트별 보상과 휴식 재료 보충은 별도 규칙을 유지한다.
+
+원화와 편집
+- MAINUI.png의 MAINUI_0 Sprite ID와 기존 자르기 영역을 유지한다. Border 26px.
+- ICON1.png의 ICON1_0~7 영역, 이름, Sprite ID 유지. 사용자 PNG 픽셀은 수정하지 않는다.
+- 위치와 크기는 각 씬의 Canvas 아래 Rect Transform에서 수정한다.
+- 공용 창은 MAINUI_0 / Image Type Sliced. 아이콘은 Preserve Aspect를 켠다.
+- 전투 하단: BattleTest / Canvas / CraftingMatImage.
+- 지도 상점: Exploration / Canvas / CollectorShop.
+- 시작 상점 카드: Assets/Prefabs/IngredientSelectionCard.prefab.
+- 시작 상점 소식판/출발 버튼: Preparation / Canvas / MarketNewsPanel, DepartButton.
+- 전투 조합 후보: Assets/Prefabs/RecipeOption.prefab.
+- Tools/안개숲/사용자 MAINUI와 ICON1 원화 적용 메뉴에도 전용 영역 제외 규칙을 넣었다.
+  다시 실행해도 위 세 영역에 MAINUI가 덮이지 않는다.
+- 게임 실행 중 공통 UI 원화를 다시 생성하는 방식이 아니다. 연결은 씬과 프리팹에 저장한다.
+
+아이콘 번호
+ICON1_0 지도 / ICON1_1 전체 주머니 / ICON1_2 도감 / ICON1_3 설정
+ICON1_4 체력 / ICON1_5 방어도 / ICON1_6 코인 / ICON1_7 남은 재료 가방
+
+기존 저장 데이터, 전투 수치, 물약 70종의 이름·조합·효과는 수정하지 않았다.

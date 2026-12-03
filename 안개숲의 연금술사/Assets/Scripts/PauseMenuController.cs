@@ -12,6 +12,10 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private Button pauseButton;
     [SerializeField] private TMP_Text pauseStatusText;
 
+    [SerializeField] private GameObject pauseWindow;
+    [SerializeField] private PauseSettingsUI settingsUI;
+    public bool IsSettingsOpen => settingsUI != null && settingsUI.gameObject.activeSelf;
+
     private bool isPaused;
     private bool isLeaving;
     private float previousTimeScale = 1f;
@@ -19,6 +23,7 @@ public class PauseMenuController : MonoBehaviour
     private void Start()
     {
         pausePanel.SetActive(false);
+        if(settingsUI!=null)settingsUI.gameObject.SetActive(false);
         pauseStatusText.text = "";
     }
 
@@ -54,6 +59,7 @@ public class PauseMenuController : MonoBehaviour
         if (isLeaving || SceneTransition.IsTransitioning) return;
         if (isPaused)
         {
+            if(IsSettingsOpen){CloseSettings();return;}
             ResumeGame();
             return;
         }
@@ -73,6 +79,8 @@ public class PauseMenuController : MonoBehaviour
         Time.timeScale = 0f;
 
         pauseStatusText.text = "";
+        if(pauseWindow!=null)pauseWindow.SetActive(true);
+        if(settingsUI!=null)settingsUI.gameObject.SetActive(false);
         pausePanel.SetActive(true);
         pausePanel.transform.SetAsLastSibling();
     }
@@ -84,6 +92,7 @@ public class PauseMenuController : MonoBehaviour
             return;
         }
 
+        if(IsSettingsOpen&&!settingsUI.SaveAndClose())return;
         pausePanel.SetActive(false);
 
         Time.timeScale = previousTimeScale;
@@ -92,7 +101,19 @@ public class PauseMenuController : MonoBehaviour
         bagController.ResumeBattle();
     }
 
-    // 저장 후에도 일시정지 메뉴를 유지한다.
+    public void OpenSettings()
+    {
+        if(!isPaused||isLeaving||settingsUI==null)return;
+        if(pauseWindow!=null)pauseWindow.SetActive(false);
+        settingsUI.gameObject.SetActive(true);
+    }
+    public void CloseSettings()
+    {
+        if(!IsSettingsOpen||!settingsUI.SaveAndClose())return;
+        if(pauseWindow!=null)pauseWindow.SetActive(true);
+    }
+
+    // 이전 연결을 위한 저장 메서드. 별도 저장 버튼은 표시하지 않는다.
     public void SaveGame()
     {
         if (!isPaused || isLeaving)

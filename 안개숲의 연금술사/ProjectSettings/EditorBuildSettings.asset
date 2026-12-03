@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Preparation.unity
     guid: 917e535a512840544b4a805e0a667b0d
   - enabled: 1
+    path: Assets/Scenes/Exploration.unity
+    guid: 1ba58165279c32548822b87946d1b8a0
+  - enabled: 1
     path: Assets/Scenes/BattleTest.unity
     guid: 2c40c8d52bc44f2458ca7ffac29c76c7
   - enabled: 0

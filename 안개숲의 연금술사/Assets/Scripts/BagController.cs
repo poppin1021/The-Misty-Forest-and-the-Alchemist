@@ -6,11 +6,12 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // 주머니, 턴 진행, 물약 제조·사용과 전투 UI를 관리한다.
-public class BagController : MonoBehaviour
+public partial class BagController : MonoBehaviour
 {
 
     [Header("재료와 제조 UI")]
     [SerializeField] private Transform handArea;
+    [SerializeField] private RectTransform handDropArea;
     [SerializeField] private GameObject tokenButtonPrefab;
     [SerializeField] private Transform cauldronArea;
     [SerializeField] private TMP_Text recipeText;
@@ -42,7 +43,10 @@ public class BagController : MonoBehaviour
     [SerializeField] private TMP_Text enemyHPText;
     [SerializeField] private TMP_Text playerStatusText;
     [SerializeField] private TMP_Text enemyIntentText;
+    [SerializeField] private EnemyIntentUI enemyIntentUI;
+    [SerializeField, Min(0f)] private float multiHitInterval = .10f;
     [SerializeField] private TMP_Text enemyDebuffText;
+    [SerializeField] private TMP_Text enemyNameText;
 
     [Header("가방 확인 UI")]
     [SerializeField] private GameObject bagPanel;
@@ -63,6 +67,9 @@ public class BagController : MonoBehaviour
     [SerializeField] private Slider playerHPBar;
     [SerializeField] private Slider enemyHPBar;
     [SerializeField] private GameObject playerArmorFrame;
+    [SerializeField] private GameObject enemyArmorFrame;
+    [SerializeField] private Image enemyArmorIcon;
+    [SerializeField] private TMP_Text enemyArmorValue;
 
     [Header("날아가는 물약 이미지")]
     [SerializeField] private Sprite redPotionSprite;
@@ -113,10 +120,10 @@ public class BagController : MonoBehaviour
     // 플레이어와 적의 전투 수치
     private int playerMaxHP = 60;
     // 회복 효과를 확인하기 위해 최대 체력보다 낮게 시작한다.
-    private int playerHP = 40;
+    private int playerHP = 60;
     private int playerArmor = 0;
 
-    private int enemyMaxHP = 30;
+    private int enemyMaxHP = 33;
     private int enemyHP;
     private int enemyAttackDamage = 8;
     // 약화의 남은 횟수는 적의 공격마다 하나씩 소모한다.
@@ -142,6 +149,24 @@ public class BagController : MonoBehaviour
     private void Start()
     {
         GameSaveData data = GameSession.CurrentSave;
+        TutorialHistory.MarkPlayed();
+        if (data != null && data.sceneName == gameObject.scene.name && !TutorialFlow.IsBattle(data))
+            ForestJourney.AttachLegacyBattle(data);
+        if (ForestJourney.IsActiveBattle(data))
+        {
+            ForestPath path = data.forestRun.activePath;
+            enemyMaxHP = path.enemyHP;
+            enemyAttackDamage = path.enemyAttack;
+            battleAreaName = "안개숲 · " + path.round + " / " + ForestJourney.RoundsFor(data.forestRun);
+        }
+        if (TutorialFlow.IsBattle(data))
+        {
+            enemyMaxHP = TutorialFlow.EnemyHP;
+            enemyAttackDamage = TutorialFlow.EnemyDamage;
+            battleAreaName = "안개숲 · 숲 입구 연습";
+        }
+        var enemySprites = enemyTarget == null ? null : enemyTarget.GetComponent<ForestEnemySpriteUI>();
+        if (enemySprites != null) enemySprites.Apply(data);
         if (data?.bagTokens != null)
         {
             bagTokens = (string[])data.bagTokens.Clone();
@@ -218,6 +243,7 @@ public class BagController : MonoBehaviour
             else delayedPotions.Add(saved.Copy());
         }
 
+        RestoreCombatRules(data);
         UpdateEnemyHPUI();
         UpdatePlayerStatusUI();
         isTurnAnnouncing = true;
@@ -242,6 +268,11 @@ public class BagController : MonoBehaviour
             return false;
         }
 
+        return WriteBattleSave(out message);
+    }
+
+    private bool WriteBattleSave(out string message)
+    {
         int slotNumber = GameSession.SlotNumber;
 
         if (slotNumber < 1 || slotNumber > 3)
@@ -270,6 +301,7 @@ public class BagController : MonoBehaviour
         data.enemyPoisonStacks = enemyPoisonStacks;
         data.enemyBurnStacks = enemyBurnStacks;
         data.hasAfterheat = hasAfterheat;
+        data.combatState = combat.Copy();
 
         data.bagTokens = (string[])bagTokens.Clone();
         data.remainingTokens = remainingTokens.ToArray();
@@ -279,10 +311,12 @@ public class BagController : MonoBehaviour
 
         if (GameSession.CurrentSave != null)
         {
+            data.tutorial = GameSession.CurrentSave.tutorial?.Copy();
             data.battleNumber = GameSession.CurrentSave.battleNumber;
             data.hasSeenPrologue = GameSession.CurrentSave.hasSeenPrologue;
             data.coins = GameSession.CurrentSave.coins;
             data.preparationShop = GameSession.CurrentSave.preparationShop;
+            ForestJourney.CopyContext(GameSession.CurrentSave, data);
         }
 
         if (!SaveSystem.Save(slotNumber, data))
@@ -310,7 +344,7 @@ public class BagController : MonoBehaviour
 
     public void EndTurn()
     {
-        if (!CanPlayerAct())
+        if (!CanPlayerAct() || !TutorialAllowsEnd())
         {
             return;
         }
@@ -324,85 +358,17 @@ public class BagController : MonoBehaviour
         if (hasAfterheat) ShowCombatFeedback(playerTarget, "잔열 소멸", CombatFeedbackKind.Heat);
         hasAfterheat = false;
         UpdatePlayerStatusUI();
+        TutorialTurnEnded();
         isEnemyTurn = true;
         RefreshHandUI();
         StartCoroutine(EnemyTurnRoutine());
     }
 
-    // 공격 전 대기 → 돌진과 피해 적용 → 복귀 → 다음 턴 순서로 진행한다.
-    private IEnumerator EnemyTurnRoutine()
-    {
-        float announcementStarted = Time.time;
-        isTurnAnnouncing = true;
-        if (battleHud != null) battleHud.ClearProgress();
-        if (turnBanner != null)
-            yield return turnBanner.Play(turnNumber, true);
-        isTurnAnnouncing = false;
-        if (CheckBattleEnd()) yield break;
-
-        // 기존 공격 전 대기 시간에 안내 시간을 포함해 불필요한 기다림을 줄인다.
-        float remainingDelay = Mathf.Max(0f, enemyAttackDelay - (Time.time - announcementStarted));
-        if (remainingDelay > 0f) yield return new WaitForSeconds(remainingDelay);
-        ApplyPoisonBeforeEnemyAction();
-        if (CheckBattleEnd()) yield break;
-        if (enemyHP > 0)
-        {
-            if (battleHud != null) battleHud.ShowProgress("적이 공격합니다");
-            if (enemyAttackMotion != null)
-                yield return enemyAttackMotion.PlayAttack(EnemyTurn);
-            else
-                EnemyTurn();
-        }
-
-        if (CheckBattleEnd()) yield break;
-        yield return new WaitForSeconds(enemyTurnEndDelay);
-        enemyVulnerableTurns = Mathf.Max(0, enemyVulnerableTurns - 1);
-        enemyBurnStacks = Mathf.Max(0, enemyBurnStacks - 1);
-        isEnemyTurn = false;
-        UpdateEnemyStatusUI();
-        if (CheckBattleEnd()) yield break;
-        turnNumber++;
-        StartTurn();
-    }
-
-    // 약화를 반영한 피해를 방어도로 먼저 막고, 남은 피해를 체력에 적용한다.
-    private void EnemyTurn()
-    {
-        int attackDamage = GetNextEnemyAttackDamage();
-        if (enemyWeakTurns > 0)
-        {
-            enemyWeakTurns--;
-            ShowCombatFeedback(enemyTarget, "약화 적용", CombatFeedbackKind.Debuff);
-        }
-
-        int blockedDamage = Mathf.Min(playerArmor, attackDamage);
-        int hpDamage = attackDamage - blockedDamage;
-        playerArmor -= blockedDamage;
-        playerHP = Mathf.Max(0, playerHP - hpDamage);
-
-        if (blockedDamage > 0)
-            ShowCombatFeedback(playerTarget, blockedDamage + " 방어"
-                + (hpDamage == 0 ? " · 피해 차단" : ""), CombatFeedbackKind.Armor);
-        if (hpDamage > 0)
-        {
-            ShowCombatFeedback(playerTarget, "-" + hpDamage, CombatFeedbackKind.Damage);
-            if (playerHitReaction != null) playerHitReaction.PlayHit();
-            if (combatFeedback != null) combatFeedback.FlashPlayerDamage();
-        }
-        if (combatFeedback != null)
-            combatFeedback.Pulse(playerTarget, hpDamage > 0 ? CombatFeedbackKind.Damage : CombatFeedbackKind.Armor);
-
-        UpdatePlayerStatusUI();
-        UpdateEnemyStatusUI();
-        Debug.Log("적 공격! 방어한 피해: " + blockedDamage + ", 받은 피해: " + hpDamage);
-        CheckBattleEnd();
-    }
-
     private bool CanPlayerAct()
     {
-        return !isBattleOver && !isPaused && !isEnemyTurn
+        return (tutorialDirector == null || !tutorialDirector.IsLeaving) && !isBattleOver && !isPaused && !isEnemyTurn
             && !isPotionFlying && !isChoosingToken && !isTurnAnnouncing
-            && (battleHud == null || !battleHud.IsPanelOpen)
+            && !RelicCollectionUI.AnyOpen && (battleHud == null || !battleHud.IsPanelOpen)
             && playerHP > 0 && enemyHP > 0;
     }
 
@@ -417,8 +383,11 @@ public class BagController : MonoBehaviour
 
         hasDrawn = true;
         handTokens.Clear();
+        combat.lockedHandIndex = -1;
         remainingTokens = new List<string>(bagTokens);
-        DrawAdditionalTokens(5);
+        TutorialDrawOpening();
+        DrawAdditionalTokens(5 + (turnNumber == 1 ? GameSession.CurrentSave?.forestRun?.growth?.firstTurnDraw ?? 0 : 0) - handTokens.Count);
+        AssignCorruptionForHand();
         Debug.Log("꺼낸 재료: " + string.Join(", ", handTokens));
         RefreshHandUI();
     }
@@ -447,6 +416,7 @@ public class BagController : MonoBehaviour
     // 3. 손과 가마솥 사이의 재료 이동
     private void MoveToCauldron(int tokenIndex)
     {
+        if (tokenIndex < 0 || tokenIndex >= handTokens.Count || tokenIndex == combat.lockedHandIndex || !TutorialAllowsMove(handTokens[tokenIndex], false)) return;
         if (!CanPlayerAct())
         {
             return;
@@ -466,12 +436,16 @@ public class BagController : MonoBehaviour
 
         string token = handTokens[tokenIndex];
         handTokens.RemoveAt(tokenIndex);
+        if (combat.lockedHandIndex > tokenIndex) combat.lockedHandIndex--;
         cauldronTokens.Add(token);
+        GameAudioPlayer.Emit(GameSfx.IngredientIn);
+        TutorialIngredientsChanged();
         RefreshHandUI();
     }
 
     private void ReturnToHand(int tokenIndex)
     {
+        if (tokenIndex < 0 || tokenIndex >= cauldronTokens.Count || !TutorialAllowsMove(cauldronTokens[tokenIndex], true)) return;
         if (!CanPlayerAct())
         {
             return;
@@ -480,6 +454,8 @@ public class BagController : MonoBehaviour
         string token = cauldronTokens[tokenIndex];
         cauldronTokens.RemoveAt(tokenIndex);
         handTokens.Add(token);
+        GameAudioPlayer.Emit(GameSfx.IngredientOut);
+        TutorialIngredientsChanged();
         RefreshHandUI();
     }
 
@@ -521,7 +497,7 @@ public class BagController : MonoBehaviour
     // 4. 물약 제조와 사용
     private bool CanCraftPotion()
     {
-        if (!CanPlayerAct() || preparedPotion != null) return false;
+        if (!CanPlayerAct() || preparedPotion != null || !TutorialAllowsCraft()) return false;
         PotionData potion = PotionRecipes.Create(cauldronTokens);
         return potion != null && playerHP > potion.healthCost;
     }
@@ -561,6 +537,8 @@ public class BagController : MonoBehaviour
         projectileImage.preserveAspect = true;
 
         preparedPotion = PotionRecipes.Create(cauldronTokens);
+        GameAudioPlayer.Emit(GameSfx.Craft);
+        TutorialCrafted();
         cauldronTokens.Clear();
 
         RectTransform targetPoint =
@@ -578,6 +556,7 @@ public class BagController : MonoBehaviour
     // 물약을 곡선으로 이동시키고, 도착하면 효과를 적용한다.
     private IEnumerator FlyPotionRoutine(RectTransform targetPoint)
     {
+        GameAudioPlayer.Emit(GameSfx.PotionThrow);
         Transform flightParent = potionProjectile.parent;
 
         Vector3 startPosition = flightParent.InverseTransformPoint(
@@ -597,7 +576,7 @@ public class BagController : MonoBehaviour
 
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
 
             float progress = Mathf.Clamp01(elapsed / duration);
 
@@ -617,6 +596,7 @@ public class BagController : MonoBehaviour
 
         potionProjectile.localPosition = endPosition;
         potionProjectile.gameObject.SetActive(false);
+        GameAudioPlayer.Emit(GameSfx.PotionBreak);
 
         // 이동 제한을 해제한 뒤 기존 물약 사용 함수를 호출한다.
         isPotionFlying = false;
@@ -636,13 +616,23 @@ public class BagController : MonoBehaviour
     private void UsePreparedPotion(PotionTarget target)
     {
         if (!CanPlayerAct() || preparedPotion == null || preparedPotion.target != target) return;
-        PotionData potion = PotionEffects.WithAfterheat(preparedPotion, hasAfterheat);
+        PotionData potion = RelicCatalog.Enhance(PotionEffects.WithAfterheat(preparedPotion, hasAfterheat), GameSession.CurrentSave?.forestRun);
         if (playerHP <= potion.healthCost) return;
 
         if (hasAfterheat)
             ShowCombatFeedback(playerTarget, "잔열 강화", CombatFeedbackKind.Heat);
         hasAfterheat = false;
+        combat.craftedPotions++;
+        var run = GameSession.CurrentSave?.forestRun;
+        if (run != null)
+        {
+            if (run.statistics == null) run.statistics = new RunStatistics(); run.statistics.potionsMade++;
+            if (RelicCatalog.Has(run,"alchemy_spoon") && combat.craftedPotions % 3 == 0)
+            { playerArmor += 3; ShowCombatFeedback(playerTarget,"나무 숟가락 +3 방어도",CombatFeedbackKind.Armor); }
+        }
         ApplyPotionEffects(potion);
+        if (combat.craftedPotions == 1 && RelicCatalog.Has(run,"glass_hourglass") && playerHP > 0 && enemyHP > 0)
+            DrawAdditionalTokensWithFeedback(1);
         if (potion.repeatNextTurn)
         {
             delayedPotions.Add(PotionEffects.CreateRepeat(potion));
@@ -666,17 +656,7 @@ public class BagController : MonoBehaviour
             ShowCombatFeedback(playerTarget, "-" + cost + " 체력 소모", CombatFeedbackKind.HealthCost);
         }
 
-        if (potion.damage > 0)
-        {
-            PotionDamage hit = PotionEffects.CalculateDirectDamage(potion.damage, enemyVulnerableTurns, enemyBurnStacks);
-            enemyHP = Mathf.Max(0, enemyHP - hit.Total);
-            ShowCombatFeedback(enemyTarget, "-" + hit.direct, CombatFeedbackKind.Damage);
-            if (hit.burn > 0)
-                ShowCombatFeedback(enemyTarget, "-" + hit.burn + " 화상", CombatFeedbackKind.Burn);
-            if (combatFeedback != null) combatFeedback.Pulse(enemyTarget, CombatFeedbackKind.Damage);
-            if (enemyHitReaction != null) enemyHitReaction.PlayHit();
-            Debug.Log("물약 피해 " + hit.direct + " / 화상 추가 피해 " + hit.burn);
-        }
+        if (potion.damage > 0) ApplyPlayerPotionHit(potion);
 
         playerArmor += potion.block;
         if (potion.block > 0)
@@ -696,11 +676,15 @@ public class BagController : MonoBehaviour
         // 직접 피해 이후에 새 상태 이상을 부여하는 기존 순서를 유지한다.
         enemyWeakTurns += potion.weakTurns;
         enemyVulnerableTurns += potion.vulnerableTurns;
-        enemyPoisonStacks += potion.poisonStacks;
+        if (potion.poisonStacks > 0)
+        {
+            enemyPoisonStacks = Mathf.Max(enemyPoisonStacks, potion.poisonStacks);
+            combat.poisonTurns = potion.poisonTurns > 0 ? potion.poisonTurns : EnemyPatterns.PoisonDuration;
+        }
         enemyBurnStacks += potion.burnStacks;
         if (potion.weakTurns > 0) ShowCombatFeedback(enemyTarget, "약화 +" + potion.weakTurns, CombatFeedbackKind.Debuff);
         if (potion.vulnerableTurns > 0) ShowCombatFeedback(enemyTarget, "취약 +" + potion.vulnerableTurns, CombatFeedbackKind.Debuff);
-        if (potion.poisonStacks > 0) ShowCombatFeedback(enemyTarget, "중독 +" + potion.poisonStacks, CombatFeedbackKind.Poison);
+        if (potion.poisonStacks > 0) ShowCombatFeedback(enemyTarget, "독 " + enemyPoisonStacks + " · " + combat.poisonTurns + "턴", CombatFeedbackKind.Poison);
         if (potion.burnStacks > 0) ShowCombatFeedback(enemyTarget, "화상 +" + potion.burnStacks, CombatFeedbackKind.Burn);
         if (potion.damage == 0 && combatFeedback != null)
         {
@@ -772,6 +756,7 @@ public class BagController : MonoBehaviour
 
     public bool TryCloseBattleMenu()
     {
+        if (RelicCollectionUI.AnyOpen) { RelicCollectionUI.Current.Close(); return true; }
         if (battleHud != null && battleHud.IsPanelOpen)
         {
             battleHud.ClosePanel();
@@ -790,12 +775,17 @@ public class BagController : MonoBehaviour
         bagPanel.SetActive(false);
     }
 
+    [SerializeField] private RemainingBagUI remainingBagUI;
+    [SerializeField] private PotionVisualLibrary potionVisuals;
+
     private void RefreshBagUI()
     {
         if (!bagPanel.activeSelf)
         {
             return;
         }
+
+        if (remainingBagUI != null) { remainingBagUI.Refresh(remainingTokens,GetTokenSprite); return; }
 
         Dictionary<string, int> counts = new Dictionary<string, int>();
         List<string> tokenOrder = new List<string>();
@@ -843,6 +833,7 @@ public class BagController : MonoBehaviour
             // 버튼마다 별도 번호를 저장해 클릭 시 해당 재료를 이동한다.
             int tokenIndex = i;
             Button button = CreateTokenButton(handTokens[i], handArea);
+            ConfigureHandToken(button, i);
             button.GetComponent<TokenDragHandler>().Initialize(
                 this, tokenIndex, false, cauldronArea.parent as RectTransform);
             button.onClick.AddListener(() => MoveToCauldron(tokenIndex));
@@ -854,7 +845,7 @@ public class BagController : MonoBehaviour
             int tokenIndex = i;
             Button button = CreateTokenButton(cauldronTokens[i], cauldronArea);
             button.GetComponent<TokenDragHandler>().Initialize(
-                this, tokenIndex, true, handArea as RectTransform);
+                this, tokenIndex, true, handDropArea != null ? handDropArea : handArea as RectTransform);
             button.onClick.AddListener(() => ReturnToHand(tokenIndex));
         }
 
@@ -963,6 +954,7 @@ public class BagController : MonoBehaviour
 
         if (cauldronTokens.Count == 2)
         {
+            if (ShowRemainingBaseOptions()) return;
             foreach (string ingredient in cauldronTokens)
             {
                 if (!IngredientCatalog.IsAdditive(ingredient)) continue;
@@ -1004,7 +996,11 @@ public class BagController : MonoBehaviour
 
     private void UpdateEnemyHPUI()
     {
-        enemyHPText.text = enemyHP + " / " + enemyMaxHP;
+        int armor = Mathf.Max(0, combat.enemyArmor);
+        enemyHPText.text = enemyHP + " / " + enemyMaxHP + (armor > 0 ? " (" + armor + ")" : "");
+        if (enemyArmorFrame != null) enemyArmorFrame.SetActive(armor > 0 && enemyHP > 0);
+        if (enemyArmorIcon != null) enemyArmorIcon.gameObject.SetActive(armor > 0 && enemyHP > 0);
+        if (enemyArmorValue != null) { enemyArmorValue.gameObject.SetActive(armor > 0 && enemyHP > 0); enemyArmorValue.text = armor.ToString(); }
 
         if (enemyHPBar != null)
         {
@@ -1014,37 +1010,17 @@ public class BagController : MonoBehaviour
         }
     }
 
-    // 공격 예고와 실제 공격이 같은 약화 계산을 사용한다.
-    private int GetNextEnemyAttackDamage()
+    private string CurrentEnemyId()
     {
-        return enemyWeakTurns > 0
-            ? Mathf.FloorToInt(enemyAttackDamage * 0.75f) : enemyAttackDamage;
+        GameSaveData data = GameSession.CurrentSave;
+        if (ForestJourney.IsActiveBattle(data)) return ForestEnemyCatalog.Resolve(data.forestRun.activePath, data.forestRun.seed);
+        var visual = enemyTarget == null ? null : enemyTarget.GetComponent<ForestEnemySpriteUI>();
+        return visual != null && !string.IsNullOrEmpty(visual.CurrentId) ? visual.CurrentId : "boar";
     }
+    private EnemyActionPlan GetEnemyActionPlan() => PredictEnemyAction();
+    private int GetNextEnemyAttackDamage() => EnemyAttackPreview.Calculate(GetEnemyActionPlan(), enemyWeakTurns, playerArmor).totalDamage;
 
-    public string GetEnemyIntentTooltip()
-    {
-        int poisonDamage = PotionEffects.CalculatePoisonDamage(enemyPoisonStacks);
-        if (enemyHP > 0 && poisonDamage >= enemyHP)
-            return "적의 현재 체력 " + enemyHP + "\n행동 전 중독 피해 " + poisonDamage
-                + "\n\n중독으로 쓰러질 예정입니다.\n예상 공격 피해 0\n예상 체력 피해 0";
-
-        int attack = GetNextEnemyAttackDamage();
-        int blocked = Mathf.Min(playerArmor, attack);
-        StringBuilder text = new StringBuilder();
-        text.AppendLine("기본 공격력 " + enemyAttackDamage);
-        if (enemyWeakTurns > 0)
-        {
-            text.AppendLine("약화 적용 · 공격 피해 25% 감소");
-            text.AppendLine("남은 약화 " + enemyWeakTurns + "회");
-        }
-        text.AppendLine("예상 공격 피해 " + attack);
-        if (poisonDamage > 0) text.AppendLine("적 행동 전 중독 피해 " + poisonDamage);
-        text.AppendLine();
-        text.AppendLine("현재 방어도 " + playerArmor);
-        text.AppendLine("방어도로 막는 피해 " + blocked);
-        text.Append("예상 체력 피해 " + (attack - blocked));
-        return text.ToString();
-    }
+    public string GetEnemyIntentTooltip() => AdvancedIntentTooltip();
 
     public bool TryGetEnemyStatusTooltip(int line, out string title, out string description)
     {
@@ -1055,7 +1031,7 @@ public class BagController : MonoBehaviour
         {
             title = "약화";
             description = "남은 공격 " + enemyWeakTurns + "회\n\n적의 공격 피해가 25% 감소합니다."
-                + "\n피해량의 소수점 이하는 버립니다.\n적이 공격할 때마다 남은 횟수가 1 감소합니다.";
+                + "\n피해량의 소수점 이하는 버립니다.\n적이 타격할 때마다 남은 횟수가 1 감소합니다. 연속 공격도 각 타격을 따로 계산합니다.";
             return true;
         }
         if (enemyVulnerableTurns > 0 && index++ == line)
@@ -1070,7 +1046,7 @@ public class BagController : MonoBehaviour
             title = "중독";
             description = "현재 " + enemyPoisonStacks + "중첩\n\n적 행동 전에 피해 "
                 + PotionEffects.CalculatePoisonDamage(enemyPoisonStacks) + "을 줍니다."
-                + "\n발동 후 중첩이 1 감소합니다.";
+                + "\n피해량은 유지되고 기간만 1턴 감소합니다. 남은 기간 " + combat.poisonTurns + "턴. 재부여 시 기간을 갱신합니다.";
             return true;
         }
         if (enemyBurnStacks > 0 && index == line)
@@ -1085,17 +1061,32 @@ public class BagController : MonoBehaviour
 
     private void UpdateEnemyStatusUI()
     {
+        UpdateEnemyHPUI();
         EnemyTooltipRevision++;
+        if (enemyNameText != null)
+            enemyNameText.text = enemyHP > 0 && playerHP > 0 && ForestJourney.HasRun(GameSession.CurrentSave)
+                ? ForestJourney.EnemyName(GameSession.CurrentSave.forestRun.activePath)
+                : enemyHP > 0 && playerHP > 0 && enemyTarget.GetComponent<ForestEnemySpriteUI>() != null
+                    ? ForestEnemyCatalog.Name(enemyTarget.GetComponent<ForestEnemySpriteUI>().CurrentId) : "";
         if (enemyHP <= 0 || playerHP <= 0)
         {
             enemyIntentText.text = "";
+            if (enemyIntentUI != null) enemyIntentUI.Hide();
+            RefreshCombatIcons();
             enemyDebuffText.text = "";
             return;
         }
 
-        int nextAttack = GetNextEnemyAttackDamage();
-        enemyIntentText.text = enemyPoisonStacks >= enemyHP
-            ? "중독으로 쓰러질 예정" : "ATK " + nextAttack;
+        EnemyActionPlan action = GetEnemyActionPlan();
+        var preview = EnemyAttackPreview.Calculate(action, enemyWeakTurns, playerArmor);
+        bool poisonedOut = combat.playerBleed >= playerHP || (combat.poisonTurns > 0 && PotionEffects.CalculatePoisonDamage(enemyPoisonStacks) >= enemyHP);
+        if (enemyIntentUI != null)
+        {
+            var nextState = combat.Copy(); nextState.step++;
+            var next = EnemyPatterns.Build(CurrentEnemyId(), nextState, enemyAttackDamage);
+            enemyIntentUI.Show(action, preview, next, EnemyAttackPreview.Calculate(next, enemyWeakTurns, playerArmor), playerArmor, poisonedOut, isEnemyTurn);
+        }
+        else enemyIntentText.text = poisonedOut ? "중독으로 쓰러질 예정" : action.name + "\n" + preview.DamageText();
 
         List<string> statuses = new List<string>();
         if (enemyWeakTurns > 0) statuses.Add("약화 " + enemyWeakTurns);
@@ -1103,12 +1094,14 @@ public class BagController : MonoBehaviour
         if (enemyPoisonStacks > 0) statuses.Add("중독 " + enemyPoisonStacks);
         if (enemyBurnStacks > 0) statuses.Add("화상 " + enemyBurnStacks);
         enemyDebuffText.text = string.Join("\n", statuses);
+        RefreshCombatIcons();
     }
 
     // 체력 숫자와 방어도 테두리를 함께 갱신한다.
     private void UpdatePlayerStatusUI()
     {
         EnemyTooltipRevision++;
+        RefreshCombatIcons();
         if (battleHud != null)
             battleHud.SetPlayerStatus(playerHP, playerMaxHP, playerArmor, hasAfterheat);
         bool hasArmor = playerArmor > 0;
@@ -1134,26 +1127,28 @@ public class BagController : MonoBehaviour
         }
         if (playerBuffText != null)
         {
-            playerBuffText.text = hasAfterheat ? "잔열: 다음 물약 1개 강화" : "";
+            playerBuffText.text = hasAfterheat && combatStatusUI == null ? "잔열: 다음 물약 1개 강화" : "";
         }
     }
 
     // 8. 표시용 물약 설명과 재료 색상
     private string GetPotionDescription(PotionData potion)
     {
-        PotionData effective = PotionEffects.WithAfterheat(potion, hasAfterheat);
+        PotionData effective = RelicCatalog.Enhance(PotionEffects.WithAfterheat(potion, hasAfterheat), GameSession.CurrentSave?.forestRun);
+        if (effective != null && effective.damage > 0) effective.damage = EnemyPatterns.HitDamage(effective.damage, combat.playerWeakPotions);
         string description = PotionEffects.Describe(effective);
         if (effective == null) return description;
 
+        if (potion.damage > 0 && combat.playerWeakPotions > 0) description += "\n약화 적용 · 직접 피해 25% 감소";
         if (hasAfterheat) description += "\n<color=#FFD480>잔열 강화 적용</color>";
         if (effective.healthCost > 0 && playerHP <= effective.healthCost)
             description += "\n<color=#FF9999>체력이 부족합니다. HP " + (effective.healthCost + 1) + " 이상 필요</color>";
-        if (effective.damage > 0 && (enemyVulnerableTurns > 0 || enemyBurnStacks > 0))
+        if (effective.damage > 0 && (enemyVulnerableTurns > 0 || enemyBurnStacks > 0 || combat.enemyArmor > 0))
         {
             PotionDamage hit = PotionEffects.CalculateDirectDamage(
                 effective.damage, enemyVulnerableTurns, enemyBurnStacks
             );
-            description += "\n현재 적 예상 피해 " + hit.Total + " (화상 " + hit.burn + " 포함)";
+            description += "\n현재 적 예상 체력 피해 " + Mathf.Max(0, hit.Total - combat.enemyArmor) + " (방어도 " + combat.enemyArmor + " 적용)";
         }
         return description;
     }
@@ -1233,6 +1228,7 @@ public class BagController : MonoBehaviour
 
         CloseBagPanel();
         isPaused = true;
+        GameAudioPlayer.PauseEffects(true);
         if (combatFeedback != null) combatFeedback.SetVisible(false);
         RefreshHandUI();
 
@@ -1242,12 +1238,22 @@ public class BagController : MonoBehaviour
     public void ResumeBattle()
     {
         isPaused = false;
+        GameAudioPlayer.PauseEffects(false);
         if (combatFeedback != null) combatFeedback.SetVisible(true);
         RefreshHandUI();
     }
 
     // 포함된 재료를 우선순위대로 검사해 물약 외형을 선택한다.
+    public Sprite GetPotionArtwork(List<string> ingredients) => GetPotionSprite(ingredients);
+
     private Sprite GetPotionSprite(List<string> ingredients)
+    {
+        var fallback = GetIngredientPotionSprite(ingredients);
+        var potion = PotionRecipes.Create(ingredients);
+        return potion != null && potionVisuals != null ? potionVisuals.Get(potion.potionName,fallback) : fallback;
+    }
+
+    private Sprite GetIngredientPotionSprite(List<string> ingredients)
     {
         if (ingredients.Contains("홍등열매"))
         {
@@ -1284,21 +1290,49 @@ public class BagController : MonoBehaviour
         }
     }
 
-    private void AddRecipeOption(
-        string ingredient,
-        string potionName,
-        string requirement = "")
+    // 후보 카드에는 결과 물약을 보여주고, 재료는 마우스 올림 설명으로 분리한다.
+    private void AddRecipeOption(List<string> ingredients)
     {
-        RecipeOptionUI option = Instantiate(
-            recipeOptionPrefab,
-            recipeOptionsContent
-        );
+        PotionData potion = PotionRecipes.Create(ingredients);
+        if (potion == null) return;
+        RecipeOptionUI option = Instantiate(recipeOptionPrefab, recipeOptionsContent);
+        option.Setup(GetPotionSprite(ingredients), potion.potionName,
+            GetRecipeIngredientsDescription(ingredients), ingredientTooltip, this);
+    }
 
-        option.Setup(
-            GetTokenSprite(ingredient),
-            potionName,
-            requirement
-        );
+    private static string RecipeIngredientLines(IList<string> ingredients)
+    {
+        List<string> order = new List<string>();
+        Dictionary<string, int> counts = new Dictionary<string, int>();
+        foreach (string item in ingredients)
+        {
+            string name = IngredientCatalog.Normalize(item);
+            if (!counts.ContainsKey(name)) { order.Add(name); counts[name] = 0; }
+            counts[name]++;
+        }
+        StringBuilder result = new StringBuilder();
+        foreach (string name in order)
+        {
+            if (result.Length > 0) result.AppendLine();
+            result.Append(IngredientCatalog.DisplayName(name)).Append(" × ").Append(counts[name]);
+        }
+        return result.ToString();
+    }
+
+    private string GetRecipeIngredientsDescription(List<string> required)
+    {
+        List<string> missing = new List<string>();
+        foreach (string name in required) missing.Add(IngredientCatalog.Normalize(name));
+        List<string> inserted = new List<string>();
+        foreach (string item in cauldronTokens)
+        {
+            string name = IngredientCatalog.Normalize(item);
+            if (!missing.Remove(name)) continue;
+            inserted.Add(name);
+        }
+        return "필요 재료\n" + RecipeIngredientLines(required)
+            + "\n\n가마솥에 넣은 재료\n" + RecipeIngredientLines(inserted)
+            + "\n\n추가할 재료\n" + (missing.Count > 0 ? RecipeIngredientLines(missing) : "모두 넣었습니다.");
     }
 
     // 목록 크기를 계산한 뒤 맨 왼쪽부터 보여준다.
@@ -1306,56 +1340,77 @@ public class BagController : MonoBehaviour
     {
         recipeText.gameObject.SetActive(false);
         recipeScrollView.gameObject.SetActive(true);
-
         Canvas.ForceUpdateCanvases();
-        LayoutRebuilder.ForceRebuildLayoutImmediate(
-            recipeOptionsContent
-        );
-
+        LayoutRebuilder.ForceRebuildLayoutImmediate(recipeOptionsContent);
         recipeScrollView.StopMovement();
         recipeScrollView.horizontalNormalizedPosition = 0f;
     }
 
-    // 기본 재료 하나와 함께 사용할 수 있는 재료를 표시한다.
+    // 한 기본 재료는 기본 물약과 버섯의 필수 첨가제별 물약을 보여준다.
+    // 첨가제를 먼저 넣었다면 그 첨가제를 쓰는 기본 재료 15조합을 보여준다.
     private bool ShowSingleIngredientOptions(string ingredient)
     {
-        if (!IngredientCatalog.IsBase(ingredient)) return false;
-        foreach (string nextIngredient in IngredientCatalog.BaseIngredients)
+        ingredient = IngredientCatalog.Normalize(ingredient);
+        if (IngredientCatalog.IsAdditive(ingredient))
         {
-            List<string> pair = new List<string> { ingredient, nextIngredient };
-            bool requiresAdditive = IngredientCatalog.Normalize(ingredient) == IngredientCatalog.Mushroom
-                || nextIngredient == IngredientCatalog.Mushroom;
-            AddRecipeOption(nextIngredient, PotionRecipes.GetBaseName(pair),
-                requiresAdditive ? "첨가제 필요" : "");
+            string[] bases = IngredientCatalog.BaseIngredients;
+            for (int a = 0; a < bases.Length; a++)
+                for (int b = a; b < bases.Length; b++)
+                    AddRecipeOption(new List<string> { bases[a], bases[b], ingredient });
         }
+        else if (IngredientCatalog.IsBase(ingredient))
+        {
+            foreach (string next in IngredientCatalog.BaseIngredients)
+            {
+                List<string> pair = new List<string> { ingredient, next };
+                if (pair.Contains(IngredientCatalog.Mushroom))
+                {
+                    foreach (string additive in IngredientCatalog.Additives)
+                        AddRecipeOption(new List<string>(pair) { additive });
+                }
+                else AddRecipeOption(pair);
+            }
+        }
+        else return false;
         OpenRecipeOptions();
         return true;
     }
 
-    // 두 재료에 추가해 실제로 제조할 수 있는 첨가제를 표시한다.
+    // 두 기본 재료에 필수 첨가제를 더한 완성 물약을 보여준다.
     private bool ShowAdditiveOptions()
     {
         if (cauldronTokens.Count != 2
             || !IngredientCatalog.IsBase(cauldronTokens[0])
             || !IngredientCatalog.IsBase(cauldronTokens[1])) return false;
-
         int count = 0;
         foreach (string additive in IngredientCatalog.Additives)
         {
             List<string> ingredients = new List<string>(cauldronTokens) { additive };
-            PotionData potion = PotionRecipes.Create(ingredients);
-            if (potion == null) continue;
-            string requirement = potion.weakTurns > 0 ? "약화 " + potion.weakTurns
-                : potion.vulnerableTurns > 0 ? "취약 " + potion.vulnerableTurns
-                : potion.poisonStacks > 0 ? "중독 " + potion.poisonStacks
-                : potion.burnStacks > 0 ? "화상 " + potion.burnStacks : "";
-            AddRecipeOption(additive, potion.potionName, requirement);
-            count++;
+            if (PotionRecipes.Create(ingredients) == null) continue;
+            AddRecipeOption(ingredients); count++;
         }
         if (count == 0) return false;
         OpenRecipeOptions();
         return true;
     }
+
+    // 기본 재료와 첨가제를 먼저 넣어도 남은 한 재료로 완성될 물약을 안내한다.
+    private bool ShowRemainingBaseOptions()
+    {
+        if (cauldronTokens.Count != 2) return false;
+        int bases = 0, additives = 0;
+        foreach (string item in cauldronTokens)
+        {
+            if (IngredientCatalog.IsBase(item)) bases++;
+            if (IngredientCatalog.IsAdditive(item)) additives++;
+        }
+        if (bases != 1 || additives != 1) return false;
+        foreach (string ingredient in IngredientCatalog.BaseIngredients)
+            AddRecipeOption(new List<string>(cauldronTokens) { ingredient });
+        OpenRecipeOptions();
+        return true;
+    }
+
 
     public IEnumerator WaitForFinalCombatVisuals()
     {
@@ -1423,40 +1478,23 @@ public class BagController : MonoBehaviour
         return true;
     }
 
-    // 선택한 재료를 유지하고 체력을 회복한 첫 턴 데이터를 만든다.
-    public GameSaveData CreateRetryData()
+    // 승리 시 남은 체력과 재료를 다음 탐험 장소로 전달한다.
+    public GameSaveData CreateForestVictoryData()
     {
-        GameSaveData data = new GameSaveData();
-
-        data.sceneName = gameObject.scene.name;
-        data.hasBattleState = false;
-
-        data.playerMaxHP = playerMaxHP;
-        data.playerHP = playerMaxHP;
-        data.bagTokens = (string[])bagTokens.Clone();
-
-        if (GameSession.CurrentSave != null)
-        {
-            data.battleNumber = GameSession.CurrentSave.battleNumber;
-            data.hasSeenPrologue = GameSession.CurrentSave.hasSeenPrologue;
-            data.coins = GameSession.CurrentSave.coins;
-            data.preparationShop = GameSession.CurrentSave.preparationShop;
-        }
-        else
-        {
-            data.hasSeenPrologue = true;
-        }
-
-        return data;
+        if (playerHP <= 0 || enemyHP > 0 || !ForestJourney.IsActiveBattle(GameSession.CurrentSave)) return null;
+        GameSaveData next = ForestJourney.Copy(GameSession.CurrentSave);
+        next.playerMaxHP = playerMaxHP;
+        next.bagTokens = (string[])bagTokens.Clone();
+        return ForestJourney.CompleteBattle(next, playerHP) ? next : null;
     }
-
 
     private void ApplyPoisonBeforeEnemyAction()
     {
         int damage = PotionEffects.CalculatePoisonDamage(enemyPoisonStacks);
-        if (damage <= 0) return;
+        if (damage <= 0 || combat.poisonTurns <= 0) return;
         enemyHP = Mathf.Max(0, enemyHP - damage);
-        enemyPoisonStacks = Mathf.Max(0, enemyPoisonStacks - 1);
+        combat.poisonTurns = Mathf.Max(0, combat.poisonTurns - 1);
+        if (combat.poisonTurns == 0) enemyPoisonStacks = 0;
         ShowCombatFeedback(enemyTarget, "-" + damage + " 중독", CombatFeedbackKind.Poison);
         if (combatFeedback != null) combatFeedback.Pulse(enemyTarget, CombatFeedbackKind.Poison);
         if (enemyHitReaction != null) enemyHitReaction.PlayHit();
@@ -1543,9 +1581,12 @@ public class BagController : MonoBehaviour
         buffRect.sizeDelta = new Vector2(340f, 32f);
         buffRect.localScale = Vector3.one;
 
-        recipeText.enableAutoSizing = true;
-        recipeText.fontSizeMin = 18f;
-        recipeText.fontSizeMax = 24f;
+        if (rootCanvas.GetComponentInChildren<BattleMaterialsUI>(true) == null)
+        {
+            recipeText.enableAutoSizing = true;
+            recipeText.fontSizeMin = 18f;
+            recipeText.fontSizeMax = 24f;
+        }
         recipeText.raycastTarget = false;
         enemyDebuffText.enableAutoSizing = true;
         enemyDebuffText.fontSizeMin = 20f;
@@ -1569,6 +1610,20 @@ public class BagController : MonoBehaviour
     private void ShowCombatFeedback(RectTransform target, string text, CombatFeedbackKind kind)
     {
         if (combatFeedback != null) combatFeedback.Show(target, text, kind);
+        if (target == null || string.IsNullOrEmpty(text)) return;
+        switch (kind)
+        {
+            case CombatFeedbackKind.Damage:
+            case CombatFeedbackKind.HealthCost: GameAudioPlayer.Emit(GameSfx.Hit); break;
+            case CombatFeedbackKind.Healing: GameAudioPlayer.Emit(GameSfx.Heal); break;
+            case CombatFeedbackKind.Armor: GameAudioPlayer.Emit(GameSfx.Block); break;
+            case CombatFeedbackKind.Draw: GameAudioPlayer.Emit(GameSfx.IngredientOut); break;
+            case CombatFeedbackKind.Poison:
+            case CombatFeedbackKind.Burn:
+            case CombatFeedbackKind.Debuff:
+            case CombatFeedbackKind.Heat:
+            case CombatFeedbackKind.Repeat: GameAudioPlayer.Emit(GameSfx.Status); break;
+        }
     }
 
 
@@ -1588,7 +1643,9 @@ public class BagController : MonoBehaviour
 
         if (!continuing)
         {
-            playerArmor = 0;
+            var run = GameSession.CurrentSave?.forestRun;
+            playerArmor = turnNumber == 1 ? (run?.growth?.startingArmor ?? 0) + (RelicCatalog.Has(run,"moth_lantern") ? 6 : 0) : 0;
+            if (run != null) { if (run.statistics == null) run.statistics = new RunStatistics(); run.statistics.playerTurns++; }
             UpdatePlayerStatusUI();
             hasDrawn = false;
             cauldronTokens.Clear();

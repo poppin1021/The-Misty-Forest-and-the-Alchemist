@@ -1,8 +1,8 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// UI Ä³¸¯ÅÍÀÇ ÇÇ°İ »ö»ó°ú Èçµé¸²À» Ã³¸®ÇÑ´Ù.
+// UI ìºë¦­í„°ì˜ í”¼ê²© ìƒ‰ìƒê³¼ í”ë“¤ë¦¼ì„ ì²˜ë¦¬í•œë‹¤.
 [RequireComponent(typeof(Image))]
 public class HitReactionUI : MonoBehaviour
 {
@@ -24,7 +24,7 @@ public class HitReactionUI : MonoBehaviour
         targetRect = GetComponent<RectTransform>();
     }
 
-    // ¿¬¼ÓÀ¸·Î ¸ÂÀ¸¸é ÀÌÀü ¿¬ÃâÀ» Á¤¸®ÇÏ°í ´Ù½Ã ½ÃÀÛÇÑ´Ù.
+    // ì—°ì†ìœ¼ë¡œ ë§ìœ¼ë©´ ì´ì „ ì—°ì¶œì„ ì •ë¦¬í•˜ê³  ë‹¤ì‹œ ì‹œì‘í•œë‹¤.
     public void PlayHit()
     {
         if (!isActiveAndEnabled)
@@ -51,7 +51,7 @@ public class HitReactionUI : MonoBehaviour
 
         while (elapsed < reactionDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += BattlePacing.DeltaTime;
 
             float progress =
                 Mathf.Clamp01(elapsed / reactionDuration);

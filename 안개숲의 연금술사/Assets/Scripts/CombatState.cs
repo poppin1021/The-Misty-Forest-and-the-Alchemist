@@ -1,0 +1,24 @@
+﻿using System;
+using UnityEngine;
+
+[Serializable]
+public class CombatState
+{
+    public bool initialized;
+    public int step;
+    public int actionsCompleted;
+    public int strength;
+    public int nextAttackBonus;
+    public int enemyArmor;
+    public bool bearPhaseTwo;
+    public bool ragePending;
+    public bool bossGuarded;
+    public bool corruptNextHand;
+    public int lockedHandIndex = -1;
+    public int playerBleed;
+    public int playerWeakPotions;
+    public int poisonTurns;
+    public int craftedPotions;
+    public CombatState Copy() => JsonUtility.FromJson<CombatState>(JsonUtility.ToJson(this));
+    public static CombatState New(int turn=1) => new CombatState { initialized=true,step=Math.Max(0,turn-1),actionsCompleted=Math.Max(0,turn-1),lockedHandIndex=-1 };
+}

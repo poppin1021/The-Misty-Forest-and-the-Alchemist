@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99c6372988e1d2447a632165d86a92f5, type: 3}
+  m_Name: PotionVisualLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::PotionVisualLibrary
+  entries:
+  - potionName: "\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 566318709186932528, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 566318709186932528, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 566318709186932528, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 566318709186932528, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 566318709186932528, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB3CC\uACA9 \uBB3C\uC57D"
+    sprite: {fileID: -2304381719418411378, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uB3CC\uACA9 \uBB3C\uC57D"
+    sprite: {fileID: -2304381719418411378, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uB3CC\uACA9 \uBB3C\uC57D"
+    sprite: {fileID: -2304381719418411378, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uB3CC\uACA9 \uBB3C\uC57D"
+    sprite: {fileID: -2304381719418411378, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uB3CC\uACA9 \uBB3C\uC57D"
+    sprite: {fileID: -2304381719418411378, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC0DD\uAE30\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 8792670407340799396, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uC0DD\uAE30\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 8792670407340799396, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uC0DD\uAE30\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 8792670407340799396, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uC0DD\uAE30\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 8792670407340799396, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uC0DD\uAE30\uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 8792670407340799396, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC878\uC74C \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: -4084752965886821086, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uCDE8\uC57D \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 4032598364234074023, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC911\uB3C5 \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: -8229509732548277906, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uD654\uC0C1 \uD3ED\uBC1C \uBB3C\uC57D"
+    sprite: {fileID: 9015720809781865245, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC9C8\uD48D \uBB3C\uC57D"
+    sprite: {fileID: -6070091637953793023, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uC9C8\uD48D \uBB3C\uC57D"
+    sprite: {fileID: -6070091637953793023, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uC9C8\uD48D \uBB3C\uC57D"
+    sprite: {fileID: -6070091637953793023, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uC9C8\uD48D \uBB3C\uC57D"
+    sprite: {fileID: -6070091637953793023, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uC9C8\uD48D \uBB3C\uC57D"
+    sprite: {fileID: -6070091637953793023, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uCCA0\uBCBD \uBB3C\uC57D"
+    sprite: {fileID: -8770559346757194716, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uCCA0\uBCBD \uBB3C\uC57D"
+    sprite: {fileID: -8770559346757194716, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uCCA0\uBCBD \uBB3C\uC57D"
+    sprite: {fileID: -8770559346757194716, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uCCA0\uBCBD \uBB3C\uC57D"
+    sprite: {fileID: -8770559346757194716, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uCCA0\uBCBD \uBB3C\uC57D"
+    sprite: {fileID: -8770559346757194716, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC0DD\uBA85\uC758 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -7239101426906713195, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uC0DD\uBA85\uC758 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -7239101426906713195, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uC0DD\uBA85\uC758 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -7239101426906713195, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uC0DD\uBA85\uC758 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -7239101426906713195, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uC0DD\uBA85\uC758 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -7239101426906713195, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC878\uC74C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -4084752965886821086, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uCDE8\uC57D \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4032598364234074023, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC911\uB3C5 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: -8229509732548277906, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uD654\uC0C1 \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 9015720809781865245, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uBC14\uB78C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4159896126656924860, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uBC14\uB78C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4159896126656924860, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uBC14\uB78C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4159896126656924860, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uBC14\uB78C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4159896126656924860, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uBC14\uB78C \uC7A5\uB9C9 \uBB3C\uC57D"
+    sprite: {fileID: 4159896126656924860, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -7034657641977053862, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -7034657641977053862, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -7034657641977053862, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -7034657641977053862, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -7034657641977053862, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC878\uC74C \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -4084752965886821086, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uCDE8\uC57D \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: 4032598364234074023, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC911\uB3C5 \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: -8229509732548277906, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uD654\uC0C1 \uCE58\uC720 \uBB3C\uC57D"
+    sprite: {fileID: 9015720809781865245, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC0DD\uBA85\uC758 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 1746297173516471662, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uC0DD\uBA85\uC758 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 1746297173516471662, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uC0DD\uBA85\uC758 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 1746297173516471662, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uC0DD\uBA85\uC758 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 1746297173516471662, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uC0DD\uBA85\uC758 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 1746297173516471662, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uAE4A\uC740 \uC878\uC74C \uBB3C\uC57D"
+    sprite: {fileID: -4084752965886821086, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uAC15\uD55C \uCDE8\uC57D \uBB3C\uC57D"
+    sprite: {fileID: 4032598364234074023, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC9D9\uC740 \uC911\uB3C5 \uBB3C\uC57D"
+    sprite: {fileID: -8229509732548277906, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uAC70\uC13C \uD654\uC0C1 \uBB3C\uC57D"
+    sprite: {fileID: 9015720809781865245, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC878\uC74C \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: -4084752965886821086, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uCDE8\uC57D \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 4032598364234074023, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uC911\uB3C5 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: -8229509732548277906, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uD654\uC0C1 \uBC14\uB78C \uBB3C\uC57D"
+    sprite: {fileID: 9015720809781865245, guid: 699970916dcbae4479d6bc0f9217f1a1, type: 3}
+  - potionName: "\uD0DC\uD48D \uBB3C\uC57D"
+    sprite: {fileID: 1104248082638890243, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uD5A5 \uD0DC\uD48D \uBB3C\uC57D"
+    sprite: {fileID: 1104248082638890243, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uB18D\uCD95 \uD0DC\uD48D \uBB3C\uC57D"
+    sprite: {fileID: 1104248082638890243, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC704\uD5D8\uD55C \uD0DC\uD48D \uBB3C\uC57D"
+    sprite: {fileID: 1104248082638890243, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}
+  - potionName: "\uC794\uC5F4 \uD0DC\uD48D \uBB3C\uC57D"
+    sprite: {fileID: 1104248082638890243, guid: d23ee2d1105ac1448ad06fee4e686d68, type: 3}

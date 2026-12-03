@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 751ebff291f96ef4792c6d536e91c9d7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7202792749553120994
+    second: COLLECTOR SHOP_0
+  - first:
+      213: 1508038953578981456
+    second: COLLECTOR SHOP_1
+  - first:
+      213: 598136832347173849
+    second: COLLECTOR SHOP_2
+  - first:
+      213: 4978156400797675780
+    second: COLLECTOR SHOP_3
+  - first:
+      213: 7894323471807596953
+    second: COLLECTOR SHOP_4
+  - first:
+      213: 1337600590965663485
+    second: COLLECTOR SHOP_5
+  - first:
+      213: -1912896181972967369
+    second: COLLECTOR SHOP_6
+  - first:
+      213: -8722395823870986878
+    second: COLLECTOR SHOP_7
+  - first:
+      213: -8163096655037287261
+    second: COLLECTOR SHOP_8
+  - first:
+      213: -6937262021703395483
+    second: COLLECTOR SHOP_9
+  - first:
+      213: 8768744031195387901
+    second: COLLECTOR SHOP_10
+  - first:
+      213: 4159338001890830381
+    second: COLLECTOR SHOP_11
+  - first:
+      213: -5215849869074722923
+    second: COLLECTOR SHOP_12
+  - first:
+      213: 4340588521561797350
+    second: COLLECTOR SHOP_13
+  - first:
+      213: 2681843591732717796
+    second: COLLECTOR SHOP_14
+  - first:
+      213: -8527675604958706277
+    second: COLLECTOR SHOP_15
+  - first:
+      213: 9145702927702748470
+    second: COLLECTOR SHOP_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_0
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 430
+        width: 409
+        height: 504
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e198024082a8a0c90800000000000000
+      internalID: -7202792749553120994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_1
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 583
+        width: 750
+        height: 347
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058e6873071ade410800000000000000
+      internalID: 1508038953578981456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_2
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 423
+        width: 991
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3712ba7420d4800800000000000000
+      internalID: 598136832347173849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_3
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 236
+        width: 222
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401f1e10fd6f51540800000000000000
+      internalID: 4978156400797675780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_4
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 262
+        width: 137
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999ce172f554e8d60800000000000000
+      internalID: 7894323471807596953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_5
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 261
+        width: 137
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df66cdb86ac109210800000000000000
+      internalID: 1337600590965663485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_6
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 259
+        width: 138
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730ec45be070475e0800000000000000
+      internalID: -1912896181972967369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_7
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 262
+        width: 136
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285b1df1633d3f680800000000000000
+      internalID: -8722395823870986878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_8
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 237
+        width: 425
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4b25997dad6be80800000000000000
+      internalID: -8163096655037287261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_9
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 69
+        width: 194
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5679f8a42f4e9bf90800000000000000
+      internalID: -6937262021703395483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_10
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 84
+        width: 161
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df75ab1dc36d0b970800000000000000
+      internalID: 8768744031195387901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_11
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 84
+        width: 153
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d286c7720efe8b930800000000000000
+      internalID: 4159338001890830381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_12
+      rect:
+        serializedVersion: 2
+        x: 590
+        y: 83
+        width: 152
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f8808cd249d97b0800000000000000
+      internalID: -5215849869074722923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_13
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 84
+        width: 149
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e234df434edc3c30800000000000000
+      internalID: 4340588521561797350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_14
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 73
+        width: 242
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 20, y: 18, z: 20, w: 18}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8e264a982d73520800000000000000
+      internalID: 2681843591732717796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_15
+      rect:
+        serializedVersion: 2
+        x: 1227
+        y: 45
+        width: 86
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b950ca6083c97a980800000000000000
+      internalID: -8527675604958706277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: COLLECTOR SHOP_16
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 58
+        width: 139
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63de8f25b501cee70800000000000000
+      internalID: 9145702927702748470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 767efd4f039f6804ca76a1870a2efbcf
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      COLLECTOR SHOP_0: -7202792749553120994
+      COLLECTOR SHOP_1: 1508038953578981456
+      COLLECTOR SHOP_10: 8768744031195387901
+      COLLECTOR SHOP_11: 4159338001890830381
+      COLLECTOR SHOP_12: -5215849869074722923
+      COLLECTOR SHOP_13: 4340588521561797350
+      COLLECTOR SHOP_14: 2681843591732717796
+      COLLECTOR SHOP_15: -8527675604958706277
+      COLLECTOR SHOP_16: 9145702927702748470
+      COLLECTOR SHOP_2: 598136832347173849
+      COLLECTOR SHOP_3: 4978156400797675780
+      COLLECTOR SHOP_4: 7894323471807596953
+      COLLECTOR SHOP_5: 1337600590965663485
+      COLLECTOR SHOP_6: -1912896181972967369
+      COLLECTOR SHOP_7: -8722395823870986878
+      COLLECTOR SHOP_8: -8163096655037287261
+      COLLECTOR SHOP_9: -6937262021703395483
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
