@@ -52,11 +52,13 @@ public class TutorialDirector : MonoBehaviour
         {
             if(!shop.TutorialReady){HideGuides();return;}
             int s=Mathf.Clamp(d.tutorial.shopStep,0,shopPages.Length-1);
+            // 삭제된 재료 설명 확인 단계에 저장된 슬롯도 구매 안내로 이어간다.
+            if(s==1){SetShopStep(2);return;}
             if(s==2&&shop.TutorialCount(0)>0||s==3&&shop.TutorialCount(1)>0){SetShopStep(s+1);return;}
             bool next=s!=2&&s!=3&&s!=7;
             RectTransform focus=s==0?shop.TutorialList:s<=3?shop.TutorialCard(s==3?1:0):s==4?shop.TutorialCoins:s==5?shop.TutorialNews:s==6?shop.TutorialCard(5):shop.TutorialDepart;
             var selected=CurrentGuide;if(selected!=guide)guide.Hide();else if(shopFreeGuide!=null)shopFreeGuide.Hide();
-            selected.Show(shopPages[s],"상점 "+(s+1)+" / 8",focus,next,s!=1||d.tutorial.inspectedBerry,true,s==7?shop.TutorialPrompt:null);
+            selected.Show(shopPages[s],"상점 "+(s==0?1:s)+" / 7",focus,next,true,true,s==7?shop.TutorialPrompt:null);
         }
         else
         {
@@ -86,8 +88,8 @@ public class TutorialDirector : MonoBehaviour
         if(shop!=null)
         {
             int s=d.tutorial.shopStep;
-            if(s==1&&!d.tutorial.inspectedBerry||s==2||s==3||s>=7)return;
-            SetShopStep(s+1);
+            if(s==2||s==3||s>=7)return;
+            SetShopStep(s<=1?2:s+1);
         }
         else if(battle.TutorialStable)
         {
