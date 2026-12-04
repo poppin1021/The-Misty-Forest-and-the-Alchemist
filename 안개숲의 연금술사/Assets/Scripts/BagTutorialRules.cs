@@ -5,16 +5,17 @@ public partial class BagController
     [Header("Canvas 튜토리얼")]
     [SerializeField] private TutorialDirector tutorialDirector;
     internal bool TutorialStable=>!isBattleOver&&!isPotionFlying&&!isEnemyTurn&&!isChoosingToken&&!isTurnAnnouncing&&enemyHP>0&&playerHP>0;
-    internal bool TutorialPaused=>isPaused||(battleHud!=null&&battleHud.IsPanelOpen);
+    internal bool TutorialPaused=>isPaused||(battleHud!=null&&battleHud.IsPanelOpen)||bagPanel.activeSelf||RelicCollectionUI.AnyOpen;
     internal int TutorialTurn=>turnNumber;
     internal int TutorialCauldronCount=>cauldronTokens.Count;
     internal bool TutorialHasBerry=>cauldronTokens.Contains("홍등열매");
     internal bool TutorialHasLeaf=>cauldronTokens.Contains("갑각잎");
     internal RectTransform TutorialHand=>handArea as RectTransform;
     internal RectTransform TutorialCauldron=>cauldronArea.parent as RectTransform;
-    internal RectTransform TutorialRecipe=>recipeText.transform.parent as RectTransform;
+    internal RectTransform TutorialRecipe=>recipeScrollView!=null?recipeScrollView.transform.parent as RectTransform:recipeText.transform.parent as RectTransform;
     internal RectTransform TutorialCraft=>craftButton.transform as RectTransform;
     internal RectTransform TutorialIntent=>enemyIntentUI.transform as RectTransform;
+    internal void RefreshTutorialControls(){RefreshHandUI();}
     private bool TutorialAllowsMove(string token,bool returning)
     {
         if(!TutorialFlow.IsBattle(GameSession.CurrentSave))return true;

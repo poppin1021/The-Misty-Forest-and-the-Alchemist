@@ -115,7 +115,8 @@ public class PreparationController : MonoBehaviour
 
     private void ChangeCount(int index, int change)
     {
-        if (isDeparting || !PreparationMarket.TryChangeQuantity(shop, index, change))
+        if (isDeparting || change>0&&!TutorialFlow.CanAddShopIngredient(GameSession.CurrentSave,index)
+            || !PreparationMarket.TryChangeQuantity(shop, index, change))
         {
             return;
         }
@@ -153,7 +154,8 @@ public class PreparationController : MonoBehaviour
         for (int i = 0; i < cards.Length; i++)
         {
             int stock = shop.stocks[i] - shop.cartCounts[i];
-            bool canAdd = stock > 0 && remainingCoins >= shop.prices[i];
+            bool canAdd = stock > 0 && remainingCoins >= shop.prices[i]
+                && TutorialFlow.CanAddShopIngredient(GameSession.CurrentSave,i);
             cards[i].UpdateMarketDisplay(
                 shop.cartCounts[i], shop.prices[i], stock, canAdd, !isDeparting
             );
@@ -325,6 +327,7 @@ public class PreparationController : MonoBehaviour
     internal RectTransform TutorialCoins => selectionCountText.rectTransform;
     internal RectTransform TutorialNews => marketNewsText.transform.parent as RectTransform;
     internal RectTransform TutorialDepart => departButton.transform as RectTransform;
+    internal string TutorialPrompt => statusText.text;
     internal bool SaveTutorialState(GameSaveData next, out string message)
     {
         if (!ForestJourney.Commit(next, out message)) return false;

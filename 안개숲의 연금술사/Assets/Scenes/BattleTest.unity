@@ -11887,7 +11887,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 448718670}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20cdbb69d305ece45ba4cb5833646014, type: 3}
   m_Name: 
@@ -29718,7 +29718,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292538101
-  m_fontColor: {r: 0.9607843, g: 0.93333334, b: 0.85490197, a: 1}
+  m_fontColor: {r: 0.91764706, g: 0.8980392, b: 0.84705883, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -29738,9 +29738,9 @@ MonoBehaviour:
   m_fontSize: 25
   m_fontSizeBase: 25
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 20
+  m_fontSizeMax: 25
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
@@ -33053,6 +33053,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialDirector
   guide: {fileID: 1001050457}
+  shopFreeGuide: {fileID: 0}
   shop: {fileID: 0}
   battle: {fileID: 712941536}
   endTurn: {fileID: 1973066179}
@@ -33090,7 +33091,7 @@ MonoBehaviour:
     description: "\uC190\uD328\uB294 \uAC00\uBC29\uC5D0\uC11C \uAEBC\uB0B8 \uC7AC\uB8CC\uC785\uB2C8\uB2E4. \uC7AC\uB8CC\uB97C \uD074\uB9AD\uD558\uAC70\uB098 \uAC00\uB9C8\uC1A5\uC73C\uB85C \uB4DC\uB798\uADF8\uD558\uBA74 \uB123\uC744 \uC218 \uC788\uC5B4\uC694."
     action: "\uD64D\uB4F1\uC5F4\uB9E4\uB97C \uAC00\uB9C8\uC1A5\uC5D0 \uB123\uC73C\uC138\uC694."
   - title: "\uAC11\uAC01\uC78E \uC11E\uAE30"
-    description: "\uC870\uD569 \uC548\uB0B4\uCC3D\uC5D0 \uD568\uAED8 \uC11E\uC744 \uC218 \uC788\uB294 \uC7AC\uB8CC\uC640 \uBB3C\uC57D \uC774\uB984\uC774 \uB098\uD0C0\uB0A9\uB2C8\uB2E4. \uAC00\uB9C8\uC1A5 \uC7AC\uB8CC\uB97C \uB204\uB974\uBA74 \uB2E4\uC2DC \uAEBC\uB0BC \uC218\uB3C4 \uC788\uC5B4\uC694."
+    description: "\uC7AC\uB8CC \uD558\uB098\uB97C \uB123\uC73C\uBA74 \uB9CC\uB4E4 \uC218 \uC788\uB294 \uBB3C\uC57D \uADF8\uB9BC\uACFC \uC774\uB984\uC774 \uC870\uD569 \uC548\uB0B4\uCC3D\uC5D0 \uB098\uD0C0\uB0A9\uB2C8\uB2E4. \uBB3C\uC57D\uC5D0 \uB9C8\uC6B0\uC2A4\uB97C \uC62C\uB9AC\uBA74 \uD544\uC694\uD55C \uC7AC\uB8CC\uB97C \uD655\uC778\uD560 \uC218 \uC788\uC5B4\uC694."
     action: "\uAC11\uAC01\uC78E\uC744 \uAC00\uB9C8\uC1A5\uC5D0 \uB123\uC73C\uC138\uC694."
   - title: "\uB3CC\uACA9 \uBB3C\uC57D \uC81C\uC870"
     description: "\uD64D\uB4F1\uC5F4\uB9E4 + \uAC11\uAC01\uC78E\uC740 \uD53C\uD574 6\uACFC \uBC29\uC5B4\uB3C4 4\uB97C \uC8FC\uB294 \uB3CC\uACA9 \uBB3C\uC57D\uC785\uB2C8\uB2E4. \uB450 \uC7AC\uB8CC\uAC00 \uBAA8\uC774\uBA74 \uC0C1\uC138 \uD6A8\uACFC\uB97C \uD655\uC778\uD560 \uC218 \uC788\uC5B4\uC694."
@@ -33136,9 +33137,9 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1001050454}
   m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
 --- !u!1 &1002683995
 GameObject:
@@ -34445,7 +34446,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292538101
-  m_fontColor: {r: 0.9607843, g: 0.93333334, b: 0.85490197, a: 1}
+  m_fontColor: {r: 0.91764706, g: 0.8980392, b: 0.84705883, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -34465,9 +34466,9 @@ MonoBehaviour:
   m_fontSize: 22
   m_fontSizeBase: 22
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_fontSizeMax: 22
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
@@ -42662,7 +42663,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4286500851
-  m_fontColor: {r: 0.9529412, g: 0.8117647, b: 0.49411765, a: 1}
+  m_fontColor: {r: 0.91764706, g: 0.8980392, b: 0.84705883, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -42682,9 +42683,9 @@ MonoBehaviour:
   m_fontSize: 19
   m_fontSizeBase: 19
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 17
+  m_fontSizeMax: 19
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096

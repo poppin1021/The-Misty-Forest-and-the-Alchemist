@@ -37,6 +37,7 @@ public class TutorialGuideUI : MonoBehaviour
     }
     public void Show(TutorialPage page,string progress,RectTransform focus,bool showNext,bool canNext,bool canSkip,string prompt=null)
     {
+        if(visibility.alpha==0)transform.SetAsLastSibling();
         visibility.alpha=1;visibility.interactable=true;visibility.blocksRaycasts=true;
         title.text=progress+"  "+page.title;description.text=page.description;
         instruction.text=prompt??page.action;nextLabel.text="다음";

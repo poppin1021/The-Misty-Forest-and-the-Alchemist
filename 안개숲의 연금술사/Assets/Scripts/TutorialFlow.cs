@@ -31,6 +31,8 @@ public static class TutorialFlow
     public static bool HasRequiredIngredients(IList<int> counts) => counts != null && counts.Count >= 2 && counts[0] > 0 && counts[1] > 0;
     public static bool CanDepart(GameSaveData d, IList<int> counts) => !IsShop(d)
         || d.tutorial.shopStep >= ShopFreeStep && HasRequiredIngredients(counts);
+    public static bool CanAddShopIngredient(GameSaveData d,int index) => !IsShop(d)
+        || d.tutorial.shopStep>=ShopFreeStep || d.tutorial.shopStep==2&&index==0 || d.tutorial.shopStep==3&&index==1;
     public static bool StartBattle(GameSaveData d)
     {
         if (!IsShop(d) || d.bagTokens == null || Array.IndexOf(d.bagTokens,"홍등열매") < 0 || Array.IndexOf(d.bagTokens,"갑각잎") < 0) return false;
@@ -61,7 +63,7 @@ public static class TutorialFlow
     public static string ShopRequirement(GameSaveData d,IList<int> counts)
     {
         if (!IsShop(d)) return "";
-        if (d.tutorial.shopStep < ShopFreeStep) return "아래 안내를 따라 구매 방법을 확인해주세요. 안내를 건너뛸 수도 있습니다.";
+        if (d.tutorial.shopStep < ShopFreeStep) return "안내창을 따라 구매 방법을 확인해주세요. 안내를 건너뛸 수도 있습니다.";
         return HasRequiredIngredients(counts) ? "" : "첫 조합에 사용할 홍등열매와 갑각잎을 한 개 이상씩 남겨주세요.";
     }
 }

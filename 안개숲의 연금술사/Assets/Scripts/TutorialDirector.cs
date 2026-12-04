@@ -6,6 +6,7 @@ public class TutorialDirector : MonoBehaviour
 {
     [Header("Canvas 안내 연결")]
     [SerializeField] private TutorialGuideUI guide;
+    [SerializeField] private TutorialGuideUI shopFreeGuide;
     [SerializeField] private PreparationController shop;
     [SerializeField] private BagController battle;
     [SerializeField] private RectTransform endTurn;
@@ -35,28 +36,32 @@ public class TutorialDirector : MonoBehaviour
     private string lastCheckpoint="";
     private float retrySaveAt;
     public bool IsLeaving{get;private set;}
-    private void Awake(){guide.Next+=Next;guide.Skip+=Skip;}
-    private void OnDestroy(){if(guide!=null){guide.Next-=Next;guide.Skip-=Skip;}}
+    private TutorialGuideUI CurrentGuide => shop!=null&&shopFreeGuide!=null
+        &&(GameSession.CurrentSave?.tutorial?.shopStep==4||GameSession.CurrentSave?.tutorial?.shopStep>=TutorialFlow.ShopFreeStep)?shopFreeGuide:guide;
+    private void Awake(){guide.Next+=Next;guide.Skip+=Skip;if(shopFreeGuide!=null){shopFreeGuide.Next+=Next;shopFreeGuide.Skip+=Skip;}}
+    private void OnDestroy(){if(guide!=null){guide.Next-=Next;guide.Skip-=Skip;}if(shopFreeGuide!=null){shopFreeGuide.Next-=Next;shopFreeGuide.Skip-=Skip;}}
+    private void HideGuides(){guide.Hide();if(shopFreeGuide!=null)shopFreeGuide.Hide();}
     private void Update()
     {
         var d=GameSession.CurrentSave;
         bool active=shop!=null?TutorialFlow.IsShop(d):TutorialFlow.IsBattle(d);
         if(ordinaryGuide!=null)ordinaryGuide.SetActive(!active);
         if(!active||IsLeaving||(battle!=null&&(!battle.TutorialStable&&d?.tutorial?.battleStep!=6||battle.TutorialPaused)))
-        {guide.Hide();return;}
+        {HideGuides();return;}
         if(shop!=null)
         {
-            if(!shop.TutorialReady){guide.Hide();return;}
+            if(!shop.TutorialReady){HideGuides();return;}
             int s=Mathf.Clamp(d.tutorial.shopStep,0,shopPages.Length-1);
             if(s==2&&shop.TutorialCount(0)>0||s==3&&shop.TutorialCount(1)>0){SetShopStep(s+1);return;}
             bool next=s!=2&&s!=3&&s!=7;
             RectTransform focus=s==0?shop.TutorialList:s<=3?shop.TutorialCard(s==3?1:0):s==4?shop.TutorialCoins:s==5?shop.TutorialNews:s==6?shop.TutorialCard(5):shop.TutorialDepart;
-            guide.Show(shopPages[s],"상점 "+(s+1)+" / 8",focus,next,s!=1||d.tutorial.inspectedBerry,true);
+            var selected=CurrentGuide;if(selected!=guide)guide.Hide();else if(shopFreeGuide!=null)shopFreeGuide.Hide();
+            selected.Show(shopPages[s],"상점 "+(s+1)+" / 8",focus,next,s!=1||d.tutorial.inspectedBerry,true,s==7?shop.TutorialPrompt:null);
         }
         else
         {
             int s=Mathf.Clamp(d.tutorial.battleStep,0,battlePages.Length-1);
-            if(s==6&&battle.TutorialTurn>=2&&battle.TutorialStable){d.tutorial.battleStep=7;s=7;}
+            if(s==6&&battle.TutorialTurn>=2&&battle.TutorialStable){d.tutorial.battleStep=7;s=7;battle.RefreshTutorialControls();}
             RectTransform focus=s==1?battle.TutorialHand:s==2?battle.TutorialRecipe:s==3?battle.TutorialCraft:s==4?battle.TutorialIntent:s==5?endTurn:s==7?battle.TutorialHand:null;
             guide.Show(battlePages[s],"숲 입구 "+(s+1)+" / 8",focus,s==0||s==4,battle.TutorialStable,battle.TutorialStable);
             if(battle.TutorialStable&&Time.unscaledTime>=retrySaveAt)
@@ -88,18 +93,19 @@ public class TutorialDirector : MonoBehaviour
         {
             if(d.tutorial.battleStep==0)d.tutorial.battleStep=1;
             else if(d.tutorial.battleStep==4)d.tutorial.battleStep=5;
+            battle.RefreshTutorialControls();
         }
     }
     private void SetShopStep(int step)
     {
         var next=ForestJourney.Copy(GameSession.CurrentSave);next.tutorial.shopStep=step;
-        if(!shop.SaveTutorialState(next,out string error))guide.Error(error);
+        if(!shop.SaveTutorialState(next,out string error))CurrentGuide.Error(error);
     }
     public void IngredientInspected(int index)
     {
         if(index!=0||!TutorialFlow.IsShop(GameSession.CurrentSave)||GameSession.CurrentSave.tutorial.inspectedBerry)return;
         var next=ForestJourney.Copy(GameSession.CurrentSave);next.tutorial.inspectedBerry=true;
-        if(!shop.SaveTutorialState(next,out string error))guide.Error(error);
+        if(!shop.SaveTutorialState(next,out string error))CurrentGuide.Error(error);
     }
     private void Skip()
     {
@@ -108,7 +114,7 @@ public class TutorialDirector : MonoBehaviour
         if(shop!=null)
         {
             TutorialFlow.SkipShop(next);
-            if(!shop.SaveTutorialState(next,out string error))guide.Error(error);
+            if(!shop.SaveTutorialState(next,out string error))CurrentGuide.Error(error);
         }
         else
         {

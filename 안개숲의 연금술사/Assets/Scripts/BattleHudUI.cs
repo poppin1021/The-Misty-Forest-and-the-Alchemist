@@ -77,7 +77,8 @@ public class BattleHudUI : MonoBehaviour
     {
         battle = controller;
         var run = GameSession.CurrentSave?.forestRun;
-        locationText.text = iconLabels ? "안개숲 · " + (run?.activePath?.round ?? 1) + " / " + ForestJourney.RoundsFor(run) : area;
+        locationText.text = TutorialFlow.IsBattle(GameSession.CurrentSave) ? "안개숲 · 숲 입구 연습"
+            : iconLabels ? "안개숲 · " + (run?.activePath?.round ?? 1) + " / " + ForestJourney.RoundsFor(run) : area;
         mapLocationText.text = "현재 위치\n" + area;
         UpdateCounters();
         modal.gameObject.SetActive(false);
@@ -112,7 +113,7 @@ public class BattleHudUI : MonoBehaviour
         if (battle == null) return;
         UpdateCounters();
         bool available = battle.CanOpenBattleMenu();
-        mapButton.interactable = available;
+        mapButton.interactable = available && !TutorialFlow.IsBattle(GameSession.CurrentSave);
         pouchButton.interactable = available;
         codexButton.interactable = available;
         if (progressUntil > 0f)
@@ -135,7 +136,7 @@ public class BattleHudUI : MonoBehaviour
 
     public void OpenMap()
     {
-        if (!battle.CanOpenBattleMenu()) return;
+        if (!battle.CanOpenBattleMenu() || TutorialFlow.IsBattle(GameSession.CurrentSave)) return;
         if (routeMap != null) routeMap.Show(GameSession.CurrentSave?.forestRun, false);
         else if (forestMap != null) forestMap.Refresh(GameSession.CurrentSave?.forestRun);
         OpenPanel("지도", mapPage);

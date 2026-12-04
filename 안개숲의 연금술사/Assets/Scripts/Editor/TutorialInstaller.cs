@@ -13,6 +13,11 @@ public static class TutorialInstaller
     [MenuItem("Tools/안개숲/상점과 숲 입구 튜토리얼 연결")]
     public static void Install()
     {
+        TutorialRepairInstaller.Install();
+    }
+    // 초기 제작용 레거시 생성기. 기존 프로젝트의 메뉴에서는 상점 전체 배치를 다시 만들지 않는다.
+    public static void CreateLegacy()
+    {
         if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("재생을 중지해주세요.");
         if(!Application.isBatchMode&&!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())return;
         var battleScene=EditorSceneManager.OpenScene("Assets/Scenes/BattleTest.unity");

@@ -140,7 +140,9 @@ public partial class BagController
         EnsureBearTransition();
     }
     public bool CanDragToken(int index,bool fromCauldron)
-        =>CanDragTokens()&&(fromCauldron||index!=combat.lockedHandIndex);
+        =>CanDragTokens()&&index>=0&&index<(fromCauldron?cauldronTokens.Count:handTokens.Count)
+            &&(fromCauldron||index!=combat.lockedHandIndex)
+            &&TutorialAllowsMove((fromCauldron?cauldronTokens:handTokens)[index],fromCauldron);
     private void AssignCorruptionForHand()
     {
         combat.lockedHandIndex=-1;if(!combat.corruptNextHand)return;combat.corruptNextHand=false;
@@ -162,7 +164,8 @@ public partial class BagController
     {
         bool locked=index==combat.lockedHandIndex;button.interactable=CanDragToken(index,false);
         var mark=button.transform.Find("ContaminationMark");if(mark!=null)mark.gameObject.SetActive(locked);
-        var icon=button.transform.Find("TokenIcon").GetComponent<Image>();icon.color=locked?new Color(.55f,.35f,.65f,.65f):Color.white;
+        var icon=button.transform.Find("TokenIcon").GetComponent<Image>();icon.color=locked?new Color(.55f,.35f,.65f,.65f)
+            :TutorialFlow.IsBattle(GameSession.CurrentSave)&&!TutorialAllowsMove(handTokens[index],false)?new Color(1,1,1,.35f):Color.white;
         button.GetComponent<IngredientTooltipTrigger>()?.SetCorrupted(locked);
     }
     private string AdvancedIntentTooltip()

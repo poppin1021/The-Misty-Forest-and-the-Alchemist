@@ -26,8 +26,9 @@ public static class TutorialHistory
     static void Store(){try{Directory.CreateDirectory(Path.GetDirectoryName(FilePath));File.WriteAllText(FilePath,JsonUtility.ToJson(new Record{hasPlayed=true}));}catch(Exception e){Debug.LogWarning("플레이 이력을 저장하지 못했습니다: "+e.Message);}}
     public static void ApplyToLoaded(GameSaveData data)
     {
-        if(!HasPlayed||!TutorialFlow.Active(data))return;
-        if(TutorialFlow.IsBattle(data))TutorialFlow.SkipBattle(data);
-        else{data.tutorial.enabled=false;data.tutorial.completed=true;data.tutorial.skipped=true;}
+        // 새 슬롯에서의 생략은 Begin에서 판단한다. 기존 슬롯의 진행 중인 안내는 이어서 진행한다.
+        if(!TutorialFlow.Active(data))return;
+        data.tutorial.shopStep=Mathf.Clamp(data.tutorial.shopStep,0,TutorialFlow.ShopFreeStep);
+        data.tutorial.battleStep=Mathf.Clamp(data.tutorial.battleStep,0,TutorialFlow.BattleFreeStep);
     }
 }
