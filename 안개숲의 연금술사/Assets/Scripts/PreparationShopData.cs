@@ -10,6 +10,9 @@ public class PreparationShopData
     public int[] cartCounts = new int[IngredientCatalog.Count];
     public string harvestNews = "";
     public string shortageNews = "";
+    public int harvestIndex = -1;
+    public int shortageIndex = -1;
+    public int trendVersion;
 }
 
 // 상점의 가격 생성과 구매 계산은 화면 코드와 분리한다.
@@ -19,7 +22,7 @@ public static class PreparationMarket
     public const int IngredientCount = IngredientCatalog.Count;
     public const int MinimumItemCount = 5;
 
-    private static readonly int[] BasePrices = { 12, 11, 11, 9, 7, 18, 17, 16, 16 };
+    private static readonly int[] BasePrices = { 12, 11, 11, 10, 12, 18, 17, 16, 16 };
 
     private static readonly string[] IngredientNames =
     {
@@ -82,6 +85,9 @@ public static class PreparationMarket
         {
             shortageIndex++;
         }
+        data.harvestIndex = harvestIndex;
+        data.shortageIndex = shortageIndex;
+        data.trendVersion = 1;
 
         int oldPrice = data.prices[harvestIndex];
         int oldStock = data.stocks[harvestIndex];
@@ -114,6 +120,16 @@ public static class PreparationMarket
     {
         return headline + "  가격 " + oldPrice + " → " + price
             + "코인 / 구매 한도 " + oldStock + " → " + stock + "개";
+    }
+
+    // 구형 세이브는 기존 소식으로 표시만 복원한다. 가격·재고를 다시 뽑지 않는다.
+    public static int HarvestIndex(PreparationShopData data) => TrendIndex(data?.trendVersion == 1 ? data.harvestIndex : -1, data?.harvestNews, HarvestHeadlines);
+    public static int ShortageIndex(PreparationShopData data) => TrendIndex(data?.trendVersion == 1 ? data.shortageIndex : -1, data?.shortageNews, ShortageHeadlines);
+    private static int TrendIndex(int index, string news, string[] headlines)
+    {
+        if (index >= 0 && index < IngredientCount) return index;
+        if (string.IsNullOrEmpty(news)) return -1;
+        return Array.FindIndex(headlines, h => news.StartsWith(h, StringComparison.Ordinal));
     }
 
     public static bool IsValid(PreparationShopData data)
@@ -198,7 +214,10 @@ public static class PreparationMarket
             stocks = (int[])data.stocks.Clone(),
             cartCounts = (int[])data.cartCounts.Clone(),
             harvestNews = data.harvestNews,
-            shortageNews = data.shortageNews
+            shortageNews = data.shortageNews,
+            harvestIndex = HarvestIndex(data),
+            shortageIndex = ShortageIndex(data),
+            trendVersion = 1
         };
     }
 
@@ -232,6 +251,9 @@ public static class PreparationMarket
         upgraded.budget = data.budget;
         upgraded.harvestNews = data.harvestNews;
         upgraded.shortageNews = data.shortageNews;
+        upgraded.harvestIndex = HarvestIndex(data);
+        upgraded.shortageIndex = ShortageIndex(data);
+        upgraded.trendVersion = 1;
         return upgraded;
     }
 

@@ -211,6 +211,7 @@ public static class ForestJourney
         int beforeRecovery = d.playerHP;
         if (RelicCatalog.Has(r,"herbal_cup")) d.playerHP = Math.Min(d.playerMaxHP, d.playerHP + 4);
         r.lastVictoryHeal = d.playerHP - beforeRecovery;
+        r.activePath.coinReward = ForestBalance.CoinReward(r.activePath);
         d.coins = Math.Max(0, d.coins) + r.activePath.coinReward + (RelicCatalog.Has(r,"merchant_seal") ? 6 : 0);
         if (r.statistics == null) r.statistics = new RunStatistics();
         r.statistics.battlesWon++; if (r.activePath.kind == ForestNodeKind.Elite) r.statistics.eliteWins++;
@@ -278,7 +279,7 @@ public static class ForestJourney
             if (e.startsBattle)
             {
                 var p = r.activePath; p.eventBattle = true;
-                p.enemyHP = ForestBalance.WithExtraHP(30 + p.round * 4); p.enemyAttack = 7 + p.round / 2; p.coinReward = 8 + p.round * 2;
+                p.enemyHP = ForestBalance.WithExtraHP(30 + p.round * 4); p.enemyAttack = 9 + p.round / 2; p.coinReward = ForestBalance.CoinReward(p);
                 ForestEnemyCatalog.Assign(p, r.seed); r.battleEntryHP = d.playerHP;
                 ClearCombat(d); d.battleNumber = p.round;
                 d.enemyHP = d.enemyMaxHP = p.enemyHP; d.enemyAttackDamage = p.enemyAttack;

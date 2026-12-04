@@ -12,6 +12,7 @@ public class MapMerchantUI:MonoBehaviour
     public Button leave;
     public RelicVisualLibrary relicLibrary;
     public Sprite[] ingredients;
+    public bool coinPriceIcon;
     private ForestExplorationUI owner;
     void Awake(){for(int i=0;i<slots.Length;i++){int index=i;slots[i].buy.onClick.AddListener(()=>owner?.Act(index));}leave.onClick.AddListener(()=>owner?.Continue());}
     public void Hide(){gameObject.SetActive(false);}
@@ -24,7 +25,7 @@ public class MapMerchantUI:MonoBehaviour
             slot.root.SetActive(true);slot.buy.interactable=valid&&!r.bought[i]&&data.coins>=ForestMerchant.Price(data,i)&&(i<3||!RelicCatalog.Has(r,id));
             var relic=i>=3?RelicCatalog.Find(id):null;
             slot.name.text=valid?(relic?.name??IngredientCatalog.DisplayName(id)):"판매 가능한 유물 없음";
-            slot.price.text=valid?ForestMerchant.Price(data,i)+" 코인":"—";
+            slot.price.text=valid?ForestMerchant.Price(data,i)+(coinPriceIcon?"":" 코인"):"—";
             slot.stock.text=valid?(r.bought[i]?"품절":"재고 1"):"";slot.label.text=valid&&r.bought[i]?"품절":"구매";
             int ingredientIndex=Array.IndexOf(IngredientCatalog.AllIngredients,id);
             slot.icon.sprite=i>=3?relicLibrary.Get(id):ingredientIndex>=0&&ingredientIndex<ingredients.Length?ingredients[ingredientIndex]:null;

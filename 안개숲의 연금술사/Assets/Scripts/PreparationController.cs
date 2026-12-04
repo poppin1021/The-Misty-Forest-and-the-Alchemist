@@ -157,6 +157,7 @@ public class PreparationController : MonoBehaviour
             cards[i].UpdateMarketDisplay(
                 shop.cartCounts[i], shop.prices[i], stock, canAdd, !isDeparting
             );
+            cards[i].SetMarketTrend(i == PreparationMarket.HarvestIndex(shop), i == PreparationMarket.ShortageIndex(shop));
         }
 
         bool hasRecipe = TeaBrewing.HasAttackRecipe(GetCartIngredients());

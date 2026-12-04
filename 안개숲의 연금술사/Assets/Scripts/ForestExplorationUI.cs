@@ -49,6 +49,9 @@ public class ForestExplorationUI : MonoBehaviour
     [SerializeField] private MapMerchantUI merchantUI;
     [Header("재료 보상 이미지 카드")]
     [SerializeField] private MaterialRewardUI materialRewards;
+    [Header("이미지 상단과 선택지")]
+    [SerializeField] private ExplorationHeaderUI imageHeader;
+    [SerializeField] private ExplorationChoiceUI[] imageChoices;
     private bool busy;
     private GameSaveData Data => GameSession.CurrentSave;
 
@@ -209,6 +212,7 @@ public class ForestExplorationUI : MonoBehaviour
         siteDescription.gameObject.SetActive(true);
         int round = Math.Min(ForestJourney.RoundsFor(r), r.completedRounds + 1);
         statusText.text = "체력 " + Data.playerHP + " / " + Data.playerMaxHP + "     코인 " + Data.coins + "     전체 재료 " + (Data.bagTokens?.Length ?? 0);
+        if (imageHeader != null) imageHeader.Refresh(Data);
         locationText.text = "안개숲 · " + (r.phase == ForestPhase.Paths || r.phase == ForestPhase.Cleared
             ? r.completedRounds == 0 ? "숲 입구" : "숲 탐험 지도" : r.activePath.title);
         progressText.text = r.phase == ForestPhase.Cleared ? "첫 구역 탐험 완료" : "탐험 " + round + " / " + ForestJourney.RoundsFor(r);
@@ -302,7 +306,8 @@ public class ForestExplorationUI : MonoBehaviour
         }
     }
     private void ShowAction(int index, string text, bool enabled)
-    { actionLabels[index].text = text; actionButtons[index].gameObject.SetActive(true); actionButtons[index].interactable = enabled; }
+    { actionLabels[index].text = text; actionButtons[index].gameObject.SetActive(true); actionButtons[index].interactable = enabled;
+      if (imageChoices != null && index < imageChoices.Length && imageChoices[index] != null) imageChoices[index].Show(Data, index, text); }
     private void ShowContinue(string text)
     { continueButton.gameObject.SetActive(true); continueButton.interactable = true; continueLabel.text = text; }
 }

@@ -28,12 +28,12 @@ public static class CompleteUserArtInstaller
         string previous=SceneManager.GetActiveScene().path;
         AssetDatabase.Refresh();font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Font/NanumGothic-Regular SDF.asset");
         foreach(string a in Atlases)Import(a);
-        WholeIcons();Libraries();CardPrefab();
+        WholeIcons();Libraries();CardPrefab();ShopBagReadoutFixInstaller.ApplyCardPrefab();
         MapNodeIconsInstaller.Install();
         foreach(string name in new[]{"BattleTest","Preparation","Exploration"})
         {
             var scene=EditorSceneManager.OpenScene("Assets/Scenes/"+name+".unity");
-            if(name=="BattleTest")Battle();if(name=="Preparation")Preparation();if(name=="Exploration")Collector();
+            if(name=="BattleTest"){Battle();ShopBagReadoutFixInstaller.ApplyBattle();}if(name=="Preparation")Preparation();if(name=="Exploration"){Collector();var exploration=UnityEngine.Object.FindAnyObjectByType<ForestExplorationUI>();ExplorationImageInstaller.Header(exploration);ExplorationImageInstaller.Choices(exploration);ExplorationImageInstaller.Collector(exploration);}
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
         }
         AssetDatabase.SaveAssets();if(!string.IsNullOrEmpty(previous))EditorSceneManager.OpenScene(previous);

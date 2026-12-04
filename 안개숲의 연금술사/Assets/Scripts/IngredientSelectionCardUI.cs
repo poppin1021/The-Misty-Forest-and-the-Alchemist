@@ -13,6 +13,11 @@ public class IngredientSelectionCardUI : MonoBehaviour
     [SerializeField] private Button plusButton;
 
     [SerializeField] private TMP_Text priceStockText;
+    [Header("오늘의 숲 소식 표시")]
+    [SerializeField] private Image marketFlag;
+    [SerializeField] private TMP_Text marketFlagLabel;
+    [SerializeField] private Sprite harvestFlag;
+    [SerializeField] private Sprite shortageFlag;
     public RectTransform CardRect => transform as RectTransform;
     private int ingredientIndex;
     private Action<int, int> onCountChanged;
@@ -54,6 +59,14 @@ public class IngredientSelectionCardUI : MonoBehaviour
         UpdateDisplay(amount, canEdit && canAdd);
         minusButton.interactable = canEdit && amount > 0;
         priceStockText.text = price + "코인  |  남은 재고 " + remainingStock + "개";
+    }
+
+    public void SetMarketTrend(bool harvest, bool shortage)
+    {
+        if (marketFlag == null) return;
+        marketFlag.gameObject.SetActive(harvest || shortage);
+        marketFlag.sprite = harvest ? harvestFlag : shortageFlag;
+        if (marketFlagLabel != null) marketFlagLabel.text = harvest ? "풍년" : "부족";
     }
 
     // 기존 카드 프리팹의 글꼴을 사용해 가격과 재고 표시를 추가한다.

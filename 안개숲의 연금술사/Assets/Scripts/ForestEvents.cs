@@ -112,7 +112,7 @@ public static class ForestEvents
             case "bag":
                 view.title = "버려진 연금술 가방";
                 view.description = "나무뿌리 아래에 누군가의 가방이 남아 있습니다.\n겉주머니에는 코인이 보이지만 안쪽은 보랏빛 안개에 젖어 있습니다.";
-                view.choices = new[] { "겉주머니만 확인\n10코인 획득", "안쪽까지 뒤지기\n40% 첨가제 / 40% 재료 2개\n20% 체력 -4" }; break;
+                view.choices = new[] { "겉주머니만 확인\n16코인 획득", "안쪽까지 뒤지기\n40% 첨가제 / 40% 재료 2개\n20% 체력 -4" }; break;
             case "spring":
                 view.title = "마기에 잠식된 샘";
                 view.description = "맑은 물 사이로 보랏빛 기운이 번지고 있습니다.\n갑각잎으로 물을 걸러내면 안전하게 마실 수 있을 것 같습니다.";
@@ -120,7 +120,7 @@ public static class ForestEvents
             case "hollow":
                 view.title = "속삭이는 나무 구멍";
                 view.description = "커다란 나무 구멍에서 바스락거리는 소리가 납니다.\n입구에는 재료가, 더 깊은 곳에는 무언가 반짝이는 것이 보입니다.";
-                view.choices = new[] { "입구에서만 채집\n" + Base(e) + " 1개", "깊이 손 넣기\n40% 18코인 / 40% 첨가제\n20% 기습 전투" }; break;
+                view.choices = new[] { "입구에서만 채집\n" + Base(e) + " 1개", "깊이 손 넣기\n40% 26코인 / 40% 첨가제\n20% 기습 전투" }; break;
             case "wanderer":
                 view.title = "안개 속 떠돌이";
                 view.description = "짐을 짊어진 떠돌이가 두 개의 꾸러미를 내밉니다.\n공개 재료: " + Base(e) + " 1개. 수수께끼 꾸러미는 보상 종류가 달라집니다.";
@@ -173,7 +173,7 @@ public static class ForestEvents
                 result = Base(e) + " " + count + "개를 채집했습니다.";
                 if (choice == 1 && e.roll < 35) { d.playerHP -= 5; result += "\n가시에 찔려 체력 5를 잃었습니다."; } break;
             case "bag":
-                if (choice == 0) { d.coins += 10; result = "겉주머니에서 10코인을 챙겼습니다."; }
+                if (choice == 0) { d.coins += 16; result = "겉주머니에서 16코인을 챙겼습니다."; }
                 else if (e.roll < 40) { Add(d, e.additiveReward); result = "가방 안쪽에서 " + Additive(e) + " 1개를 발견했습니다."; }
                 else if (e.roll < 80) { Add(d, e.baseReward, 2); result = "가방 안쪽에서 " + Base(e) + " 2개를 발견했습니다."; }
                 else { d.playerHP -= 4; result = "새어 나온 마기에 닿아 체력 4를 잃었습니다.\n챙길 만한 물건은 없었습니다."; } break;
@@ -183,7 +183,7 @@ public static class ForestEvents
                 else { d.playerHP -= 6; result = "물에 섞인 마기로 체력 6을 잃었습니다."; } break;
             case "hollow":
                 if (choice == 0) { Add(d, e.baseReward); result = "입구에서 " + Base(e) + " 1개를 챙겼습니다."; }
-                else if (e.roll < 40) { d.coins += 18; result = "구멍 안에서 18코인이 든 주머니를 발견했습니다."; }
+                else if (e.roll < 40) { d.coins += 26; result = "구멍 안에서 26코인이 든 주머니를 발견했습니다."; }
                 else if (e.roll < 80) { Add(d, e.additiveReward); result = "구멍 안에서 " + Additive(e) + " 1개를 발견했습니다."; }
                 else { e.startsBattle = true; result = "안개에 잠식된 짐승이 나무 뒤에서 튀어나왔습니다!\n다음 버튼을 누르면 기습 전투가 시작됩니다."; } break;
             case "wanderer":
