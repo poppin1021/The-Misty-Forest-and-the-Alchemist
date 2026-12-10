@@ -34,8 +34,9 @@ public class TitleSettingsUI : MonoBehaviour
         if (battleSpeed != null) { battleSpeed.ClearOptions(); battleSpeed.AddOptions(new List<string>{"기본 1배","빠르게 1.5배","매우 빠르게 2배"}); }
         settingsPanel.SetActive(false);
     }
+    public bool externalEscapeHandling;
     private void Update()
-    { if (IsOpen && !ControlBindingsUI.BlocksGameplayInput && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close(); }
+    { if (!externalEscapeHandling && IsOpen && !ControlBindingsUI.BlocksGameplayInput && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close(); }
     public void Open()
     {
         if (IsOpen || SceneTransition.IsTransitioning) return;

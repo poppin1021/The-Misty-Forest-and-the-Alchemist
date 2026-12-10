@@ -47,7 +47,7 @@ public class TutorialDirector : MonoBehaviour
         var d=GameSession.CurrentSave;
         bool active=shop!=null?TutorialFlow.IsShop(d):TutorialFlow.IsBattle(d);
         if(ordinaryGuide!=null)ordinaryGuide.SetActive(!active);
-        if(!active||IsLeaving||(battle!=null&&(!battle.TutorialStable&&d?.tutorial?.battleStep!=6||battle.TutorialPaused)))
+        if(!active||IsLeaving||shop!=null&&PreparationSettingsUI.AnyOpen||(battle!=null&&(!battle.TutorialStable&&d?.tutorial?.battleStep!=6||battle.TutorialPaused)))
         {HideGuides();return;}
         if(shop!=null)
         {
