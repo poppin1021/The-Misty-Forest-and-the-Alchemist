@@ -17,6 +17,9 @@ public class PauseMenuController : MonoBehaviour
     public bool IsSettingsOpen => settingsUI != null && settingsUI.gameObject.activeSelf;
 
     public ForestExplorationUI exploration;
+    public PreparationController preparation;
+    private bool CanPause => bagController!=null?bagController.CanPauseBattle():exploration!=null?exploration.CanOpenMenu:preparation!=null&&preparation.CanPauseShop;
+    private bool SaveCurrent(out string message) => bagController!=null?bagController.SaveBattle(out message):preparation!=null?preparation.SavePreparation(out message):ForestJourney.Commit(ForestJourney.Copy(GameSession.CurrentSave),out message);
     public bool IsPaused => isPaused;
     private bool isPaused;
     private bool isLeaving;
@@ -48,11 +51,11 @@ public class PauseMenuController : MonoBehaviour
 
     private void Update()
     {
-        if (exploration == null && !ControlBindingsUI.BlocksGameplayInput && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (exploration == null && preparation == null && !ControlBindingsUI.BlocksGameplayInput && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             HandleEscape();
 
         pauseButton.interactable =
-            !isPaused && !isLeaving && (bagController!=null?bagController.CanPauseBattle():exploration!=null&&exploration.CanOpenMenu);
+            !isPaused && !isLeaving && CanPause;
     }
 
     // 열린 창을 먼저 닫고, 전투 화면에서는 일시정지를 전환한다.
@@ -71,7 +74,7 @@ public class PauseMenuController : MonoBehaviour
 
     public void OpenPauseMenu()
     {
-        if (isPaused || isLeaving || (bagController!=null?!bagController.PauseBattle():exploration==null||!exploration.CanOpenMenu))
+        if (isPaused || isLeaving || (bagController!=null?!bagController.PauseBattle():!CanPause))
         {
             return;
         }
@@ -123,8 +126,7 @@ public class PauseMenuController : MonoBehaviour
             return;
         }
 
-        string message="";if(bagController!=null)bagController.SaveBattle(out message);
-        else ForestJourney.Commit(ForestJourney.Copy(GameSession.CurrentSave),out message);
+        SaveCurrent(out string message);
         pauseStatusText.text = message;
     }
 
@@ -143,7 +145,7 @@ public class PauseMenuController : MonoBehaviour
         }
 
         string message;
-        if (!(bagController!=null?bagController.SaveBattle(out message):ForestJourney.Commit(ForestJourney.Copy(GameSession.CurrentSave),out message)))
+        if (!SaveCurrent(out message))
         {
             pauseStatusText.text = message;
             return;

@@ -325,6 +325,13 @@ public class PreparationController : MonoBehaviour
             CancelDeparture();
     }
 
+    internal bool CanPauseShop => TutorialReady && !isDeparting;
+    internal bool SavePreparation(out string message)
+    {
+        if(!CanPauseShop){message="상점 준비가 끝나면 저장할 수 있습니다.";return false;}
+        bool saved=SaveShopState();message=saved?"진행을 저장했습니다.":"상점 정보를 저장하지 못했습니다.";return saved;
+    }
+
     internal bool TutorialReady => shop != null && cards[0] != null;
     internal int TutorialCount(int index) => shop.cartCounts[index];
     internal RectTransform TutorialList => ingredientList as RectTransform;

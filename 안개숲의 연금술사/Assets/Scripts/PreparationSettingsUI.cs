@@ -1,25 +1,24 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PreparationSettingsUI : MonoBehaviour
 {
-    public TitleSettingsUI settings;
+    public PauseMenuController pauseMenu;
     public Button openButton;
     private static PreparationSettingsUI current;
-    public static bool AnyOpen => current!=null&&current.settings!=null&&current.settings.IsOpen;
+    public static bool AnyOpen => current!=null&&current.pauseMenu!=null&&current.pauseMenu.IsPaused;
     void Awake(){current=this;openButton.onClick.AddListener(Open);}
     void OnDestroy(){if(current==this)current=null;}
     void Update()
     {
         if(!ControlBindingsUI.BlocksGameplayInput&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)HandleEscape();
-        openButton.interactable=!SceneTransition.IsTransitioning&&!settings.IsOpen;
+        openButton.interactable=!SceneTransition.IsTransitioning&&!pauseMenu.IsPaused;
     }
-    public void Open(){if(!ControlBindingsUI.BlocksGameplayInput)settings.Open();}
+    public void Open(){if(!ControlBindingsUI.BlocksGameplayInput)pauseMenu.OpenPauseMenu();}
     public void HandleEscape()
     {
         if(ControlBindingsUI.BlocksGameplayInput||SceneTransition.IsTransitioning)return;
-        if(!settings.IsOpen){Open();return;}
-        settings.Close();
+        pauseMenu.HandleEscape();
     }
 }
