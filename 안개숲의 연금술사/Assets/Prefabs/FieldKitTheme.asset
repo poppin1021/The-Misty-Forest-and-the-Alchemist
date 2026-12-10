@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1260df2a4123b743987d3a0cfeaf74e, type: 3}
+  m_Name: FieldKitTheme
+  m_EditorClassIdentifier: Assembly-CSharp::FieldKitTheme
+  window: {fileID: -2020090723409346846, guid: 63f651a451fd9e542bb2def750916607, type: 3}
+  button: {fileID: -6937262021703395483, guid: 751ebff291f96ef4792c6d536e91c9d7, type: 3}
+  primaryButton: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
+  leather: {fileID: -585187577479500131, guid: c6bf3e3f14094ee4394a9435ffe2d3c2, type: 3}
+  handMat: {fileID: 4207899330159769517, guid: c6bf3e3f14094ee4394a9435ffe2d3c2, type: 3}
+  paper: {fileID: 8852514662245511224, guid: c6bf3e3f14094ee4394a9435ffe2d3c2, type: 3}
+  font: {fileID: 11400000, guid: fa57742bbd06c244c9002fbe27ee6150, type: 2}
+  cream: {r: 0.93333334, g: 0.89411765, b: 0.81960785, a: 1}
+  ink: {r: 0.1882353, g: 0.15686275, b: 0.1254902, a: 1}
+  olive: {r: 0.54901963, g: 0.5803922, b: 0.3882353, a: 1}
+  honey: {r: 0.76862746, g: 0.6039216, b: 0.36862746, a: 1}
+  muted: {r: 0.7490196, g: 0.6901961, b: 0.60784316, a: 1}
+  armor: {r: 0.21960784, g: 0.40784314, b: 0.6313726, a: 1}
+  windowTint: {r: 1, g: 0.97, b: 0.91, a: 0.94}
+  backdrop: {r: 0.06, g: 0.05, b: 0.04, a: 0.55}

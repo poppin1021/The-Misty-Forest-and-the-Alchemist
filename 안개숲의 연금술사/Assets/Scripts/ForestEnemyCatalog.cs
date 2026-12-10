@@ -25,7 +25,7 @@ public static class ForestEnemyCatalog
     {
         switch (ActiveId(id))
         {
-            case "roe": return "마기에 잠식된 숲노루";
+            case "roe": return "마기에 잠식된 노루";
             case "fox": return "마기에 잠식된 붉은 여우";
             case "bear": return "마기에 잠식된 이끼 큰곰";
             case "stag": return "안개뿔 사슴";

@@ -17,12 +17,21 @@ public class RelicCollectionUI : MonoBehaviour
     public GameObject panel;
     public Slot[] slots;
     public BagController battle;
+    [Header("Canvas에서 편집하는 유물 목록 페이지")]
+    public Button previousPageButton,nextPageButton;
+    public TMP_Text pageText,overflowText;
     public static RelicCollectionUI Current {get;private set;}
     public static bool AnyOpen=>Current!=null&&Current.panel!=null&&Current.panel.activeSelf;
     string lastKey;
     bool pausedBattle;
-    void Awake(){Current=this;openButton.onClick.AddListener(Open);closeButton.onClick.AddListener(Close);panel.SetActive(false);}
-    void Update(){if(battle==null&&AnyOpen&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();}
+    int page;
+    void Awake()
+    {
+        Current=this;openButton.onClick.AddListener(Open);closeButton.onClick.AddListener(Close);panel.SetActive(false);
+        if(previousPageButton!=null)previousPageButton.onClick.AddListener(()=>ChangePage(-1));
+        if(nextPageButton!=null)nextPageButton.onClick.AddListener(()=>ChangePage(1));
+    }
+    void Update(){if(battle==null&&AnyOpen&&!ControlBindingsUI.BlocksGameplayInput&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();}
     void LateUpdate()
     {
         var ids=GameSession.CurrentSave?.forestRun?.relics??new string[0];string key=string.Join(",",ids);
@@ -38,6 +47,8 @@ public class RelicCollectionUI : MonoBehaviour
                 if(visible)stripIcons[i].sprite=library.Get(ids[i]);
                 stripIcons[i].gameObject.SetActive(visible);
             }
+            if(overflowText!=null){int count=Math.Max(0,ids.Length-stripIcons.Length);overflowText.text=count>0?"+"+count:"";overflowText.gameObject.SetActive(count>0);}
+            if(panel.activeSelf)RefreshPage();
         }
         openButton.interactable=battle==null||AnyOpen||battle.CanOpenBattleMenu();
     }
@@ -45,18 +56,26 @@ public class RelicCollectionUI : MonoBehaviour
     {
         if(SceneTransition.IsTransitioning||battle!=null&&!battle.CanOpenBattleMenu())return;
         if(battle!=null){if(!battle.PauseBattle())return;pausedBattle=true;}
-        LateUpdate();
+        LateUpdate();page=0;RefreshPage();
+        var growth=GameSession.CurrentSave?.forestRun?.growth;
+        if(bonusText!=null)bonusText.text=RunGrowthText.Describe(growth);
+        transform.SetAsLastSibling();panel.transform.SetAsLastSibling();panel.SetActive(true);
+    }
+    public void ChangePage(int delta){page+=delta;RefreshPage();}
+    void RefreshPage()
+    {
         var owned=GameSession.CurrentSave?.forestRun?.relics??new string[0];
+        int count=Math.Max(1,slots.Length),pages=Math.Max(1,(owned.Length+count-1)/count);page=Mathf.Clamp(page,0,pages-1);
         for(int i=0;i<slots.Length;i++)
         {
-            bool visible=i<owned.Length;slots[i].root.SetActive(visible);if(!visible)continue;
-            var relic=RelicCatalog.Find(owned[i]);slots[i].icon.sprite=library.Get(owned[i]);slots[i].nameText.text=relic?.name??owned[i];
-            slots[i].description.text=(relic?.description??"");
+            int index=page*count+i;bool visible=index<owned.Length;slots[i].root.SetActive(visible);if(!visible)continue;
+            var relic=RelicCatalog.Find(owned[index]);slots[i].icon.sprite=library.Get(owned[index]);slots[i].nameText.text=relic?.name??owned[index];slots[i].description.text=relic?.description??"";
         }
-        var growth=GameSession.CurrentSave?.forestRun?.growth;
-        if(bonusText!=null)bonusText.text="강화 효과: 공격 물약 +"+(growth?.attack??0)+" / 방어 물약 +"+(growth?.block??0)+" / 시작 방어도 +"+(growth?.startingArmor??0)+" / 첫 턴 추출 +"+(growth?.firstTurnDraw??0);
-        panel.transform.SetAsLastSibling();panel.SetActive(true);
+        if(previousPageButton!=null){previousPageButton.gameObject.SetActive(pages>1);previousPageButton.interactable=page>0;}
+        if(nextPageButton!=null){nextPageButton.gameObject.SetActive(pages>1);nextPageButton.interactable=page+1<pages;}
+        if(pageText!=null){pageText.gameObject.SetActive(pages>1);pageText.text=(page+1)+" / "+pages;}
     }
     public void Close(){panel.SetActive(false);if(pausedBattle){pausedBattle=false;if(battle!=null)battle.ResumeBattle();}}
     void OnDestroy(){if(Current==this)Current=null;}
 }
+

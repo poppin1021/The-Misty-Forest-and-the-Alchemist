@@ -9,7 +9,8 @@ public sealed class EnemyActionPlan
     public int shield;
     public int strengthGain;
     public int nextBonus;
-    public int weakPotions;
+    public int weakTurns;
+    public int weakPotions { get=>weakTurns;set=>weakTurns=value; } // 이전 코드 연결용
     public int bleed;
     public bool corrupt;
     public bool charge;
@@ -26,7 +27,8 @@ public sealed class EnemyAttackPreview
     {
         var p=new EnemyAttackPreview{hits=new int[plan.hits.Length],weakRemaining=Math.Max(0,weak),armorRemaining=Math.Max(0,armor)};
         for(int i=0;i<plan.hits.Length;i++)
-        {int d=EnemyPatterns.HitDamage(plan.hits[i],p.weakRemaining);if(p.weakRemaining>0)p.weakRemaining--;int b=Math.Min(p.armorRemaining,d);p.armorRemaining-=b;p.hits[i]=d;p.totalDamage+=d;p.blockedDamage+=b;p.healthDamage+=d-b;}
+        {int d=EnemyPatterns.HitDamage(plan.hits[i],weak);int b=Math.Min(p.armorRemaining,d);p.armorRemaining-=b;p.hits[i]=d;p.totalDamage+=d;p.blockedDamage+=b;p.healthDamage+=d-b;}
+        p.weakRemaining=Math.Max(0,p.weakRemaining-1);
         return p;
     }
     public string DamageText()
@@ -54,7 +56,7 @@ public static class EnemyPatterns
                 switch(s.step%3)
                 {
                     case 1:return new EnemyActionPlan{name="돌진 준비",nextBonus=RoeBonus,shield=4+scale,explanation="방어도를 얻고 다음 공격 1회에 피해 +4를 얻습니다."};
-                    case 2:return Hit("숲노루 돌진",9+scale,s);
+                    case 2:return Hit("돌진",9+scale,s);
                     default:return Hit("앞발 공격",5+scale,s);
                 }
             case "wolf":
@@ -68,7 +70,7 @@ public static class EnemyPatterns
             case "owl":
                 switch(s.step%3)
                 {
-                    case 0:return new EnemyActionPlan{name="불길한 울음",weakPotions=2,explanation="다음 공격 물약 효과 2회를 약화시킵니다. 회복과 방어는 그대로 유지됩니다."};
+                    case 0:return new EnemyActionPlan{name="불길한 울음",weakTurns=2,explanation="2턴 동안 플레이어의 모든 공격 물약을 약화시킵니다. 회복과 방어는 그대로 유지됩니다."};
                     case 1:return Hit("급강하",8+scale,s);
                     default:return Hit("연속 급강하",4+scale/2,s,3);
                 }
@@ -81,7 +83,7 @@ public static class EnemyPatterns
                         case 0:return Hit("앞발 내려치기",9+Math.Max(0,baseDamage-9),s);
                         case 1:return new EnemyActionPlan{name="웅크리기",shield=12+Math.Max(0,baseDamage-9)};
                         case 2:return Hit("양발 휘두르기",6+Math.Max(0,baseDamage-9)/2,s,2);
-                        default:return new EnemyActionPlan{name="위협적인 포효",weakPotions=3};
+                        default:return new EnemyActionPlan{name="위협적인 포효",weakTurns=3};
                     }
                 }
                 switch(s.step%4)
@@ -109,6 +111,8 @@ public static class EnemyPatterns
             default:return Hit("들이받기",Math.Max(1,baseDamage),s);
         }
     }
+    public static EnemyActionPlan Build(string id,CombatState state,int damage,RunDifficulty mode)
+        =>DifficultyRules.ApplyDamage(Build(id,state,damage),mode);
     public static EnemyActionPlan Build(string id,int turn,int damage)
     {
         var s=CombatState.New(turn);

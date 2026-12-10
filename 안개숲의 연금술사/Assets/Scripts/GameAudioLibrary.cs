@@ -14,6 +14,7 @@ public class GameAudioLibrary : ScriptableObject
         [Range(0f,.15f)] public float pitchVariation=.025f;
         [Min(0f)] public float minimumInterval=.04f;
         public bool menuSound;
+        [Min(0f), Tooltip("클립 앞의 무음을 건너뛰는 시간(초)")] public float startOffsetSeconds;
     }
     public Cue[] cues;
     public Cue Find(GameSfx sound)=>Array.Find(cues??new Cue[0],c=>c!=null&&c.sound==sound);

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public partial class BagController
 {
@@ -11,6 +11,7 @@ public partial class BagController
     internal bool TutorialHasBerry=>cauldronTokens.Contains("홍등열매");
     internal bool TutorialHasLeaf=>cauldronTokens.Contains("갑각잎");
     internal RectTransform TutorialHand=>handArea as RectTransform;
+    internal RectTransform TutorialIngredient(string name) { int index=handTokens.IndexOf(name);var buttons=handArea.GetComponentsInChildren<TokenDragHandler>();return index>=0&&index<buttons.Length?buttons[index].transform as RectTransform:TutorialHand; }
     internal RectTransform TutorialCauldron=>cauldronArea.parent as RectTransform;
     internal RectTransform TutorialRecipe=>recipeScrollView!=null?recipeScrollView.transform.parent as RectTransform:recipeText.transform.parent as RectTransform;
     internal RectTransform TutorialCraft=>craftButton.transform as RectTransform;

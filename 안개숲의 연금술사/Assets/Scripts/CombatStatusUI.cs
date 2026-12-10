@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 
@@ -12,7 +12,7 @@ public class CombatStatusUI : MonoBehaviour
         foreach(var slot in slots)
         {
             int value=battle.CombatValue(slot.player,slot.key);slot.root.SetActive(value>0);
-            slot.value.text=slot.key==CombatMark.Poison?value+"·"+poisonTurns:value.ToString();
+            slot.value.text=value.ToString();
         }
     }
 }

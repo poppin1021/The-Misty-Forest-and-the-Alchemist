@@ -14,6 +14,8 @@ public class GameSaveData
     public int playerHP = 60;
     public int playerMaxHP = 60;
     public int battleNumber = 1;
+    public RunDifficulty difficulty;
+    public int difficultyVersion; // 0은 이전 버전의 현재 난이도(하드)로 읽는다.
     public ForestRunData forestRun;
     public bool runEnded;
     public CombatState combatState;

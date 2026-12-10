@@ -33,3 +33,23 @@ MonoBehaviour:
     sprite: {fileID: 1089550215378912571, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
   - id: alchemy_spoon
     sprite: {fileID: -8512401144108330791, guid: 7d1ab7cde4a4fc349a0a993b5a908eaa, type: 3}
+  - id: obsidian_needle
+    sprite: {fileID: 21300000, guid: c208785da9c37424a9106ef01cd1154d, type: 3}
+  - id: venom_bead
+    sprite: {fileID: 21300000, guid: ccc8118c90d3e7f46953119e36d40f21, type: 3}
+  - id: spore_fuse
+    sprite: {fileID: 21300000, guid: c3b373033e4e13a40847a2ebdcb2c713, type: 3}
+  - id: charred_wick
+    sprite: {fileID: 21300000, guid: 65178b958f965e842b12e376df66a73f, type: 3}
+  - id: moth_dust_pouch
+    sprite: {fileID: 21300000, guid: 2e1bcace8e5d7994cabe8908e70e7e25, type: 3}
+  - id: cracked_lens
+    sprite: {fileID: 21300000, guid: 0f1c4a4b6880b0346a46948fc4322ee4, type: 3}
+  - id: bloodroot_bandage
+    sprite: {fileID: 21300000, guid: 8c3e0ce24bd88194ca98345142947532, type: 3}
+  - id: clear_mind_charm
+    sprite: {fileID: 21300000, guid: 3c03b12e47530e14083f4b97c18a9c2d, type: 3}
+  - id: purifying_bell
+    sprite: {fileID: 21300000, guid: 8103a382881f4c24ab8d3f713457596f, type: 3}
+  - id: scout_compass
+    sprite: {fileID: 21300000, guid: f5a98d66b59bd854cbe723707cfa5743, type: 3}

@@ -79,7 +79,8 @@ public class BattleHudUI : MonoBehaviour
         var run = GameSession.CurrentSave?.forestRun;
         locationText.text = TutorialFlow.IsBattle(GameSession.CurrentSave) ? "안개숲 · 숲 입구 연습"
             : iconLabels ? "안개숲 · " + (run?.activePath?.round ?? 1) + " / " + ForestJourney.RoundsFor(run) : area;
-        mapLocationText.text = "현재 위치\n" + area;
+        locationText.text += " · "+DifficultyRules.Name(DifficultyRules.ModeOf(GameSession.CurrentSave));
+        mapLocationText.text = "현재 위치\n" + area+" · "+DifficultyRules.Name(DifficultyRules.ModeOf(GameSession.CurrentSave));
         UpdateCounters();
         modal.gameObject.SetActive(false);
         ClearProgress();
@@ -132,6 +133,13 @@ public class BattleHudUI : MonoBehaviour
         if (lastCoins != coins && coinText != null) coinText.text = coins.ToString();
         if (lastCount != count && pouchCountText != null) pouchCountText.text = iconLabels ? count.ToString() : "주머니 " + count;
         lastCoins = coins; lastCount = count;
+    }
+
+    public bool ToggleHotkeyPage(GameHotkey action)
+    {
+        var page=action==GameHotkey.Map?mapPage:action==GameHotkey.Pouch?pouchPage:codexPage;
+        if(IsPanelOpen){if(!page.gameObject.activeSelf)return false;ClosePanel();return true;}
+        if(action==GameHotkey.Map)OpenMap();else if(action==GameHotkey.Pouch)OpenPouch();else OpenCodex();return IsPanelOpen;
     }
 
     public void OpenMap()
@@ -217,6 +225,7 @@ public class BattleHudUI : MonoBehaviour
 
     private void ShowRecipes(bool withAdditives)
     {
+        withAdditives=false; // 두 재료 조합 도감 하나로 통합한다.
         basicTab.color = withAdditives ? inactiveTabColor : activeTabColor;
         additiveTab.color = withAdditives ? activeTabColor : inactiveTabColor;
         if (potionGallery != null) { potionGallery.Show(withAdditives,battle); return; }

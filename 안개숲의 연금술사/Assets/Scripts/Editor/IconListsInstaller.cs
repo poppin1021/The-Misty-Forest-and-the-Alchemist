@@ -25,15 +25,8 @@ public static class IconListsInstaller
         var recipes=Recipes();Artwork(battle,recipes);Codex(hud,battle,tooltip,recipes);Bag(battle,tooltip);Turn(canvas.transform);
         EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Debug.Log("PASS ICON LISTS INSTALL: editable codex and remaining-bag galleries, shared per-potion art asset, translucent turn band");
     }
-    public static List<List<string>> Recipes()
-    {
-        var result=new List<List<string>>();var bases=IngredientCatalog.BaseIngredients;
-        for(int i=0;i<bases.Length;i++)for(int j=i;j<bases.Length;j++){
-            var pair=new List<string>{bases[i],bases[j]};if(PotionRecipes.Create(pair)!=null)result.Add(pair);
-            foreach(var add in IngredientCatalog.Additives){var list=new List<string>(pair){add};if(PotionRecipes.Create(list)!=null)result.Add(list);}
-        }
-        return result;
-    }
+    public static List<List<string>> Recipes()=>PotionRecipes.AllPairs();
+
     static void Artwork(BagController b,List<List<string>> recipes)
     {
         const string path="Assets/Art/Potion/PotionVisualLibrary.asset";

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -38,7 +38,7 @@ public static class CompleteUserArtInstaller
         }
         AssetDatabase.SaveAssets();if(!string.IsNullOrEmpty(previous))EditorSceneManager.OpenScene(previous);
         SceneView.RepaintAll();EditorApplication.RepaintProjectWindow();
-        Debug.Log("PASS COMPLETE USER ART: nine new atlases, 70 potion mappings, ten relics, health/status/intent, two shops and battle workbench; all saved in editable Canvas, MAPICON and latest layout retained");
+        Debug.Log("PASS COMPLETE USER ART: nine new atlases, 45 potion mappings, twenty relics, health/status/intent, two shops and battle workbench; all saved in editable Canvas, MAPICON and latest layout retained");
     }
     static void Import(string atlas)
     {
@@ -73,23 +73,11 @@ public static class CompleteUserArtInstaller
     static void Libraries()
     {
         var relics=AssetDatabase.LoadAssetAtPath<RelicVisualLibrary>("Assets/Art/Relics/RelicVisualLibrary.asset");
-        relics.entries=RelicCatalog.All.Select((r,i)=>new RelicVisualLibrary.Entry{id=r.id,sprite=S("RELICS",i)}).ToArray();EditorUtility.SetDirty(relics);
-        var potions=AssetDatabase.LoadAssetAtPath<PotionVisualLibrary>("Assets/Art/Potion/PotionVisualLibrary.asset");var entries=new List<PotionVisualLibrary.Entry>();
-        var names=new[]{"폭발 물약","돌격 물약","생기폭발 물약","질풍 물약","철벽 물약","생명의 장막 물약","바람 장막 물약","치유 물약","생명의 바람 물약","태풍 물약"};
-        var bases=IngredientCatalog.BaseIngredients;
-        for(int i=0;i<bases.Length;i++)for(int j=i;j<bases.Length;j++)
-        {
-            var list=new List<string>{bases[i],bases[j]};
-            foreach(string additive in new string[]{null}.Concat(IngredientCatalog.Additives))
-            {
-                var recipe=new List<string>(list);if(additive!=null)recipe.Add(additive);var p=PotionRecipes.Create(recipe);if(p==null)continue;
-                Sprite sprite=list.Contains(IngredientCatalog.Mushroom)?S("POTION2",Array.IndexOf(IngredientCatalog.Additives,additive)):S("POTION",Array.IndexOf(names,PotionRecipes.GetBaseName(list)));
-                entries.Add(new PotionVisualLibrary.Entry{potionName=p.potionName,sprite=sprite});
-            }
-        }
-        if(entries.Count!=70||entries.Select(e=>e.potionName).Distinct().Count()!=70)throw new Exception("물약 목록 70종 확인 실패");
-        potions.entries=entries.ToArray();EditorUtility.SetDirty(potions);
+        RelicExpansionInstaller.UpdateArtwork();
+        NineIngredientsInstaller.UpdateArtwork();
     }
+
+
     static void CardPrefab()
     {
         const string path="Assets/Prefabs/IngredientSelectionCard.prefab";var root=PrefabUtility.LoadPrefabContents(path);

@@ -19,6 +19,7 @@ public class IngredientSelectionCardUI : MonoBehaviour
     [SerializeField] private Sprite harvestFlag;
     [SerializeField] private Sprite shortageFlag;
     public RectTransform CardRect => transform as RectTransform;
+    public RectTransform PlusRect => plusButton.transform as RectTransform;
     private int ingredientIndex;
     private Action<int, int> onCountChanged;
 

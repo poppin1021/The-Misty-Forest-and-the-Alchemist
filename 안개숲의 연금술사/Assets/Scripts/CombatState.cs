@@ -16,9 +16,14 @@ public class CombatState
     public bool corruptNextHand;
     public int lockedHandIndex = -1;
     public int playerBleed;
-    public int playerWeakPotions;
+    [HideInInspector] public int playerWeakPotions; // 구형 저장의 횟수 값
+    public int playerWeakTurns;
+    public int statusDurationVersion;
     public int poisonTurns;
     public int craftedPotions;
+    public int relicChoiceVersion;
+    public bool compassChoiceUsed;
+    public int lastRefundTurn;
     public CombatState Copy() => JsonUtility.FromJson<CombatState>(JsonUtility.ToJson(this));
-    public static CombatState New(int turn=1) => new CombatState { initialized=true,step=Math.Max(0,turn-1),actionsCompleted=Math.Max(0,turn-1),lockedHandIndex=-1 };
+    public static CombatState New(int turn=1) => new CombatState { initialized=true,relicChoiceVersion=1,statusDurationVersion=1,step=Math.Max(0,turn-1),actionsCompleted=Math.Max(0,turn-1),lockedHandIndex=-1 };
 }

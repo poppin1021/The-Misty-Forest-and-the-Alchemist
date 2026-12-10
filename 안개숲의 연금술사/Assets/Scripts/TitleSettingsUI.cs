@@ -18,6 +18,8 @@ public class TitleSettingsUI : MonoBehaviour
     [SerializeField] private Button closeButton;
     [SerializeField] private Button applyButton;
     [SerializeField] private Button defaultsButton;
+    [SerializeField] private Button controlsButton;
+    [SerializeField] private ControlBindingsUI controlsPanel;
     private readonly List<Vector2Int> resolutions = new List<Vector2Int>();
     [SerializeField] private TMP_Dropdown battleSpeed;
     private GameSettingsData original;
@@ -28,11 +30,12 @@ public class TitleSettingsUI : MonoBehaviour
         closeButton.onClick.AddListener(Close); applyButton.onClick.AddListener(Apply);
         defaultsButton.onClick.AddListener(ResetDefaults);
         masterVolume.onValueChanged.AddListener(PreviewVolume);
+        if(controlsButton!=null)controlsButton.onClick.AddListener(OpenControls);
         if (battleSpeed != null) { battleSpeed.ClearOptions(); battleSpeed.AddOptions(new List<string>{"기본 1배","빠르게 1.5배","매우 빠르게 2배"}); }
         settingsPanel.SetActive(false);
     }
     private void Update()
-    { if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close(); }
+    { if (IsOpen && !ControlBindingsUI.BlocksGameplayInput && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close(); }
     public void Open()
     {
         if (IsOpen || SceneTransition.IsTransitioning) return;
@@ -44,6 +47,7 @@ public class TitleSettingsUI : MonoBehaviour
         messageText.text = "적용을 누르면 다음 실행에도 설정이 유지됩니다.";
         EventSystem.current?.SetSelectedGameObject(masterVolume.gameObject);
     }
+    public void OpenControls(){if(resolution.IsExpanded)resolution.Hide();if(battleSpeed!=null&&battleSpeed.IsExpanded)battleSpeed.Hide();controlsPanel?.Open();}
     private void PopulateResolutions(GameSettingsData data)
     {
         resolutions.Clear();

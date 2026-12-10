@@ -25,7 +25,7 @@ public static class ForestRouteGraph
                     terrain=new[]{"덤불길","개울길","폐허길"}[terrain],ingredient=new[]{"홍등열매","새살꽃","갑각잎"}[terrain],
                     enemyHP=24+round*4+lane*3,enemyAttack=5+round,coinReward=10+round*2,
                     mapY=.5f+(lane-(count-1)/2f)*.27f+(count==1?0f:(float)(random.NextDouble()-.5)*.035f)};
-                ForestJourney.DescribePath(node,lane);ForestBalance.Apply(node);ForestEnemyCatalog.Assign(node,run.seed);nodes.Add(node);
+                ForestJourney.DescribePath(node,lane);ForestBalance.Apply(node,DifficultyRules.ModeOf(run));ForestEnemyCatalog.Assign(node,run.seed);nodes.Add(node);
             }
         }
         run.totalRounds=8;run.mapNodes=nodes.ToArray();Connect(run,random,false);ForestEvents.Upgrade(run);

@@ -41,3 +41,4 @@ MonoBehaviour:
     pitchVariation: 0
     minimumInterval: 0.06
     menuSound: 0
+    startOffsetSeconds: 0.035

@@ -51,13 +51,13 @@ public class IngredientTooltipTrigger : MonoBehaviour, ITooltipSource,
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (tooltip != null) tooltip.Hide(this);
+        if (tooltip != null) tooltip.Hide();
     }
 
     public void HideForDrag()
     {
         isDragging = true;
-        if (tooltip != null) tooltip.Hide(this);
+        if (tooltip != null) tooltip.Hide();
     }
 
     private void OnDisable()

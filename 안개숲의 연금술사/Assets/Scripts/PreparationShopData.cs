@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Collections.Generic;
 
 // 같은 탐사에서 가격, 재고, 장바구니와 소식을 유지하기 위한 저장 데이터다.
 [Serializable]
@@ -13,6 +15,7 @@ public class PreparationShopData
     public int harvestIndex = -1;
     public int shortageIndex = -1;
     public int trendVersion;
+    public int[] offerIndices;
 }
 
 // 상점의 가격 생성과 구매 계산은 화면 코드와 분리한다.
@@ -78,13 +81,10 @@ public static class PreparationMarket
             data.stocks[i] = i == 0 ? random.Next(3, 5) : random.Next(2, 5);
         }
 
-        int harvestIndex = random.Next(IngredientCount);
-        int shortageIndex = random.Next(IngredientCount - 1);
-
-        if (shortageIndex >= harvestIndex)
-        {
-            shortageIndex++;
-        }
+        data.offerIndices=ChooseOffers(random,null);
+        int harvestSlot=random.Next(data.offerIndices.Length);
+        int shortageSlot=random.Next(data.offerIndices.Length-1);if(shortageSlot>=harvestSlot)shortageSlot++;
+        int harvestIndex=data.offerIndices[harvestSlot],shortageIndex=data.offerIndices[shortageSlot];
         data.harvestIndex = harvestIndex;
         data.shortageIndex = shortageIndex;
         data.trendVersion = 1;
@@ -142,6 +142,7 @@ public static class PreparationMarket
             return false;
         }
 
+        if(data.offerIndices!=null&&!ValidOffers(data.offerIndices))return false;
         long cost = 0;
 
         for (int i = 0; i < IngredientCount; i++)
@@ -158,6 +159,29 @@ public static class PreparationMarket
 
         return cost <= data.budget;
     }
+
+    private static readonly int[] CoreIndices={0,1,2,4};
+    private static int[] ChooseOffers(Random random,IEnumerable<int> required)
+    {
+        var extras=(required??new int[0]).Where(i=>i>=0&&i<IngredientCount&&!CoreIndices.Contains(i)).Distinct().ToList();
+        // 기존 구매와 소식에 3종 이상의 특수 재료가 얽힌 저장만 9종 진열을 유지한다.
+        if(extras.Count>2)return Enumerable.Range(0,IngredientCount).ToArray();
+        var pool=Enumerable.Range(0,IngredientCount).Where(i=>!CoreIndices.Contains(i)&&!extras.Contains(i)).ToList();
+        while(extras.Count<2){int k=random.Next(pool.Count);extras.Add(pool[k]);pool.RemoveAt(k);}
+        return CoreIndices.Concat(extras).ToArray();
+    }
+    private static void EnsureOffers(PreparationShopData data)
+    {
+        if(ValidOffers(data.offerIndices))return;
+        int seed=17;for(int i=0;i<IngredientCount;i++)seed=unchecked(seed*31+data.prices[i]*7+data.stocks[i]);
+        var required=Enumerable.Range(0,IngredientCount).Where(i=>data.cartCounts[i]>0).Concat(new[]{HarvestIndex(data),ShortageIndex(data)});
+        data.offerIndices=ChooseOffers(new Random(seed),required);
+    }
+    private static bool ValidOffers(int[] indices)=>indices!=null&&(indices.Length==6||indices.Length==9)
+        &&indices.All(i=>i>=0&&i<IngredientCount)&&indices.Distinct().Count()==indices.Length&&CoreIndices.All(indices.Contains);
+    public static bool IsOffered(PreparationShopData data,int index)=>index>=0&&index<IngredientCount
+        &&(data?.offerIndices==null||Array.IndexOf(data.offerIndices,index)>=0);
+    public static int[] OfferedIndices(PreparationShopData data)=>data?.offerIndices??Enumerable.Range(0,IngredientCount).ToArray();
 
     public static int GetTotalCost(PreparationShopData data)
     {
@@ -187,7 +211,7 @@ public static class PreparationMarket
     public static bool TryChangeQuantity(PreparationShopData data, int index, int change)
     {
         if (!IsValid(data) || index < 0 || index >= IngredientCount
-            || (change != 1 && change != -1))
+            || (change != 1 && change != -1) || change>0&&!IsOffered(data,index))
         {
             return false;
         }
@@ -217,14 +241,15 @@ public static class PreparationMarket
             shortageNews = data.shortageNews,
             harvestIndex = HarvestIndex(data),
             shortageIndex = ShortageIndex(data),
-            trendVersion = 1
+            trendVersion = 1,
+            offerIndices = data.offerIndices==null?null:(int[])data.offerIndices.Clone()
         };
     }
 
     // 6종으로 저장한 상점도 기존 가격, 재고와 장바구니를 유지한다.
     public static PreparationShopData Upgrade(PreparationShopData data)
     {
-        if (IsValid(data)) return Copy(data);
+        if (IsValid(data)) {var copy=Copy(data);EnsureOffers(copy);return copy;}
         if (data == null || data.budget < 0 || data.budget > 100000
             || data.prices == null || data.prices.Length != 6
             || data.stocks == null || data.stocks.Length != 6
@@ -254,6 +279,7 @@ public static class PreparationMarket
         upgraded.harvestIndex = HarvestIndex(data);
         upgraded.shortageIndex = ShortageIndex(data);
         upgraded.trendVersion = 1;
+        upgraded.offerIndices=null;EnsureOffers(upgraded);
         return upgraded;
     }
 

@@ -13,7 +13,7 @@ public class PreparationController : MonoBehaviour
     [SerializeField] private TMP_Text guideText;
     [SerializeField] private Button departButton;
 
-    [Header("기본 재료 5종, 졸음가루, 진액, 가시, 비늘 순서")]
+    [Header("재료 9종 아이콘 (저장 순서 유지)")]
     [SerializeField] private Sprite[] ingredientSprites = new Sprite[IngredientCatalog.Count];
 
     private readonly IngredientSelectionCardUI[] cards =
@@ -37,6 +37,7 @@ public class PreparationController : MonoBehaviour
         CreateMarketUI();
         CreateCards();
         RefreshUI();
+
 
         if (!SaveShopState())
         {
@@ -121,6 +122,7 @@ public class PreparationController : MonoBehaviour
             return;
         }
 
+        if (change > 0) GameAudioPlayer.Emit(GameSfx.Coin);
         if (!SaveShopState())
         {
             PreparationMarket.TryChangeQuantity(shop, index, -change);
@@ -129,7 +131,6 @@ public class PreparationController : MonoBehaviour
             return;
         }
 
-        if (change > 0) GameAudioPlayer.Emit(GameSfx.Coin);
         RefreshUI();
     }
 
@@ -159,8 +160,12 @@ public class PreparationController : MonoBehaviour
             cards[i].UpdateMarketDisplay(
                 shop.cartCounts[i], shop.prices[i], stock, canAdd, !isDeparting
             );
+            cards[i].gameObject.SetActive(PreparationMarket.IsOffered(shop,i));
             cards[i].SetMarketTrend(i == PreparationMarket.HarvestIndex(shop), i == PreparationMarket.ShortageIndex(shop));
         }
+
+        var offered=PreparationMarket.OfferedIndices(shop);
+        for(int slot=0;slot<offered.Length;slot++)cards[offered[slot]].transform.SetSiblingIndex(slot);
 
         bool hasRecipe = TeaBrewing.HasAttackRecipe(GetCartIngredients());
         departButton.interactable = !isDeparting
@@ -221,7 +226,7 @@ public class PreparationController : MonoBehaviour
                 PotionData pair = PotionRecipes.Create(
                     new List<string> { ingredients[i], ingredients[j] }
                 );
-                if (pair != null && (!requireDamage || pair.damage > 0))
+                if (pair != null && (!requireDamage || pair.damage > 0 || pair.piercingDamage > 0))
                 {
                     return true;
                 }
@@ -324,6 +329,7 @@ public class PreparationController : MonoBehaviour
     internal int TutorialCount(int index) => shop.cartCounts[index];
     internal RectTransform TutorialList => ingredientList as RectTransform;
     internal RectTransform TutorialCard(int index) => cards[index].CardRect;
+    internal RectTransform TutorialPlus(int index) => cards[index].PlusRect;
     internal RectTransform TutorialCoins => selectionCountText.rectTransform;
     internal RectTransform TutorialNews => marketNewsText.transform.parent as RectTransform;
     internal RectTransform TutorialDepart => departButton.transform as RectTransform;

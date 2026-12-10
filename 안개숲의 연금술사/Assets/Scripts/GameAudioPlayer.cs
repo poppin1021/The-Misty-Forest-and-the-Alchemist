@@ -42,6 +42,7 @@ public class GameAudioPlayer : MonoBehaviour
         if(source==null||!source.isActiveAndEnabled)return;
         source.Stop();source.clip=clip;source.volume=cue.volume;
         source.pitch=1f+(float)(variation.NextDouble()*2d-1d)*cue.pitchVariation;
+        source.timeSamples=Mathf.Clamp(Mathf.RoundToInt(cue.startOffsetSeconds*clip.frequency),0,Mathf.Max(0,clip.samples-1));
         source.Play();lastPlayed[sound]=now;Played?.Invoke(sound);
     }
     public static bool IsApproved(GameSfx sound) => sound == GameSfx.UiClick || sound == GameSfx.PotionThrow || sound == GameSfx.Hit || sound == GameSfx.Coin;

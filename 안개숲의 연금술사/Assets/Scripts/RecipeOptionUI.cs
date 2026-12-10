@@ -1,4 +1,5 @@
-﻿using TMPro;
+﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -15,6 +16,7 @@ public class RecipeOptionUI : MonoBehaviour, ITooltipSource,
     private BagController battle;
     private ScrollRect scroll;
     private string title, recipe;
+    private List<string> ingredients;
     private bool hovered;
     private Vector2 pointer;
     private Camera pointerCamera;
@@ -26,7 +28,7 @@ public class RecipeOptionUI : MonoBehaviour, ITooltipSource,
             || RectTransformUtility.RectangleContainsScreenPoint(scroll.viewport, pointer, pointerCamera));
 
     public void Setup(Sprite sprite, string potionName, string requiredIngredients,
-        IngredientTooltipUI tooltipUI, BagController controller)
+        IngredientTooltipUI tooltipUI, BagController controller, IList<string> required)
     {
         Clear();
         potionIcon.sprite = sprite;
@@ -38,6 +40,13 @@ public class RecipeOptionUI : MonoBehaviour, ITooltipSource,
         tooltip = tooltipUI;
         battle = controller;
         scroll = GetComponentInParent<ScrollRect>(true);
+        ingredients = new List<string>(required);
+        var button = GetComponent<Button>();
+        if (button != null) { button.onClick.RemoveListener(SelectRecipe); button.onClick.AddListener(SelectRecipe); }
+    }
+    private void SelectRecipe()
+    {
+        if (battle != null && ingredients != null) battle.TryFillRecipe(ingredients);
     }
     public void OnPointerEnter(PointerEventData e)
     {

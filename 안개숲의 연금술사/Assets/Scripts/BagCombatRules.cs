@@ -11,19 +11,7 @@ public partial class BagController
     private CombatState combat = CombatState.New();
     private EnemyActionPlan PredictEnemyAction()
     {
-        string id=CurrentEnemyId();
-        if(id=="bear"&&!combat.bearPhaseTwo&&!combat.ragePending&&combat.poisonTurns>0&&enemyPoisonStacks>0)
-        {
-            int afterPoison=enemyHP-PotionEffects.CalculatePoisonDamage(enemyPoisonStacks);
-            if(afterPoison>0&&afterPoison*2<=enemyMaxHP)
-            {
-                var predicted=combat.Copy();predicted.ragePending=true;
-                var action=EnemyPatterns.Build(id,predicted,enemyAttackDamage);
-                action.explanation="행동 전 독 피해로 체력이 절반 이하가 되어 분노할 예정입니다.\n"+action.explanation;
-                return action;
-            }
-        }
-        return EnemyPatterns.Build(id,combat,enemyAttackDamage);
+        return RelicCatalog.PrepareEnemyAction(EnemyPatterns.Build(CurrentEnemyId(),combat,enemyAttackDamage,DifficultyRules.CombatMode(GameSession.CurrentSave)),GameSession.CurrentSave?.forestRun);
     }
     private void RestoreCombatRules(GameSaveData data)
     {
@@ -35,6 +23,11 @@ public partial class BagController
             if(CurrentEnemyId()=="stag"&&combat.step%4==2)combat.nextAttackBonus=EnemyPatterns.BossBonus;
             if(enemyPoisonStacks>0)combat.poisonTurns=EnemyPatterns.PoisonDuration;
         }
+        if(combat.statusDurationVersion==0){combat.playerWeakTurns=Mathf.Max(0,combat.playerWeakPotions);combat.playerWeakPotions=0;combat.statusDurationVersion=1;}
+        // 이전 버전의 첫 턴 저장은 이미 무작위 추가 추출을 받았으므로 다시 선택하지 않는다.
+        if(combat.relicChoiceVersion==0){combat.compassChoiceUsed=turnNumber>1||hasDrawn;combat.relicChoiceVersion=1;}
+        enemyPoisonStacks=combat.poisonTurns>0?PotionEffects.PoisonDamagePerTurn:0;
+        if(RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"purifying_bell")){combat.lockedHandIndex=-1;combat.corruptNextHand=false;}
         if(combat.lockedHandIndex<0||combat.lockedHandIndex>=handTokens.Count)combat.lockedHandIndex=-1;
         EnsureBearTransition();
     }
@@ -61,7 +54,7 @@ public partial class BagController
         isTurnAnnouncing=false;if(CheckBattleEnd())yield break;
         float delay=Mathf.Max(0,enemyAttackDelay-(Time.time-started)*BattlePacing.Speed);if(delay>0)yield return BattlePacing.Wait(delay);
         combat.enemyArmor=0;
-        ApplyPoisonBeforeEnemyAction();EnsureBearTransition();if(CheckBattleEnd())yield break;
+        EnsureBearTransition();if(CheckBattleEnd())yield break;
         EnemyActionPlan action=GetEnemyActionPlan();int healthLost=0,total=0;
         if(action.hits.Length==0)
         {
@@ -77,7 +70,7 @@ public partial class BagController
             if(battleHud!=null)battleHud.ShowProgress(action.name+(action.hits.Length>1?" · "+strike+" / "+action.hits.Length:""));
             Action impact=()=>
             {
-                int damage=EnemyPatterns.HitDamage(raw,enemyWeakTurns);if(enemyWeakTurns>0)enemyWeakTurns--;
+                int damage=EnemyPatterns.HitDamage(raw,enemyWeakTurns);
                 int blocked=Mathf.Min(playerArmor,damage);playerArmor-=blocked;int hpDamage=damage-blocked;
                 total+=damage;healthLost+=hpDamage;playerHP=Mathf.Max(0,playerHP-hpDamage);
                 if(hpDamage>0&&action.bleed>0)combat.playerBleed+=action.bleed;
@@ -96,9 +89,10 @@ public partial class BagController
             if(i+1<action.hits.Length&&multiHitInterval>0)yield return BattlePacing.Wait(multiHitInterval);
         }
         FinishEnemyAction(action,healthLost,total);
+        ApplyEnemyTurnEndStatuses();EnsureBearTransition();
         if(CheckBattleEnd())yield break;
         yield return BattlePacing.Wait(enemyTurnEndDelay);
-        enemyVulnerableTurns=Mathf.Max(0,enemyVulnerableTurns-1);enemyBurnStacks=Mathf.Max(0,enemyBurnStacks-1);
+        enemyWeakTurns=Mathf.Max(0,enemyWeakTurns-1);enemyVulnerableTurns=Mathf.Max(0,enemyVulnerableTurns-1);
         isEnemyTurn=false;turnNumber++;StartTurn();
     }
     private void FinishEnemyAction(EnemyActionPlan action,int healthLost,int total)
@@ -106,7 +100,7 @@ public partial class BagController
         if(action.hits.Length>0)combat.nextAttackBonus=0;
         combat.enemyArmor+=action.shield;combat.strength+=action.strengthGain;
         if(action.nextBonus>0)combat.nextAttackBonus=action.nextBonus;
-        if(action.weakPotions>0)combat.playerWeakPotions=Mathf.Max(combat.playerWeakPotions,action.weakPotions);
+        if(action.weakTurns>0)combat.playerWeakTurns=PotionEffects.AddStatusDuration(combat.playerWeakTurns,action.weakTurns);
         if(action.corrupt)combat.corruptNextHand=true;
         if(action.charge)
         {
@@ -124,12 +118,32 @@ public partial class BagController
         if(action.stagger)combat.bossGuarded=false;
         UpdateEnemyStatusUI();UpdatePlayerStatusUI();
     }
+    private void ApplyPoisonPotionEffects(PotionData potion)
+    {
+        int duration=PotionEffects.GetPoisonDuration(potion);
+        if(duration<=0)return;
+        if(potion.detonatesPoison && combat.poisonTurns>0)
+        {
+            int damage=RelicCatalog.PoisonExplosionDamage(combat.poisonTurns,GameSession.CurrentSave?.forestRun);
+            combat.poisonTurns=0;enemyPoisonStacks=0;
+            enemyHP=Mathf.Max(0,enemyHP-damage);
+            ShowCombatFeedback(enemyTarget,"-"+damage+" 중독 폭발",CombatFeedbackKind.Poison);
+            if(enemyHitReaction!=null)enemyHitReaction.PlayHit();
+            EnsureBearTransition();
+        }
+        else
+        {
+            combat.poisonTurns=PotionEffects.AddPoisonDuration(combat.poisonTurns,duration);
+            enemyPoisonStacks=RelicCatalog.PoisonDamage(GameSession.CurrentSave?.forestRun);
+            ShowCombatFeedback(enemyTarget,"중독 "+combat.poisonTurns+"턴",CombatFeedbackKind.Poison);
+        }
+    }
     private void ApplyPlayerPotionHit(PotionData source)
     {
-        int damage=EnemyPatterns.HitDamage(source.damage,combat.playerWeakPotions);
-        if(combat.playerWeakPotions>0)combat.playerWeakPotions--;
-        PotionDamage hit=PotionEffects.CalculateDirectDamage(damage,enemyVulnerableTurns,enemyBurnStacks);
-        int blocked=Mathf.Min(combat.enemyArmor,hit.Total);combat.enemyArmor-=blocked;
+        int damage=EnemyPatterns.HitDamage(source.damage,combat.playerWeakTurns);
+        int piercing=EnemyPatterns.HitDamage(source.piercingDamage,combat.playerWeakTurns);
+        PotionDamage hit=PotionEffects.CalculateDirectDamage(damage,enemyVulnerableTurns,enemyBurnStacks,piercing);
+        int blocked=Mathf.Min(combat.enemyArmor,hit.direct+hit.burn);combat.enemyArmor-=blocked;
         int hpDamage=hit.Total-blocked;enemyHP=Mathf.Max(0,enemyHP-hpDamage);
         if(blocked>0)ShowCombatFeedback(enemyTarget,blocked+" 방어",CombatFeedbackKind.Armor);
         if(hpDamage>0)
@@ -145,7 +159,9 @@ public partial class BagController
             &&TutorialAllowsMove((fromCauldron?cauldronTokens:handTokens)[index],fromCauldron);
     private void AssignCorruptionForHand()
     {
-        combat.lockedHandIndex=-1;if(!combat.corruptNextHand)return;combat.corruptNextHand=false;
+        combat.lockedHandIndex=-1;
+        if(RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"purifying_bell")){combat.corruptNextHand=false;return;}
+        if(!combat.corruptNextHand)return;combat.corruptNextHand=false;
         var candidates=new List<int>();bool hadRecipe=HasHandRecipe(-1);
         for(int i=0;i<handTokens.Count;i++)if(!hadRecipe||HasHandRecipe(i))candidates.Add(i);
         if(candidates.Count>0)combat.lockedHandIndex=candidates[UnityEngine.Random.Range(0,candidates.Count)];
@@ -171,57 +187,54 @@ public partial class BagController
     private string AdvancedIntentTooltip()
     {
         var a=GetEnemyActionPlan();var p=EnemyAttackPreview.Calculate(a,enemyWeakTurns,playerArmor);
-        var text=new StringBuilder(ForestEnemyCatalog.Name(CurrentEnemyId())+"\n"+a.name+"\n\n");
-        if(combat.playerBleed>0)text.AppendLine("턴 종료 출혈 피해 "+combat.playerBleed+" (방어도 무시)");
-        if(combat.playerBleed>=playerHP){text.Append("출혈로 쓰러질 예정입니다. 적은 공격하지 않습니다.");return text.ToString();}
-        if(enemyPoisonStacks>0&&combat.poisonTurns>0)
-        {
-            text.AppendLine("적 행동 전 독 피해 "+enemyPoisonStacks);
-            if(enemyPoisonStacks>=enemyHP){text.Append("독으로 적이 쓰러질 예정입니다. 예상 공격 피해 0");return text.ToString();}
-        }
-        if(a.hits.Length>0)
-        {
-            text.AppendLine("공격 "+p.DamageText()+" · 총 "+p.totalDamage+" 피해");
-            if(enemyWeakTurns>0)text.AppendLine("약화는 각 타격에 1회씩 적용됩니다.");
-            text.AppendLine("현재 방어도 "+playerArmor+" · 차단 "+p.blockedDamage);
-            text.AppendLine("출혈 포함 예상 체력 피해 "+(p.healthDamage+combat.playerBleed));
-        }
-        if(a.shield>0)text.AppendLine("방어도 +"+a.shield+" · 다음 자기 행동 시작 시 소멸");
-        if(a.strengthGain>0)text.AppendLine("행동 후 힘 +"+a.strengthGain+" · 전투 내내 유지, 타격마다 추가");
-        if(a.nextBonus>0)text.AppendLine("다음 공격 1회 강화 +"+a.nextBonus);
-        if(a.weakPotions>0)text.AppendLine("플레이어 약화 "+a.weakPotions+"회 · 공격 물약 효과의 직접 피해 25% 감소\n회복과 방어는 유지, 재부여 시 횟수 갱신");
-        if(a.bleed>0)text.AppendLine("체력 피해를 받으면 출혈 +"+a.bleed+" · 턴 종료마다 피해 후 1 감소, 재부여 시 합산");
-        if(a.corrupt)text.AppendLine("다음 손패 재료 1개 사용 불가 · 이번 돌진 후 해제\n최소 한 가지 물약 조합을 남기는 대상으로 선택합니다.");
-        if(a.charge)text.AppendLine("전부 방어하면 다음 행동이 그로기로 바뀌며, 다음 플레이어 턴에 받는 직접 피해 50% 증가\n체력 피해를 받으면 다음 행동은 추격 공격");
-        if(a.stagger)text.AppendLine("이번에는 행동하지 못합니다. 이후 뿔 공격부터 반복합니다.");
-        if(!string.IsNullOrEmpty(a.explanation))text.Append(a.explanation);
-        return text.ToString().TrimEnd();
+        var text=new StringBuilder(a.name+(p.hits.Length>0?" "+p.DamageText():""));
+        if(combat.playerBleed>=playerHP){text.Append("\n턴 종료의 출혈 피해로 쓰러질 예정입니다.");return text.ToString();}
+        if(p.hits.Length>0){text.Append("\n이 적은 "+p.hits[0]+"의 피해로 "+(p.hits.Length>1?p.hits.Length+"번 ":"")+"공격하려고 합니다.");}
+        if(a.shield>0)text.Append("\n방어도를 "+a.shield+" 얻으려고 합니다.");
+        if(a.strengthGain>0)text.Append("\n힘을 "+a.strengthGain+" 얻으려고 합니다.");
+        if(a.nextBonus>0)text.Append("\n다음 공격 강화 "+a.nextBonus+"을 얻으려고 합니다.");
+        if(a.weakTurns>0)text.Append("\n플레이어에게 약화 "+a.weakTurns+"을 부여하려고 합니다.");
+        if(a.bleed>0)text.Append("\n체력에 피해를 주면 출혈 "+a.bleed+"을 부여합니다.");
+        if(a.corrupt)text.Append("\n오염 1을 부여해 손패 재료 1개를 돌진이 끝날 때까지 사용할 수 없게 합니다.");
+        if(a.charge)text.Append("\n이 공격을 온전히 방어하면 다음 턴에 그로기 상태가 됩니다.");
+        if(a.stagger)text.Append("\n이번 턴에는 행동하지 못하고 취약이 걸려 있습니다.");
+        return text.ToString();
     }
     public int CombatValue(bool player,CombatMark key)
     {
         if(player)
         {
-            switch(key){case CombatMark.Weak:return combat.playerWeakPotions;case CombatMark.Bleed:return combat.playerBleed;case CombatMark.Corruption:return combat.lockedHandIndex>=0?1:0;case CombatMark.Afterheat:return hasAfterheat?1:0;default:return 0;}
+            switch(key){case CombatMark.Weak:return combat.playerWeakTurns;case CombatMark.Bleed:return combat.playerBleed;case CombatMark.Corruption:return combat.lockedHandIndex>=0?1:0;case CombatMark.Afterheat:return hasAfterheat?1:0;default:return 0;}
         }
-        switch(key){case CombatMark.Armor:return combat.enemyArmor;case CombatMark.Strength:return combat.strength;case CombatMark.NextAttack:return combat.nextAttackBonus;case CombatMark.Weak:return enemyWeakTurns;case CombatMark.Poison:return combat.poisonTurns>0?enemyPoisonStacks:0;case CombatMark.Burn:return enemyBurnStacks;case CombatMark.Vulnerable:return enemyVulnerableTurns;case CombatMark.PhaseTwo:return combat.bearPhaseTwo?2:combat.ragePending?1:0;default:return 0;}
+        switch(key){case CombatMark.Armor:return combat.enemyArmor;case CombatMark.Strength:return combat.strength;case CombatMark.NextAttack:return combat.nextAttackBonus;case CombatMark.Weak:return enemyWeakTurns;case CombatMark.Poison:return Math.Max(0,combat.poisonTurns);case CombatMark.Burn:return enemyBurnStacks;case CombatMark.Vulnerable:return enemyVulnerableTurns;case CombatMark.PhaseTwo:return 0;default:return 0;}
     }
     public string CombatDescription(bool player,CombatMark key)
     {
-        int value=CombatValue(player,key);
-        switch(key)
-        {
-            case CombatMark.Armor:return "방어도 "+value+"\n직접 물약 피해를 먼저 막습니다. 독은 방어도를 무시합니다. 다음 자기 행동 시작 시 소멸합니다.";
-            case CombatMark.Strength:return "힘 "+value+"\n모든 타격에 피해 +"+value+". 전투가 끝날 때까지 유지됩니다.";
-            case CombatMark.NextAttack:return "다음 공격 강화 +"+value+"\n다음 공격 행동 1회에 적용한 후 소모됩니다.";
-            case CombatMark.Weak:return player?"약화 "+value+"회\n공격 물약 효과가 발동할 때마다 직접 피해가 25% 감소하고 1회 소모됩니다. 재발동도 포함합니다. 회복·방어는 유지됩니다.":"약화 "+value+"회\n각 타격의 피해가 25% 감소하고 1회 소모됩니다. 준비 행동에는 소모되지 않습니다.";
-            case CombatMark.Bleed:return "출혈 "+value+"\n내 턴 종료 시 "+value+" 피해를 받고 1 감소합니다. 방어도를 무시합니다. 출혈 재부여 시 수치를 합산하여 피해와 기간이 함께 증가합니다.";
-            case CombatMark.Poison:return "독 "+value+" · "+combat.poisonTurns+"턴\n적 행동 전에 매번 "+value+" 피해. 피해량은 유지되고 기간만 줄어듭니다. 재부여 시 피해는 합산하지 않고 강한 수치를 유지하며 기간을 갱신합니다.";
-            case CombatMark.Burn:return "화상 "+value+"\n직접 공격 물약이 적중할 때 추가 피해. 적 행동 종료마다 1 감소합니다.";
-            case CombatMark.Vulnerable:return "취약 "+value+"턴\n받는 직접 피해 50% 증가. 적 행동 종료마다 1 감소합니다.";
-            case CombatMark.Corruption:return "재료 오염 1개\n보라색 표식의 손패 재료 하나를 사용할 수 없습니다. 같은 종류의 다른 재료는 사용할 수 있습니다. 돌진이 끝나면 해제됩니다.";
-            case CombatMark.Afterheat:return "잔열\n다음 물약 1개의 효과가 강화됩니다.";
-            default:return combat.ragePending?"분노 전환\n기존 행동 대신 힘 +3을 얻고 2페이즈의 첫 행동부터 시작합니다.":"2페이즈\n광폭 할퀴기 → 강화 → 몸통 들이받기 → 출혈 물어뜯기";
+        int value=CombatValue(player,key);string id;
+        switch(key){
+            case CombatMark.Armor:id="STA-E01";break;
+            case CombatMark.Strength:id="STA-E02";break;
+            case CombatMark.NextAttack:id="STA-E03";break;
+            case CombatMark.Weak:id=player?"STA-P01":"STA-E04";break;
+            case CombatMark.Poison:return "중독 "+value+"\n적 턴이 끝날 때마다 피해를 "+RelicCatalog.PoisonDamage(GameSession.CurrentSave?.forestRun)+" 받습니다. "+value+"턴 동안 유지됩니다.";
+            case CombatMark.Burn:return "화상 "+value+"\n적 턴 종료 시 화상 피해를 "+value+" 받고 수치가 1 감소합니다. 방어도로 막을 수 있습니다.";
+            case CombatMark.Vulnerable:id="STA-E07";break;
+            case CombatMark.Bleed:return "출혈 "+value+"\n내 턴 종료 시 방어도를 무시하는 피해를 "+value+" 받고 수치가 1 감소합니다.";
+            case CombatMark.Corruption:return "오염 "+value+"\n표시된 손패 재료 "+value+"개를 돌진이 끝날 때까지 사용할 수 없습니다.";
+            case CombatMark.Afterheat:id="STA-P04";break;
+            default:return "";
         }
+        return ReviewedGameText.Get(id).Replace("<수치>",value.ToString());
+    }
+    private void ApplyEnemyTurnEndStatuses()
+    {
+        ApplyPoisonAtEnemyTurnEnd();
+        if(enemyBurnStacks<=0||enemyHP<=0)return;
+        int blocked=Mathf.Min(combat.enemyArmor,enemyBurnStacks);combat.enemyArmor-=blocked;
+        int damage=enemyBurnStacks-blocked;enemyHP=Mathf.Max(0,enemyHP-damage);enemyBurnStacks=Mathf.Max(0,enemyBurnStacks-1);
+        if(blocked>0)ShowCombatFeedback(enemyTarget,blocked+" 방어",CombatFeedbackKind.Armor);
+        if(damage>0){ShowCombatFeedback(enemyTarget,"-"+damage+" 화상",CombatFeedbackKind.Burn);if(enemyHitReaction!=null)enemyHitReaction.PlayHit();}
+        UpdateEnemyHPUI();UpdateEnemyStatusUI();
     }
     private void RefreshCombatIcons(){if(combatStatusUI!=null)combatStatusUI.Refresh(this,combat.poisonTurns);}
 }

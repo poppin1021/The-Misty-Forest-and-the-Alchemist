@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using TMPro;
 using UnityEditor;
@@ -48,23 +48,14 @@ public static class RunPolishInstaller
         NormalizeText(canvas.transform);EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
         scene=EditorSceneManager.OpenScene("Assets/Scenes/Title.unity");
         TitleSpeed();EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
-        AssetDatabase.SaveAssets();Debug.Log("PASS RUN POLISH INSTALL: ten relic sprites/library, owned relic panels in two scenes, three relic reward cards, nine tea choices, pacing controls in title/pause, run summary wired in editable Canvas");
+        AssetDatabase.SaveAssets();Debug.Log("PASS RUN POLISH INSTALL: twenty relic mappings/library, owned relic panels in two scenes, three relic reward cards, nine tea choices, pacing controls in title/pause, run summary wired in editable Canvas");
     }
     static void BuildLibrary()
     {
         AssetDatabase.Refresh();
         library=AssetDatabase.LoadAssetAtPath<RelicVisualLibrary>(LibraryPath);
         if(library==null){library=ScriptableObject.CreateInstance<RelicVisualLibrary>();AssetDatabase.CreateAsset(library,LibraryPath);}
-        library.entries=new RelicVisualLibrary.Entry[RelicCatalog.All.Length];
-        for(int i=0;i<RelicCatalog.All.Length;i++)
-        {
-            string id=RelicCatalog.All[i].id;string path="Assets/Art/Relics/Relic_"+id+".png";
-            var imp=(TextureImporter)AssetImporter.GetAtPath(path);if(imp==null)throw new Exception("유물 이미지 없음: "+path);
-            imp.textureType=TextureImporterType.Sprite;imp.spriteImportMode=SpriteImportMode.Single;imp.alphaIsTransparency=true;imp.mipmapEnabled=false;
-            imp.filterMode=FilterMode.Bilinear;imp.maxTextureSize=256;imp.textureCompression=TextureImporterCompression.Uncompressed;imp.SaveAndReimport();
-            library.entries[i]=new RelicVisualLibrary.Entry{id=id,sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path)};
-            if(library.entries[i].sprite==null)throw new Exception("유물 Sprite 연결 실패: "+id);
-        }
+        RelicExpansionInstaller.UpdateArtwork();
         EditorUtility.SetDirty(library);
     }
     static void NormalizeText(Transform canvas)
@@ -207,3 +198,4 @@ public static class RunPolishInstaller
     static void Stretch(RectTransform r){r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;r.localScale=Vector3.one;}
     static void Place(RectTransform r,float ax,float ay,float bx,float by,float l,float b,float rr,float t){r.anchorMin=new Vector2(ax,ay);r.anchorMax=new Vector2(bx,by);r.offsetMin=new Vector2(l,b);r.offsetMax=new Vector2(rr,t);}
 }
+

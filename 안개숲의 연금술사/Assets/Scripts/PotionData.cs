@@ -14,14 +14,17 @@ public class PotionData
     public string additiveName;
     public PotionTarget target;
     public int damage;
+    public int piercingDamage;
     public int block;
     public int healing;
     public int drawCount;
 
     public int weakTurns;
     public int vulnerableTurns;
-    public int poisonStacks;
-    public int poisonTurns = 3;
+    public int poisonStacks; // 이전 저장의 피해량 필드
+    public int poisonTurns = 3; // 이전 저장의 지속 기간
+    public int poisonDuration; // 현재 조합이 추가하는 지속 턴
+    public bool detonatesPoison;
     public int burnStacks;
 
     public int healthCost;

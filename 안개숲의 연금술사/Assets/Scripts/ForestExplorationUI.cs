@@ -45,6 +45,7 @@ public class ForestExplorationUI : MonoBehaviour
     [Header("유물 보상과 차 끓이기")]
     [SerializeField] private RelicRewardUI relicRewards;
     [SerializeField] private TeaBrewingUI teaUI;
+    [SerializeField] private AltarOfferingUI offeringUI;
     [SerializeField] private TMP_Text runSummaryText;
     [SerializeField] private MapMerchantUI merchantUI;
     [Header("재료 보상 이미지 카드")]
@@ -53,6 +54,9 @@ public class ForestExplorationUI : MonoBehaviour
     [SerializeField] private ExplorationHeaderUI imageHeader;
     [SerializeField] private ExplorationChoiceUI[] imageChoices;
     private bool busy;
+    public bool IsJournalOpen=>journalRoot!=null&&journalRoot.activeSelf;
+    public bool CanUseHotkeys=>!(offeringUI!=null&&offeringUI.IsOpen)&&!(teaUI!=null&&teaUI.panel.activeSelf)&&!busy&&!SceneTransition.IsTransitioning&&(routeMap==null||!routeMap.IsAnimating)&&(journalGraph==null||!journalGraph.IsAnimating);
+    public bool ToggleJournalHotkey(){if(!CanUseHotkeys)return false;if(IsJournalOpen)CloseJournal();else OpenJournal();return true;}
     private GameSaveData Data => GameSession.CurrentSave;
 
     private void Awake()
@@ -75,8 +79,10 @@ public class ForestExplorationUI : MonoBehaviour
     }
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && journalRoot.activeSelf)
-            CloseJournal();
+        if(ControlBindingsUI.BlocksGameplayInput||Keyboard.current==null||!Keyboard.current.escapeKey.wasPressedThisFrame)return;
+        if(offeringUI!=null&&offeringUI.IsOpen){offeringUI.Close();return;}
+        if(teaUI!=null&&teaUI.panel.activeSelf){teaUI.Close();return;}
+        if(journalRoot.activeSelf)CloseJournal();
     }
     private IEnumerator Reveal()
     { busy = true; yield return FadeMist(.8f, 0f); busy = false; }
@@ -121,6 +127,7 @@ public class ForestExplorationUI : MonoBehaviour
     {
         if (busy || journalRoot.activeSelf) return;
         var active = Data.forestRun;
+        if(active.phase==ForestPhase.Encounter&&active.eventState?.id=="altar"&&index==0){if(offeringUI!=null&&ForestEvents.CanChoose(Data,0))offeringUI.Open();return;}
         if (active.phase == ForestPhase.Encounter &&
             (active.activePath?.kind == ForestNodeKind.Rest && index == 2 || active.eventState?.id == "tea" && index == 0))
         { if (teaUI != null) teaUI.Open(); return; }
@@ -130,9 +137,9 @@ public class ForestExplorationUI : MonoBehaviour
             : ForestJourney.ResolveSite(next, index);
         if (!changed) return;
         bool coinSound = next.coins > Data.coins || run.activePath?.kind == ForestNodeKind.Merchant && next.coins < Data.coins;
+        if (coinSound) GameAudioPlayer.Emit(GameSfx.Coin);
         if (ForestJourney.Commit(next, out string message))
         {
-            if (coinSound) GameAudioPlayer.Emit(GameSfx.Coin);
             Refresh();
         }
         feedbackText.text = message;
@@ -214,7 +221,7 @@ public class ForestExplorationUI : MonoBehaviour
         statusText.text = "체력 " + Data.playerHP + " / " + Data.playerMaxHP + "     코인 " + Data.coins + "     전체 재료 " + (Data.bagTokens?.Length ?? 0);
         if (imageHeader != null) imageHeader.Refresh(Data);
         locationText.text = "안개숲 · " + (r.phase == ForestPhase.Paths || r.phase == ForestPhase.Cleared
-            ? r.completedRounds == 0 ? "숲 입구" : "숲 탐험 지도" : r.activePath.title);
+            ? r.completedRounds == 0 ? "숲 입구" : "숲 탐험 지도" : r.activePath.title)+" · "+DifficultyRules.Name(DifficultyRules.ModeOf(Data));
         progressText.text = r.phase == ForestPhase.Cleared ? "첫 구역 탐험 완료" : "탐험 " + round + " / " + ForestJourney.RoundsFor(r);
         for (int i = 0; i < roundMarkers.Length; i++)
         {
@@ -298,8 +305,8 @@ public class ForestExplorationUI : MonoBehaviour
                 if (r.siteResolved)
                 { siteDescription.text = TeaBrewing.CleanDescription(r.siteResult); ShowContinue("차를 마셨습니다 · 다음 길로"); break; }
                 siteDescription.text = p.round == ForestJourney.RoundsFor(r) - 1 ? "돌문 앞 야영지에서 잠시 숨을 고릅니다.\n체력을 회복하거나 보스전에 쓸 재료를 챙길 수 있습니다." : "숲속 야영지에서 잠시 숨을 고릅니다.\n체력을 회복하거나 다음 탐험에 쓸 재료를 챙길 수 있습니다.";
-                ShowAction(0, "쉬어가기\n체력 " + ForestJourney.RestAmount(Data) + " 회복", Data.playerHP < Data.playerMaxHP);
-                ShowAction(1, "재료 보충\n홍등열매 · 갑각잎 각 1개", true);
+                ShowAction(0, "쉬어가기\n최대 체력의 30% 회복", Data.playerHP < Data.playerMaxHP);
+                ShowAction(1, "재료 보충\n무작위 재료 1개 획득", true);
                 ShowAction(2, "차 끓이기\n보유 재료 1개로 강화", TeaBrewing.CanAny(Data)); break;
             default:
                 siteDescription.text = p.clue + "\n준비된 전투로 출발할 수 있습니다."; ShowContinue("전투로 출발"); break;

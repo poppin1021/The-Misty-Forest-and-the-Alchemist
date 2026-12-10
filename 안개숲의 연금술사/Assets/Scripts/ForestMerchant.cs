@@ -24,11 +24,15 @@ public static class ForestMerchant
     {
         var offers=data?.forestRun?.offers;
         if(offers==null||index<0||index>=offers.Length||string.IsNullOrEmpty(offers[index]))return int.MaxValue;
-        if(index<3)return IngredientCatalog.IsAdditive(offers[index])?18:12;
+        if(index<3)return IngredientCatalog.IsFormerAdditive(offers[index])?18:12;
         switch(offers[index]) {
             case "ember_charm":return 55; case "bark_brooch":return 50; case "dew_vial":return 60;
             case "moss_heart":return 65; case "glass_hourglass":return 68; case "camp_twig":return 42;
-            case "merchant_seal":return 47; default:return 50;
+            case "merchant_seal":return 47;
+            case "obsidian_needle":return 55; case "venom_bead":return 50; case "spore_fuse":return 60;
+            case "charred_wick":return 50; case "moth_dust_pouch":return 48; case "cracked_lens":return 50;
+            case "bloodroot_bandage":return 42; case "clear_mind_charm":return 42; case "purifying_bell":return 48; case "scout_compass":return 55;
+            default:return 50;
         }
     }
 }

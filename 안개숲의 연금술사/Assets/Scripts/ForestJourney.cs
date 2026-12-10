@@ -61,6 +61,8 @@ public class ForestRunData
     public string siteResult;
     public int lastVictoryHeal;
     public int shopStockVersion;
+    public RunDifficulty difficulty;
+    public int difficultyVersion;
 }
 
 // 실행 중의 화면과 저장된 진행이 같은 규칙을 사용한다. 수치 변경은 여기서 한다.
@@ -80,7 +82,8 @@ public static class ForestJourney
 
     public static void Start(GameSaveData d, int seed)
     {
-        d.forestRun = new ForestRunData { initialized = true, version = 3, totalRounds = 8, seed = seed, phase = ForestPhase.Paths };
+        DifficultyRules.SetNew(d,DifficultyRules.ModeOf(d));
+        d.forestRun = new ForestRunData { initialized = true, version = 3, totalRounds = 8, seed = seed, phase = ForestPhase.Paths, difficulty=d.difficulty,difficultyVersion=1 };
         d.forestRun.paths = MakePaths(d.forestRun);
         d.sceneName = Scene;
         ClearCombat(d);
@@ -92,7 +95,7 @@ public static class ForestJourney
         if (d == null || HasRun(d)) return;
         string scene = d.sceneName;
         bool state = d.hasBattleState;
-        d.forestRun = new ForestRunData { initialized = true, seed = Guid.NewGuid().GetHashCode(), phase = ForestPhase.Encounter };
+        d.forestRun = new ForestRunData { initialized = true, seed = Guid.NewGuid().GetHashCode(), phase = ForestPhase.Encounter, difficulty=DifficultyRules.ModeOf(d),difficultyVersion=1 };
         d.forestRun.paths = MakePaths(d.forestRun);
         d.forestRun.activePath = d.forestRun.paths[0];
         d.forestRun.battleEntryHP = Math.Max(1, d.playerHP);
@@ -103,6 +106,7 @@ public static class ForestJourney
     public static void CopyContext(GameSaveData source, GameSaveData target)
     {
         if (source == null) return;
+        target.difficulty=DifficultyRules.ModeOf(source);target.difficultyVersion=1;
         target.forestRun = !HasRun(source) ? null
             : JsonUtility.FromJson<ForestRunData>(JsonUtility.ToJson(source.forestRun));
     }
@@ -178,7 +182,7 @@ public static class ForestJourney
         ForestPath p = Array.Find(r.mapNodes, x => x != null && x.id == pathId);
         if (p == null) return false;
         // 이미 진행 중인 전투는 보존하고, 새로 입장하는 전투에 최신 수치를 적용한다.
-        if (IsBattle(p)) ForestBalance.Apply(p);
+        if (IsBattle(p)) ForestBalance.Apply(p,DifficultyRules.ModeOf(r));
         ForestEnemyCatalog.Assign(p, r.seed);
         r.activePath = p; r.phase = ForestPhase.Encounter; r.battleEntryHP = d.playerHP;
         r.offers = MakeOffers(r); r.bought = new bool[r.offers.Length];
@@ -209,7 +213,7 @@ public static class ForestJourney
         ForestRunData r = d.forestRun;
         d.playerHP = Math.Min(d.playerMaxHP, hp);
         int beforeRecovery = d.playerHP;
-        if (RelicCatalog.Has(r,"herbal_cup")) d.playerHP = Math.Min(d.playerMaxHP, d.playerHP + 4);
+        if (RelicCatalog.Has(r,"herbal_cup")) d.playerHP = Math.Min(d.playerMaxHP, d.playerHP + 6);
         r.lastVictoryHeal = d.playerHP - beforeRecovery;
         r.activePath.coinReward = ForestBalance.CoinReward(r.activePath);
         d.coins = Math.Max(0, d.coins) + r.activePath.coinReward + (RelicCatalog.Has(r,"merchant_seal") ? 6 : 0);
@@ -279,7 +283,7 @@ public static class ForestJourney
             if (e.startsBattle)
             {
                 var p = r.activePath; p.eventBattle = true;
-                p.enemyHP = ForestBalance.WithExtraHP(30 + p.round * 4); p.enemyAttack = 9 + p.round / 2; p.coinReward = ForestBalance.CoinReward(p);
+                p.enemyHP = DifficultyRules.EnemyHP(ForestBalance.WithExtraHP(30 + p.round * 4),DifficultyRules.ModeOf(r)); p.enemyAttack = 9 + p.round / 2; p.coinReward = ForestBalance.CoinReward(p);
                 ForestEnemyCatalog.Assign(p, r.seed); r.battleEntryHP = d.playerHP;
                 ClearCombat(d); d.battleNumber = p.round;
                 d.enemyHP = d.enemyMaxHP = p.enemyHP; d.enemyAttackDamage = p.enemyAttack;
@@ -293,7 +297,7 @@ public static class ForestJourney
             case ForestNodeKind.Rest:
                 if (choice == 0)
                 { int before = d.playerHP; d.playerHP = Math.Min(d.playerMaxHP, d.playerHP + RestAmount(d)); outcome = "야영지에서 체력 " + (d.playerHP - before) + " 회복"; }
-                else if (choice == 1) { Add(d, "홍등열매"); Add(d, "갑각잎"); outcome = "야영지에서 홍등열매와 갑각잎 각 1개 보충"; }
+                else if (choice == 1) { var random=new System.Random(unchecked(r.seed^r.activePath.id*73856093^0x3471));string ingredient=IngredientCatalog.AllIngredients[random.Next(IngredientCatalog.Count)];Add(d,ingredient);outcome="야영지에서 "+IngredientCatalog.DisplayName(ingredient)+" 1개를 얻었습니다."; }
                 else return false;
                 break;
             case ForestNodeKind.Merchant:
@@ -328,8 +332,8 @@ public static class ForestJourney
         d.delayedPotions = new PotionData[0];
     }
 
-    public static int AttackDamage(ForestPath p, int turn, int normalDamage)
-    { return EnemyPatterns.Build(ForestEnemyCatalog.Resolve(p, 0), turn, normalDamage).Total; }
+    public static int AttackDamage(ForestPath p, int turn, int normalDamage,RunDifficulty mode=RunDifficulty.Hard)
+    { return DifficultyRules.ApplyDamage(EnemyPatterns.Build(ForestEnemyCatalog.Resolve(p, 0), turn, normalDamage),mode).Total; }
     public static string EnemyName(ForestPath p) => ForestEnemyCatalog.Name(ForestEnemyCatalog.Resolve(p, GameSession.CurrentSave?.forestRun?.seed ?? 0));
     public static string KindName(ForestNodeKind kind)
     {
@@ -359,6 +363,6 @@ public static class ForestJourney
         int slot = GameSession.SlotNumber;
         if (slot >= 1 && slot <= 3 && !SaveSystem.Save(slot, next))
         { message = "진행을 저장하지 못했습니다. 다시 시도해주세요."; return false; }
-        GameSession.SelectSave(slot, next); message = "진행을 저장했습니다."; return true;
+        GameSession.SelectSave(slot, next); if(slot>=1&&slot<=3)DifficultyProgress.RecordClear(next); message = "진행을 저장했습니다."; return true;
     }
 }
