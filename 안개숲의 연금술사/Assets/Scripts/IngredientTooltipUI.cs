@@ -37,6 +37,9 @@ public class IngredientTooltipUI:MonoBehaviour
     private void Awake(){canvasArea=GetComponentInParent<Canvas>().rootCanvas.transform as RectTransform;preferredWidth=window.rect.width;battleContext=FindAnyObjectByType<BagController>();visibility.interactable=true;visibility.blocksRaycasts=true;Hide();}
     public void Show(IngredientTooltipTrigger owner,string ingredient,Vector2 position,Camera eventCamera)
         =>Show(owner,IngredientCatalog.DisplayName(ingredient),"재료",IngredientCatalog.Description(ingredient),position,eventCamera);
+    public string Highlight(string text)=>glossary!=null?glossary.Highlight(text):text;
+    public void ShowDefinition(ITooltipSource owner,KeywordGlossary.Entry entry,Vector2 position,Camera camera)
+    {Show(owner,entry.title,"효과",entry.description,position,camera);if(keywordWindow!=null)keywordWindow.gameObject.SetActive(false);PositionWindow();}
     public bool IsOwnedBy(ITooltipSource owner)=>source==owner;
     public void Show(ITooltipSource owner,string title,string category,string description,Vector2 position,Camera eventCamera)
     {

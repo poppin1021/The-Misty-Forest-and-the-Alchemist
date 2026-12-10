@@ -26,6 +26,13 @@ public static class PotionRecipes
                 default:return null;
             }
         }
+        if(IngredientCatalog.Normalize(ingredients[0])==IngredientCatalog.Normalize(ingredients[1]))
+        {
+            if(p.damage>0)p.damage+=2;if(p.piercingDamage>0)p.piercingDamage+=2;
+            if(p.block>0)p.block+=2;if(p.healing>0)p.healing+=2;
+            if(p.drawCount>0)p.drawCount++;if(p.weakTurns>0)p.weakTurns++;
+            if(p.vulnerableTurns>0)p.vulnerableTurns++;if(p.poisonDuration>0)p.poisonDuration++;if(p.burnStacks>0)p.burnStacks++;
+        }
         p.detonatesPoison=ingredients.TrueForAll(x=>IngredientCatalog.Normalize(x)==IngredientCatalog.Mushroom);
         p.potionName=GetBaseName(ingredients);
         p.target=p.damage>0||p.piercingDamage>0||p.weakTurns>0||p.vulnerableTurns>0||PotionEffects.HasPoison(p)||p.burnStacks>0?PotionTarget.Enemy:PotionTarget.Self;

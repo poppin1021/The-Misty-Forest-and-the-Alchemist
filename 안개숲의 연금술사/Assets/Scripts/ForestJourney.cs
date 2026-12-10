@@ -64,6 +64,7 @@ public class ForestRunData
     public int shopStockVersion;
     public int catalystShopVersion;
     public string[] catalysts = new string[0], equippedCatalysts = new string[0];
+    public int catalystEquipmentVersion;
     public bool firstCatalystRewardOffered, catalystBonusPending, catalystReward;
     public RunDifficulty difficulty;
     public int difficultyVersion;
@@ -229,6 +230,7 @@ public static class ForestJourney
         CatalystCatalog.PrepareBonus(r);
         r.phase = ForestPhase.Reward;
         r.offers = MakeOffers(r);
+        if(CatalystCatalog.ShowBonus(r))return true;
         if (r.activePath.kind == ForestNodeKind.Elite)
         {
             r.relicReward = true;
@@ -237,7 +239,7 @@ public static class ForestJourney
         return true;
     }
 
-    public static bool ClaimReward(GameSaveData d, int index)
+    public static bool ClaimReward(GameSaveData d, int index,string replaceCatalyst=null)
     {
         ForestRunData r = d?.forestRun;
         if (r == null || r.phase != ForestPhase.Reward) return false;
@@ -245,7 +247,7 @@ public static class ForestJourney
         if (r.catalystReward)
         {
             string result="촉매제를 받지 않고 이동";
-            if(index>=0){string id=r.offers[index];if(!CatalystCatalog.Gain(d,id))return false;result=CatalystCatalog.Find(id).name+" 획득";}
+            if(index>=0){string id=r.offers[index];if(!CatalystCatalog.Gain(d,id,replaceCatalyst))return false;result=CatalystCatalog.Find(id).name+" 획득";}
             Finish(d,result);return true;
         }
         RelicCatalog.EnsureReward(r);
@@ -260,14 +262,13 @@ public static class ForestJourney
             }
             else { int count = RewardAmount(r.offers[index]); for(int n=0;n<count;n++) Add(d, r.offers[index]); outcome = IngredientCatalog.DisplayName(r.offers[index]) + " " + count + "개 획득"; }
         }
-        if(CatalystCatalog.ShowBonus(r)){r.siteResult=outcome;return true;}
         Finish(d, outcome); return true;
     }
 
     public static int RewardAmount(string ingredient) => 1;
 
     public static int Price(int index) => index == 2 ? 18 : 12;
-    public static bool Buy(GameSaveData d, int index)
+    public static bool Buy(GameSaveData d, int index,string replaceCatalyst=null)
     {
         ForestMerchant.Prepare(d);
         ForestRunData r = d?.forestRun;
@@ -276,7 +277,7 @@ public static class ForestJourney
             || r.bought[index]) return false;
         int cost = ForestMerchant.Price(d, index);
         if (d.coins < cost) return false;
-        if (CatalystCatalog.Find(r.offers[index])!=null) { if(!CatalystCatalog.Gain(d,r.offers[index]))return false; }
+        if (CatalystCatalog.Find(r.offers[index])!=null) { if(!CatalystCatalog.Gain(d,r.offers[index],replaceCatalyst))return false; }
         else if (index >= 3) { if (!RelicCatalog.Gain(d, r.offers[index])) return false; }
         else Add(d, r.offers[index]);
         d.coins -= cost; r.bought[index] = true; return true;

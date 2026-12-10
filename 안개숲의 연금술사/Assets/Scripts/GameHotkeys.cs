@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -26,6 +26,6 @@ public class GameHotkeys:MonoBehaviour
         if(action==GameHotkey.Relics&&relics!=null){if(relics.panel.activeSelf){relics.Close();return true;}if(exploration!=null&&exploration.IsJournalOpen)return false;relics.Open();return relics.panel.activeSelf;}
         if(action==GameHotkey.Map&&exploration!=null){if(RelicCollectionUI.AnyOpen)return false;return exploration.ToggleJournalHotkey();}
         if(battle==null)return false;
-        switch(action){case GameHotkey.Map:case GameHotkey.Pouch:case GameHotkey.Codex:return hud!=null&&hud.ToggleHotkeyPage(action);case GameHotkey.Bag:return battle.ToggleBagHotkey();case GameHotkey.EndTurn:return battle.EndTurnHotkey();case GameHotkey.Craft:return battle.CraftHotkey();default:return false;}
+        switch(action){case GameHotkey.Map:case GameHotkey.Pouch:case GameHotkey.Codex:return hud!=null&&hud.ToggleHotkeyPage(action);case GameHotkey.Bag:return battle.ToggleBagHotkey();case GameHotkey.EndTurn:return battle.EndTurnHotkey();case GameHotkey.Craft:return battle.CraftHotkey();case GameHotkey.CatalystOne:return battle.ToggleCatalystSlot(0);case GameHotkey.CatalystTwo:return battle.ToggleCatalystSlot(1);default:return false;}
     }
 }

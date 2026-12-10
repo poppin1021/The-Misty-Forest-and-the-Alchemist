@@ -133,18 +133,26 @@ public class ForestExplorationUI : MonoBehaviour
         if (active.phase == ForestPhase.Encounter &&
             (active.activePath?.kind == ForestNodeKind.Rest && index == 2 || active.eventState?.id == "tea" && index == 0))
         { if (teaUI != null) teaUI.Open(); return; }
+        string offered=index>=0&&active.offers!=null&&index<active.offers.Length?active.offers[index]:null;
+        if(CatalystCatalog.NeedsReplacement(active,offered)&&catalystsUI!=null){catalystsUI.OpenReplacement(offered,oldId=>CompleteAct(index,oldId,offered));return;}
+        CompleteAct(index,null,offered);
+    }
+    private bool CompleteAct(int index,string replacement,string expected)
+    {
+        if(busy||journalRoot.activeSelf)return false;
         var next = ForestJourney.Copy(Data); var run = next.forestRun;
-        bool changed = run.phase == ForestPhase.Reward ? ForestJourney.ClaimReward(next, index)
-            : run.activePath?.kind == ForestNodeKind.Merchant ? ForestJourney.Buy(next, index)
+        if(CatalystCatalog.Find(expected)!=null&&(run.offers==null||index<0||index>=run.offers.Length||run.offers[index]!=expected))return false;
+        bool changed = run.phase == ForestPhase.Reward ? ForestJourney.ClaimReward(next, index,replacement)
+            : run.activePath?.kind == ForestNodeKind.Merchant ? ForestJourney.Buy(next, index,replacement)
             : ForestJourney.ResolveSite(next, index);
-        if (!changed) return;
+        if (!changed) return false;
         bool coinSound = next.coins > Data.coins || run.activePath?.kind == ForestNodeKind.Merchant && next.coins < Data.coins;
         if (coinSound) GameAudioPlayer.Emit(GameSfx.Coin);
         if (ForestJourney.Commit(next, out string message))
         {
-            Refresh();
+            if(catalystsUI!=null)catalystsUI.Close();Refresh();feedbackText.text=message;return true;
         }
-        feedbackText.text = message;
+        feedbackText.text = message;return false;
     }
     public void BrewTea(string ingredient)
     {

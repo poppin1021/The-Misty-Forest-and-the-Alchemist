@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -23,21 +23,22 @@ public class TutorialDirector : MonoBehaviour
         new TutorialPage("나머지는 자유롭게 구매","홍등열매와 갑각잎을 한 개 이상씩 남기고 재료를 총 다섯 개 이상 담으세요. 선택한 재료는 매 턴 다시 꺼내 씁니다.","가방 구성을 정했다면 출발 버튼을 누르세요. 코인을 전부 쓸 필요는 없습니다.")
     };
     [Header("숲 입구 안내 문구")]
-    [SerializeField] private TutorialPage[] battlePages={
-        new TutorialPage("숲 입구의 이상한 기척","마기에 잠식된 어린 멧돼지가 길을 막았습니다. 방금 산 재료로 첫 물약을 만들어봅시다.","연습 전투는 0구간입니다. 다음을 눌러 시작하세요."),
-        new TutorialPage("홍등열매 넣기","손패는 가방에서 꺼낸 재료입니다. 재료를 클릭하거나 가마솥으로 드래그하면 넣을 수 있어요.","홍등열매를 가마솥에 넣으세요."),
-        new TutorialPage("갑각잎 섞기","조합 안내창에 함께 섞을 수 있는 재료와 물약 이름이 나타납니다. 가마솥 재료를 누르면 다시 꺼낼 수도 있어요.","갑각잎을 가마솥에 넣으세요."),
-        new TutorialPage("돌격 물약 제조","홍등열매 + 갑각잎은 피해 6과 방어도 4를 주는 돌격 물약입니다. 두 재료가 모이면 상세 효과를 확인할 수 있어요.","제조를 누르세요. 물약이 날아가면 효과가 바로 적용됩니다."),
-        new TutorialPage("적의 공격을 읽기","이번 적은 피해 4로 공격할 예정입니다. 방금 얻은 방어도 4로 모두 막을 수 있어요. 적 머리 위 예고에 마우스를 올리면 자세한 행동이 나옵니다.","물약 효과와 공격 예고를 확인한 뒤 다음을 누르세요."),
-        new TutorialPage("턴 종료","내 턴을 마치면 적이 예고한 행동을 합니다. 이번에는 방어도로 피해를 막아봅시다.","턴 종료 버튼을 누르세요."),
-        new TutorialPage("적의 행동","적이 예고한 공격을 하고 있습니다. 연출이 끝나면 다음 내 턴으로 넘어갑니다.","공격과 방어 결과를 잠시 지켜보세요."),
-        new TutorialPage("이제 직접 조합해보세요","매 턴 손패를 새로 뽑고 방어도는 초기화됩니다. 구매한 가방 구성은 유지됩니다. 같은 조합을 다시 쓰거나 다른 물약을 만들어 적을 물리치세요.","자유롭게 조합하세요. 승리 후 탐험 지도에서 1단계 탐험이 시작됩니다.")
+    [SerializeField] private TutorialPage[] battlePages=DefaultBattlePages();
+    public static TutorialPage[] DefaultBattlePages()=>new[]{
+        new TutorialPage("첫 물약 만들기","재료 두 개를 섞어 물약을 만듭니다.","다음을 눌러 시작하세요."),
+        new TutorialPage("홍등열매 넣기","재료를 누르거나 가마솥으로 드래그하세요.","홍등열매를 가마솥에 넣으세요."),
+        new TutorialPage("갑각잎 섞기","조합 안내의 물약을 눌러 재료를 자동으로 넣을 수도 있어요.","갑각잎을 가마솥에 넣으세요."),
+        new TutorialPage("돌격 물약 제조","피해 6과 방어도 4를 얻습니다.","제조를 누르세요."),
+        new TutorialPage("적의 공격 예고","적은 피해 4로 공격합니다. 방어도 4로 모두 막을 수 있어요.","공격 예고를 확인하고 다음을 누르세요."),
+        new TutorialPage("턴 종료","내 턴이 끝나면 적이 예고한 행동을 합니다.","턴 종료를 누르세요."),
+        new TutorialPage("적의 행동","공격과 방어 결과를 지켜보세요.","곧 다음 내 턴이 시작됩니다."),
+        new TutorialPage("같은 재료는 더 강하게","같은 재료 2개: 피해·회복·방어도 +2 / 버프·디버프·추출 +1", "자유롭게 조합해 적을 물리치세요.")
     };
     private string lastCheckpoint="";
     private float retrySaveAt;
     public bool IsLeaving{get;private set;}
-    private TutorialGuideUI CurrentGuide => shop!=null&&shopFreeGuide!=null
-        &&(GameSession.CurrentSave?.tutorial?.shopStep==4||GameSession.CurrentSave?.tutorial?.shopStep>=TutorialFlow.ShopFreeStep)?shopFreeGuide:guide;
+    // 상점 안내는 모든 단계에서 Canvas의 하단 안내창을 함께 사용한다.
+    private TutorialGuideUI CurrentGuide => shop!=null&&shopFreeGuide!=null?shopFreeGuide:guide;
     private void Awake(){guide.Next+=Next;guide.Skip+=Skip;if(shopFreeGuide!=null){shopFreeGuide.Next+=Next;shopFreeGuide.Skip+=Skip;}}
     private void OnDestroy(){if(guide!=null){guide.Next-=Next;guide.Skip-=Skip;}if(shopFreeGuide!=null){shopFreeGuide.Next-=Next;shopFreeGuide.Skip-=Skip;}}
     private void HideGuides(){guide.Hide();if(shopFreeGuide!=null)shopFreeGuide.Hide();}
@@ -65,7 +66,7 @@ public class TutorialDirector : MonoBehaviour
             int s=Mathf.Clamp(d.tutorial.battleStep,0,battlePages.Length-1);
             if(s==6&&battle.TutorialTurn>=2&&battle.TutorialStable){d.tutorial.battleStep=7;s=7;battle.RefreshTutorialControls();}
             RectTransform focus=s==1?battle.TutorialIngredient("홍등열매"):s==2?battle.TutorialIngredient("갑각잎"):s==3?battle.TutorialCraft:s==4?battle.TutorialIntent:s==5?endTurn:s==7?battle.TutorialHand:null;
-            guide.Show(battlePages[s],"숲 입구 "+(s+1)+" / 8",focus,s==0||s==4,battle.TutorialStable,battle.TutorialStable);
+            guide.Show(battlePages[s],"숲 입구 "+(s+1)+" / 8",focus,s==0||s==4,battle.TutorialStable,battle.TutorialStable,shade:s==1||s==2||s==3||s==5);
             if(battle.TutorialStable&&Time.unscaledTime>=retrySaveAt)
             {
                 string key=CheckpointKey();
@@ -127,3 +128,4 @@ public class TutorialDirector : MonoBehaviour
         }
     }
 }
+

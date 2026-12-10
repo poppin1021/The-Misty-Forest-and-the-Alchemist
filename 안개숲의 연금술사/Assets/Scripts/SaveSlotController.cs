@@ -201,7 +201,7 @@ public class SaveSlotController : MonoBehaviour
     {
         if(isLoading||!DifficultyRules.CanStart(mode))return false;
         if(SaveSystem.HasSave(slotNumber)&&!RunLifecycle.HasEnded(SaveSystem.Load(slotNumber))){difficultyUI.SetMessage("이 슬롯에는 저장된 탐험이 있습니다. 돌아가서 슬롯을 다시 선택해주세요.");return false;}
-        var data=new GameSaveData();DifficultyRules.SetNew(data,mode);TutorialFlow.Begin(data);
+        var data=DifficultyRules.CreateSave(mode);
         return EnterSlot(slotNumber,data,true);
     }
     private bool EnterSlot(int slotNumber,GameSaveData data,bool isNew)

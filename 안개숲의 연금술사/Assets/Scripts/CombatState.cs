@@ -24,6 +24,7 @@ public class CombatState
     public int relicChoiceVersion;
     public bool compassChoiceUsed;
     public int lastRefundTurn;
+    public int lastCatalystTurn;
     public string selectedCatalyst;
     public int[] catalystReadyTurns = new int[4];
     public CombatState Copy() => JsonUtility.FromJson<CombatState>(JsonUtility.ToJson(this));

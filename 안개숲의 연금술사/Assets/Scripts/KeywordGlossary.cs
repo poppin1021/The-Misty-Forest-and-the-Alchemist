@@ -25,6 +25,21 @@ public class KeywordGlossary:ScriptableObject
         }
         return found;
     }
+    public Entry AtRichTextIndex(string text,int richIndex)
+    {
+        if(string.IsNullOrEmpty(text)||richIndex<0)return null;
+        var plain=new System.Text.StringBuilder();var map=new List<int>();bool tag=false;
+        for(int i=0;i<text.Length;i++){if(text[i]=='<'){tag=true;continue;}if(tag){if(text[i]=='>')tag=false;continue;}plain.Append(text[i]);map.Add(i);}
+        int position=map.BinarySearch(richIndex);if(position<0)return null;
+        string value=plain.ToString();Entry best=null;int longest=0;
+        foreach(var entry in entries??Array.Empty<Entry>())
+        {
+            if(entry==null)continue;var words=new List<string>{entry.title};words.AddRange(entry.aliases??Array.Empty<string>());
+            foreach(var word in words){if(string.IsNullOrEmpty(word)||word.Length<=longest)continue;int start=0;
+                while((start=value.IndexOf(word,start,StringComparison.Ordinal))>=0){if(position>=start&&position<start+word.Length){best=entry;longest=word.Length;break;}start+=word.Length;}}
+        }
+        return best;
+    }
     public string Highlight(string text)
     {
         if (string.IsNullOrEmpty(text)) return text;
@@ -52,7 +67,7 @@ public class KeywordGlossary:ScriptableObject
         new Entry("vulnerable","취약","남은 턴 동안 받는 기본 피해와 관통 피해가 25% 증가합니다. 다시 부여하면 기간이 추가됩니다."),
         new Entry("poison_burst","중독 폭발","남은 중독의 총 피해를 즉시 증폭해 주고 중독을 없앱니다. 중독이 없는 적에게는 일반 중독을 부여합니다."),
         new Entry("poison","중독","적 턴 종료 시 기본 피해 2를 받습니다. 수치는 남은 턴 수이며, 다시 부여하면 기간이 추가됩니다. 차로 턴당 피해를 올릴 수 있습니다."),
-        new Entry("burn","화상","적 턴 종료에 표시된 수치만큼 피해를 받고 수치가 1 감소합니다. 방어도로 막을 수 있으며, 다시 부여하면 수치가 더해집니다."),
+        new Entry("burn","화상","내 턴 종료에 표시된 수치만큼 피해를 받고 수치가 1 감소합니다. 방어도로 막을 수 있으며, 다시 부여하면 수치가 더해집니다."),
         new Entry("bleed","출혈","내 턴 종료에 표시된 수치만큼 피해를 받고 수치가 1 감소합니다. 방어도를 무시하며, 다시 부여하면 수치가 더해집니다."),
         new Entry("corruption","오염","표시된 개수의 손패 재료를 사용할 수 없습니다. 보라색으로 표시되며 돌진이 끝나면 해제됩니다.","재료 오염"),
         new Entry("strength","힘","모든 공격의 피해가 표시된 수치만큼 증가합니다."),

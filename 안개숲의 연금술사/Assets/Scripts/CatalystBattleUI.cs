@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,9 +16,11 @@ public class CatalystBattleUI:MonoBehaviour
             var d=CatalystCatalog.Find(id);bool selected=d!=null&&battle.SelectedCatalyst==id;
             s.nameText.text=d==null?"촉매제":d.name.Replace(" 촉매제","");s.icon.sprite=d==null?null:visuals.Get(id);s.icon.enabled=s.icon.sprite!=null;
             s.button.interactable=d!=null&&(selected?battle.CanDragTokens():battle.CanSelectCatalyst(id));
-            s.stateText.text=d==null?"없음":selected?"선택":battle.CatalystReady(id)?"준비":battle.CatalystReadyTurn(id)+"턴";
+            int cooldown=battle.CatalystCooldown(id);
+            s.icon.color=new Color(1,1,1,d!=null&&(cooldown>0||battle.CatalystUsedThisTurn)?.55f:1f);
+            s.stateText.text=d==null?"없음":selected?"선택":cooldown>0?cooldown+"턴":battle.CatalystUsedThisTurn?"대기":"준비";
             s.stateText.color=selected?new Color32(255,209,102,255):Color.white;
-            s.hint.title=d?.name??"촉매제";s.hint.category=d==null?"미장착":battle.CatalystReady(id)?"대기 "+d.cooldown+"턴":"다음 사용: "+battle.CatalystReadyTurn(id)+"턴";s.hint.description=d?.description??"탐험 중에 획득합니다.";
+            s.hint.title=(d?.name??"촉매제")+" ("+GameKeyBindings.KeyName(GameKeyBindings.Current.Get(i==0?GameHotkey.CatalystOne:GameHotkey.CatalystTwo))+")";s.hint.category=d==null?"미장착":cooldown>0?"남은 대기 "+cooldown+"턴":battle.CatalystUsedThisTurn?"이번 턴 사용 완료":"대기 "+d.cooldown+"턴 · 턴당 1회";s.hint.description=d?.description??"탐험 중에 획득합니다.";
         }
     }
 }

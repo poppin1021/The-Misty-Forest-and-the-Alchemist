@@ -22,26 +22,26 @@ public static class CatalystCatalog
     public static void Normalize(ForestRunData r)
     {
         if(r==null)return;
-        r.catalysts=(r.catalysts??Array.Empty<string>()).Where(id=>Find(id)!=null).Distinct().ToArray();
-        r.equippedCatalysts=(r.equippedCatalysts??Array.Empty<string>()).Where(id=>Has(r,id)).Distinct().Take(2).ToArray();
+        var equipped=(r.equippedCatalysts??Array.Empty<string>()).Where(id=>Find(id)!=null).Distinct().Take(2).ToArray();
+        if(r.catalystEquipmentVersion==0)
+            equipped=equipped.Concat((r.catalysts??Array.Empty<string>()).Where(id=>Find(id)!=null)).Distinct().Take(2).ToArray();
+        r.equippedCatalysts=equipped;r.catalysts=(string[])equipped.Clone();r.catalystEquipmentVersion=1;
     }
-    public static bool Gain(GameSaveData d,string id)
+    public static bool NeedsReplacement(ForestRunData r,string id)
+    {Normalize(r);return r!=null&&Find(id)!=null&&!Has(r,id)&&r.equippedCatalysts.Length>=2;}
+    public static bool Gain(GameSaveData d,string id,string replaceId=null)
     {
-        var r=d?.forestRun;if(r==null||Find(id)==null||Has(r,id))return false;Normalize(r);
-        r.catalysts=r.catalysts.Concat(new[]{id}).ToArray();
-        if(r.equippedCatalysts.Length<2)r.equippedCatalysts=r.equippedCatalysts.Concat(new[]{id}).ToArray();
-        return true;
+        var r=d?.forestRun;if(r==null||Find(id)==null)return false;Normalize(r);if(Has(r,id))return false;
+        var slots=r.equippedCatalysts.ToList();
+        if(slots.Count<2)slots.Add(id);
+        else {int index=slots.IndexOf(replaceId);if(index<0)return false;slots[index]=id;}
+        r.equippedCatalysts=slots.ToArray();r.catalysts=slots.ToArray();return true;
     }
-    public static bool ToggleEquip(GameSaveData d,string id)
-    {
-        var r=d?.forestRun;if(!Has(r,id)||ForestJourney.IsActiveBattle(d))return false;Normalize(r);
-        if(Equipped(r,id)){r.equippedCatalysts=r.equippedCatalysts.Where(x=>x!=id).ToArray();return true;}
-        if(r.equippedCatalysts.Length>=2)return false;
-        r.equippedCatalysts=r.equippedCatalysts.Concat(new[]{id}).ToArray();return true;
-    }
+    // 자유 장착/해제는 지원하지 않는다. 새 촉매제를 얻을 때만 교체한다.
+    public static bool ToggleEquip(GameSaveData d,string id)=>false;
     public static string[] Offers(ForestRunData r,int count=2)
     {
-        if(r==null)return Array.Empty<string>();
+        if(r==null)return Array.Empty<string>();Normalize(r);
         var pool=All.Where(x=>!Has(r,x.id)).Select(x=>x.id).ToList();
         var random=new Random(unchecked(r.seed^(r.activePath?.id??0)*397^0x22A617));
         for(int i=pool.Count-1;i>0;i--){int j=random.Next(i+1);string x=pool[i];pool[i]=pool[j];pool[j]=x;}
@@ -49,11 +49,8 @@ public static class CatalystCatalog
     }
     public static void PrepareBonus(ForestRunData r)
     {
-        if(Offers(r).Length==0)return;
-        bool first=!r.firstCatalystRewardOffered;
-        bool bonus=new Random(unchecked(r.seed^r.activePath.id*733^0x11CF)).Next(4)==0;
-        r.catalystBonusPending=first||bonus;
-        if(first)r.firstCatalystRewardOffered=true;
+        r.catalystBonusPending=!r.firstCatalystRewardOffered&&r.statistics?.battlesWon==1&&r.activePath?.round==1&&Offers(r).Length>0;
+        r.firstCatalystRewardOffered=true;
     }
     public static bool ShowBonus(ForestRunData r)
     {
@@ -67,9 +64,14 @@ public static class CatalystCatalog
     public static bool Ready(CombatState c,string id,int turn)=>Find(id)!=null&&turn>=ReadyTurn(c,id);
     public static bool Consume(CombatState c,string id,int turn)
     {
-        if(c==null||!Ready(c,id,turn))return false;
+        if(c==null||c.lastCatalystTurn==turn||!Ready(c,id,turn))return false;
         if(c.catalystReadyTurns==null||c.catalystReadyTurns.Length!=All.Length)Array.Resize(ref c.catalystReadyTurns,All.Length);
-        c.catalystReadyTurns[Index(id)]=turn+Find(id).cooldown+1;return true;
+        c.catalystReadyTurns[Index(id)]=turn+Find(id).cooldown+1;c.lastCatalystTurn=turn;return true;
+    }
+    public static int RemainingCooldown(CombatState c,string id,int turn)
+    {
+        var d=Find(id);if(d==null)return 0;int ready=ReadyTurn(c,id),used=ready-d.cooldown-1;
+        return Math.Max(0,ready-Math.Max(turn,used+1));
     }
     public static bool Applies(string id,PotionData p,int remaining,int poisonTurns=0)
     {

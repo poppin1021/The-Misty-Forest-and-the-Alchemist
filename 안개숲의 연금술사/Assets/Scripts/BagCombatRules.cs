@@ -15,6 +15,7 @@ public partial class BagController
     }
     private void RestoreCombatRules(GameSaveData data)
     {
+        CatalystCatalog.Normalize(GameSession.CurrentSave?.forestRun);
         combat=data.combatState!=null&&data.combatState.initialized?data.combatState.Copy():CombatState.New(data.turnNumber);
         if(data.combatState==null||!data.combatState.initialized)
         {
@@ -48,6 +49,7 @@ public partial class BagController
             if(combatFeedback!=null)combatFeedback.FlashPlayerDamage();
             UpdatePlayerStatusUI();if(CheckBattleEnd())yield break;
         }
+        ApplyBurnAtPlayerTurnEnd();EnsureBearTransition();if(CheckBattleEnd())yield break;
         float started=Time.time;isTurnAnnouncing=true;
         if(battleHud!=null)battleHud.ClearProgress();
         if(turnBanner!=null)yield return turnBanner.Play(turnNumber,true);
@@ -217,7 +219,7 @@ public partial class BagController
             case CombatMark.NextAttack:id="STA-E03";break;
             case CombatMark.Weak:id=player?"STA-P01":"STA-E04";break;
             case CombatMark.Poison:return "중독 "+value+"\n적 턴이 끝날 때마다 피해를 "+RelicCatalog.PoisonDamage(GameSession.CurrentSave?.forestRun)+" 받습니다. "+value+"턴 동안 유지됩니다.";
-            case CombatMark.Burn:return "화상 "+value+"\n적 턴 종료 시 화상 피해를 "+value+" 받고 수치가 1 감소합니다. 방어도로 막을 수 있습니다.";
+            case CombatMark.Burn:return "화상 "+value+"\n내 턴 종료 시 화상 피해를 "+value+" 받고 수치가 1 감소합니다. 방어도로 막을 수 있습니다.";
             case CombatMark.Vulnerable:id="STA-E07";break;
             case CombatMark.Bleed:return "출혈 "+value+"\n내 턴 종료 시 방어도를 무시하는 피해를 "+value+" 받고 수치가 1 감소합니다.";
             case CombatMark.Corruption:return "오염 "+value+"\n표시된 손패 재료 "+value+"개를 돌진이 끝날 때까지 사용할 수 없습니다.";
@@ -229,6 +231,9 @@ public partial class BagController
     private void ApplyEnemyTurnEndStatuses()
     {
         ApplyPoisonAtEnemyTurnEnd();
+    }
+    private void ApplyBurnAtPlayerTurnEnd()
+    {
         if(enemyBurnStacks<=0||enemyHP<=0)return;
         int blocked=Mathf.Min(combat.enemyArmor,enemyBurnStacks);combat.enemyArmor-=blocked;
         int damage=enemyBurnStacks-blocked;enemyHP=Mathf.Max(0,enemyHP-damage);enemyBurnStacks=Mathf.Max(0,enemyBurnStacks-1);

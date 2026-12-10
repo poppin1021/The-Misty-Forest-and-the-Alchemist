@@ -696,6 +696,9 @@ public partial class BagController : MonoBehaviour
             ShowCombatFeedback(playerTarget, "-" + cost + " 체력 소모", CombatFeedbackKind.HealthCost);
         }
 
+        // 취약을 먼저 부여해 이 물약의 직접 피해에도 적용한다.
+        enemyVulnerableTurns = PotionEffects.AddStatusDuration(enemyVulnerableTurns,potion.vulnerableTurns);
+        if (potion.vulnerableTurns > 0) ShowCombatFeedback(enemyTarget, "취약 +" + potion.vulnerableTurns+"턴", CombatFeedbackKind.Debuff);
         if (potion.damage > 0 || potion.piercingDamage > 0) ApplyPlayerPotionHit(potion);
 
         playerArmor += potion.block;
@@ -721,13 +724,11 @@ public partial class BagController : MonoBehaviour
             if (combatFeedback != null) combatFeedback.Pulse(playerTarget,CombatFeedbackKind.Armor);
         }
 
-        // 직접 피해 이후에 새 상태 이상을 부여하는 기존 순서를 유지한다.
+        // 나머지 상태이상을 적용한다.
         enemyWeakTurns = PotionEffects.AddStatusDuration(enemyWeakTurns,potion.weakTurns);
-        enemyVulnerableTurns = PotionEffects.AddStatusDuration(enemyVulnerableTurns,potion.vulnerableTurns);
         ApplyPoisonPotionEffects(potion);
         enemyBurnStacks += potion.burnStacks;
         if (potion.weakTurns > 0) ShowCombatFeedback(enemyTarget, "약화 +" + potion.weakTurns+"턴", CombatFeedbackKind.Debuff);
-        if (potion.vulnerableTurns > 0) ShowCombatFeedback(enemyTarget, "취약 +" + potion.vulnerableTurns+"턴", CombatFeedbackKind.Debuff);
 
         if (potion.burnStacks > 0) ShowCombatFeedback(enemyTarget, "화상 +" + potion.burnStacks, CombatFeedbackKind.Burn);
         if (potion.damage == 0 && combatFeedback != null)
@@ -1106,14 +1107,14 @@ public partial class BagController : MonoBehaviour
         if (hasAfterheat) description += "\n<color=#FFD480>잔열 강화 적용</color>";
         if (effective.healthCost > 0 && playerHP <= effective.healthCost)
             description += "\n<color=#FF9999>체력이 부족합니다. HP " + (effective.healthCost + 1) + " 이상 필요</color>";
-        if ((effective.damage > 0 || effective.piercingDamage > 0) && (enemyVulnerableTurns > 0 || combat.enemyArmor > 0))
+        if ((effective.damage > 0 || effective.piercingDamage > 0) && (enemyVulnerableTurns > 0 || effective.vulnerableTurns>0 || combat.enemyArmor > 0))
         {
             PotionDamage hit = PotionEffects.CalculateDirectDamage(
-                effective.damage, enemyVulnerableTurns, enemyBurnStacks
+                effective.damage, PotionEffects.AddStatusDuration(enemyVulnerableTurns,effective.vulnerableTurns), enemyBurnStacks,effective.piercingDamage
             );
             description += "\n현재 적 예상 체력 피해 " + (Mathf.Max(0, hit.direct-combat.enemyArmor)+hit.piercing) + " (방어도 " + combat.enemyArmor + " 적용)";
         }
-        return description;
+        return ingredientTooltip!=null?ingredientTooltip.Highlight(description):description;
     }
 
     private Color GetTokenColor(string tokenName)
@@ -1500,7 +1501,7 @@ public partial class BagController : MonoBehaviour
             recipeText.fontSizeMin = 18f;
             recipeText.fontSizeMax = 24f;
         }
-        recipeText.raycastTarget = false;
+        recipeText.raycastTarget = true;
         enemyDebuffText.enableAutoSizing = true;
         enemyDebuffText.fontSizeMin = 20f;
         enemyDebuffText.fontSizeMax = 28f;

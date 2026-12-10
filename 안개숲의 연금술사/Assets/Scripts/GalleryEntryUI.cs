@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 // 도감과 가방의 그림/이름 항목. 상세 정보는 공용 설명창으로 보여준다.
-public class GalleryEntryUI:MonoBehaviour,ITooltipSource,IPointerEnterHandler,IPointerMoveHandler,IPointerExitHandler
+public class GalleryEntryUI:MonoBehaviour,ITooltipSource,IPointerEnterHandler,IPointerMoveHandler,IPointerExitHandler,IScrollHandler
 {
     public Image icon;
     public TMP_Text nameText,countText;
@@ -27,6 +27,7 @@ public class GalleryEntryUI:MonoBehaviour,ITooltipSource,IPointerEnterHandler,IP
     public void OnPointerEnter(PointerEventData e){if(e.dragging)return;hovered=true;Track(e);if(tooltip!=null&&CanShowTooltip)tooltip.Show(this,nameText.text,category,detail,pointer,pointerCamera);}
     public void OnPointerMove(PointerEventData e){Track(e);if(e.dragging){Clear();return;}if(tooltip!=null)tooltip.Move(this,pointer,pointerCamera);}
     public void OnPointerExit(PointerEventData e){Clear();}
+    public void OnScroll(PointerEventData e){if(scroll!=null){scroll.OnScroll(e);e.Use();}}
     void Track(PointerEventData e){pointer=e.position;pointerCamera=e.enterEventCamera;}
     void Clear(){hovered=false;if(tooltip!=null)tooltip.Hide(this);}
     void OnDisable(){Clear();}

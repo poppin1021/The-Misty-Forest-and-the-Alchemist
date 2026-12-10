@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using UnityEngine;
 
@@ -17,6 +17,12 @@ public static class DifficultyRules
         =>TutorialFlow.IsBattle(data)?RunDifficulty.Hard:ModeOf(data);
     static RunDifficulty Valid(RunDifficulty mode)=>mode==RunDifficulty.Normal?RunDifficulty.Normal:RunDifficulty.Hard;
     public static string Name(RunDifficulty mode)=>mode==RunDifficulty.Normal?"노말":"하드";
+    public static GameSaveData CreateSave(RunDifficulty mode)
+    {
+        var data=new GameSaveData();SetNew(data,mode);TutorialFlow.Begin(data);
+        if(mode==RunDifficulty.Hard){data.hasSeenPrologue=true;data.sceneName="Preparation";data.tutorial.enabled=false;data.tutorial.skipped=true;}
+        return data;
+    }
     public static void SetNew(GameSaveData data,RunDifficulty mode)
     {data.difficulty=Valid(mode);data.difficultyVersion=1;}
     public static void Migrate(GameSaveData data)
