@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 
@@ -32,7 +32,7 @@ public class TutorialDirector : MonoBehaviour
         new TutorialPage("적의 공격 예고","적은 피해 4로 공격합니다. 방어도 4로 모두 막을 수 있어요.","공격 예고를 확인하고 다음을 누르세요."),
         new TutorialPage("턴 종료","내 턴이 끝나면 적이 예고한 행동을 합니다.","턴 종료를 누르세요."),
         new TutorialPage("적의 행동","공격과 방어 결과를 지켜보세요.","곧 다음 내 턴이 시작됩니다."),
-        new TutorialPage("같은 재료는 더 강하게","같은 재료 2개: 피해·회복·방어도 +2 / 버프·디버프·추출 +1", "자유롭게 조합해 적을 물리치세요.")
+        new TutorialPage("같은 재료는 더 강하게","같은 재료를 넣으면 물약이 더욱 강해집니다.", "")
     };
     private string lastCheckpoint="";
     private float retrySaveAt;
@@ -65,8 +65,9 @@ public class TutorialDirector : MonoBehaviour
         {
             int s=Mathf.Clamp(d.tutorial.battleStep,0,battlePages.Length-1);
             if(s==6&&battle.TutorialTurn>=2&&battle.TutorialStable){d.tutorial.battleStep=7;s=7;battle.RefreshTutorialControls();}
-            RectTransform focus=s==1?battle.TutorialIngredient("홍등열매"):s==2?battle.TutorialIngredient("갑각잎"):s==3?battle.TutorialCraft:s==4?battle.TutorialIntent:s==5?endTurn:s==7?battle.TutorialHand:null;
-            guide.Show(battlePages[s],"숲 입구 "+(s+1)+" / 8",focus,s==0||s==4,battle.TutorialStable,battle.TutorialStable,shade:s==1||s==2||s==3||s==5);
+            RectTransform focus=s==1?battle.TutorialIngredient("홍등열매"):s==2?battle.TutorialIngredient("갑각잎"):s==3?battle.TutorialCraft:s==4?battle.TutorialIntent:s==5?endTurn:null;
+            if(d.tutorial.battleTipDismissed)guide.Hide();
+            else guide.Show(battlePages[s],"숲 입구 "+(s+1)+" / 8",focus,s==0||s==4,battle.TutorialStable,battle.TutorialStable,shade:s==1||s==2||s==3||s==5,showSkip:s!=TutorialFlow.BattleFreeStep);
             if(battle.TutorialStable&&Time.unscaledTime>=retrySaveAt)
             {
                 string key=CheckpointKey();

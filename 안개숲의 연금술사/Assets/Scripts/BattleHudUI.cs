@@ -66,6 +66,9 @@ public class BattleHudUI : MonoBehaviour
     [SerializeField] private HorizontalForestMapUI routeMap;
     private Coroutine closingMap;
     private BagController battle;
+    public ForestExplorationUI exploration;
+    private bool CanOpenMenu => battle != null ? battle.CanOpenBattleMenu() : exploration != null && exploration.CanOpenMenu;
+    private void Start(){if(exploration!=null){modal.gameObject.SetActive(false);ClearProgress();}}
     private float progressUntil;
     private string basicRecipes;
     private string additiveRecipes;
@@ -110,9 +113,9 @@ public class BattleHudUI : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (battle == null) return;
+        if (battle == null && exploration == null) return;
         UpdateCounters();
-        bool available = battle.CanOpenBattleMenu();
+        bool available = CanOpenMenu;
         mapButton.interactable = available && !TutorialFlow.IsBattle(GameSession.CurrentSave);
         pouchButton.interactable = available;
         codexButton.interactable = available;
@@ -128,7 +131,7 @@ public class BattleHudUI : MonoBehaviour
     private void UpdateCounters()
     {
         int coins = GameSession.CurrentSave?.coins ?? 0;
-        int count = battle?.PouchIngredients.Count ?? 0;
+        int count = battle?.PouchIngredients.Count ?? GameSession.CurrentSave?.bagTokens?.Length ?? 0;
         if (lastCoins != coins && coinText != null) coinText.text = coins.ToString();
         if (lastCount != count && pouchCountText != null) pouchCountText.text = iconLabels ? count.ToString() : "주머니 " + count;
         lastCoins = coins; lastCount = count;
@@ -143,7 +146,8 @@ public class BattleHudUI : MonoBehaviour
 
     public void OpenMap()
     {
-        if (!battle.CanOpenBattleMenu() || TutorialFlow.IsBattle(GameSession.CurrentSave)) return;
+        if(exploration!=null){exploration.ToggleJournalHotkey();return;}
+        if (!CanOpenMenu || TutorialFlow.IsBattle(GameSession.CurrentSave)) return;
         if (routeMap != null) routeMap.Show(GameSession.CurrentSave?.forestRun, false);
         else if (forestMap != null) forestMap.Refresh(GameSession.CurrentSave?.forestRun);
         OpenPanel("지도", mapPage);
@@ -151,15 +155,15 @@ public class BattleHudUI : MonoBehaviour
 
     public void OpenCodex()
     {
-        if (!battle.CanOpenBattleMenu()) return;
+        if (!CanOpenMenu) return;
         OpenPanel("물약 도감", codexPage);
         ShowBasicRecipes();
     }
 
     public void OpenPouch()
     {
-        if (!battle.CanOpenBattleMenu()) return;
-        IReadOnlyList<string> ingredients = battle.PouchIngredients;
+        if (!CanOpenMenu) return;
+        IReadOnlyList<string> ingredients = battle != null ? battle.PouchIngredients : GameSession.CurrentSave?.bagTokens ?? Array.Empty<string>();
         Dictionary<string, int> counts = new Dictionary<string, int>();
         foreach (string ingredient in ingredients)
         {
@@ -173,7 +177,7 @@ public class BattleHudUI : MonoBehaviour
         {
             counts.TryGetValue(IngredientCatalog.Normalize(slot.ingredient), out int count);
             slot.root.SetActive(count > 0);
-            slot.icon.sprite = battle.GetTokenSprite(slot.ingredient);
+            if(battle!=null)slot.icon.sprite = battle.GetTokenSprite(slot.ingredient);
             slot.icon.enabled = slot.icon.sprite != null;
             slot.nameText.text = IngredientCatalog.DisplayName(slot.ingredient);
             slot.amountText.text = $"× {count}";

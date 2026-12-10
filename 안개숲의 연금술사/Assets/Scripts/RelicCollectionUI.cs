@@ -31,7 +31,8 @@ public class RelicCollectionUI : MonoBehaviour
         if(previousPageButton!=null)previousPageButton.onClick.AddListener(()=>ChangePage(-1));
         if(nextPageButton!=null)nextPageButton.onClick.AddListener(()=>ChangePage(1));
     }
-    void Update(){if(battle==null&&AnyOpen&&!ControlBindingsUI.BlocksGameplayInput&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();}
+    public bool externalEscapeHandling;
+    void Update(){if(!externalEscapeHandling&&battle==null&&AnyOpen&&!ControlBindingsUI.BlocksGameplayInput&&Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)Close();}
     void LateUpdate()
     {
         var ids=GameSession.CurrentSave?.forestRun?.relics??new string[0];string key=string.Join(",",ids);

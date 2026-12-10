@@ -39,7 +39,12 @@ public partial class BagController
             state.battleStep=TutorialHasBerry?(TutorialHasLeaf?3:2):1;
     }
     private void TutorialCrafted()
-    {if(TutorialFlow.IsBattle(GameSession.CurrentSave)&&GameSession.CurrentSave.tutorial.battleStep==3)GameSession.CurrentSave.tutorial.battleStep=4;}
+    {
+        if(!TutorialFlow.IsBattle(GameSession.CurrentSave))return;
+        var state=GameSession.CurrentSave.tutorial;
+        if(state.battleStep==3)state.battleStep=4;
+        else if(state.battleStep>=TutorialFlow.BattleFreeStep)state.battleTipDismissed=true;
+    }
     private void TutorialTurnEnded()
     {if(TutorialFlow.IsBattle(GameSession.CurrentSave)&&GameSession.CurrentSave.tutorial.battleStep==5)GameSession.CurrentSave.tutorial.battleStep=6;}
     private void TutorialDrawOpening()
@@ -54,7 +59,7 @@ public partial class BagController
         if(!TutorialFlow.IsBattle(GameSession.CurrentSave)||!TutorialStable){message="안전한 턴에 저장합니다.";return false;}
         return WriteBattleSave(out message);
     }
-    internal string TutorialCheckpointKey()=>turnNumber+"/"+GameSession.CurrentSave?.tutorial?.battleStep+"/"+playerHP+"/"+enemyHP+"/"+playerArmor
+    internal string TutorialCheckpointKey()=>turnNumber+"/"+GameSession.CurrentSave?.tutorial?.battleStep+"/"+GameSession.CurrentSave?.tutorial?.battleTipDismissed+"/"+playerHP+"/"+enemyHP+"/"+playerArmor
         +"/"+JsonUtility.ToJson(combat)+"/"+string.Join(",",handTokens)+"/"+string.Join(",",cauldronTokens)+"/"+string.Join(",",remainingTokens);
     internal GameSaveData CreateTutorialVictoryData()
     {

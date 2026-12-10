@@ -54,9 +54,12 @@ public class ForestExplorationUI : MonoBehaviour
     [SerializeField] private ExplorationHeaderUI imageHeader;
     [SerializeField] private ExplorationChoiceUI[] imageChoices;
     [SerializeField]private CatalystLoadoutUI catalystsUI;
+    public BattleHudUI menuHud;
+    public PauseMenuController pauseMenu;
+    public bool CanOpenMenu => CanUseHotkeys && !IsJournalOpen && !RelicCollectionUI.AnyOpen && !(menuHud!=null&&menuHud.IsPanelOpen) && !(pauseMenu!=null&&pauseMenu.IsPaused);
     private bool busy;
     public bool IsJournalOpen=>journalRoot!=null&&journalRoot.activeSelf;
-    public bool CanUseHotkeys=>!(catalystsUI!=null&&catalystsUI.IsOpen)&&!(offeringUI!=null&&offeringUI.IsOpen)&&!(teaUI!=null&&teaUI.panel.activeSelf)&&!busy&&!SceneTransition.IsTransitioning&&(routeMap==null||!routeMap.IsAnimating)&&(journalGraph==null||!journalGraph.IsAnimating);
+    public bool CanUseHotkeys=>!(pauseMenu!=null&&pauseMenu.IsPaused)&&!(catalystsUI!=null&&catalystsUI.IsOpen)&&!(offeringUI!=null&&offeringUI.IsOpen)&&!(teaUI!=null&&teaUI.panel.activeSelf)&&!busy&&!SceneTransition.IsTransitioning&&(routeMap==null||!routeMap.IsAnimating)&&(journalGraph==null||!journalGraph.IsAnimating);
     public bool ToggleJournalHotkey(){if(!CanUseHotkeys)return false;if(IsJournalOpen)CloseJournal();else OpenJournal();return true;}
     private GameSaveData Data => GameSession.CurrentSave;
 
@@ -81,10 +84,14 @@ public class ForestExplorationUI : MonoBehaviour
     private void Update()
     {
         if(ControlBindingsUI.BlocksGameplayInput||Keyboard.current==null||!Keyboard.current.escapeKey.wasPressedThisFrame)return;
+        if(pauseMenu!=null&&pauseMenu.IsPaused){pauseMenu.HandleEscape();return;}
+        if(menuHud!=null&&menuHud.IsPanelOpen){menuHud.ClosePanel();return;}
+        if(RelicCollectionUI.AnyOpen){RelicCollectionUI.Current.Close();return;}
         if(catalystsUI!=null&&catalystsUI.IsOpen){catalystsUI.Close();return;}
         if(offeringUI!=null&&offeringUI.IsOpen){offeringUI.Close();return;}
         if(teaUI!=null&&teaUI.panel.activeSelf){teaUI.Close();return;}
-        if(journalRoot.activeSelf)CloseJournal();
+        if(journalRoot.activeSelf){CloseJournal();return;}
+        pauseMenu?.OpenPauseMenu();
     }
     private IEnumerator Reveal()
     { busy = true; yield return FadeMist(.8f, 0f); busy = false; }

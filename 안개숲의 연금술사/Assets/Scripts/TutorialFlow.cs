@@ -12,6 +12,7 @@ public class TutorialState
     public int shopStep;
     public int battleStep;
     public bool inspectedBerry;
+    public bool battleTipDismissed;
     public int entryHP;
     public TutorialState Copy() => (TutorialState)MemberwiseClone();
 }

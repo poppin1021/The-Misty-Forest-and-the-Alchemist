@@ -28,7 +28,6 @@ public partial class BagController
         // 이전 버전의 첫 턴 저장은 이미 무작위 추가 추출을 받았으므로 다시 선택하지 않는다.
         if(combat.relicChoiceVersion==0){combat.compassChoiceUsed=turnNumber>1||hasDrawn;combat.relicChoiceVersion=1;}
         enemyPoisonStacks=combat.poisonTurns>0?PotionEffects.PoisonDamagePerTurn:0;
-        if(RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"purifying_bell")){combat.lockedHandIndex=-1;combat.corruptNextHand=false;}
         if(combat.lockedHandIndex<0||combat.lockedHandIndex>=handTokens.Count)combat.lockedHandIndex=-1;
         EnsureBearTransition();
     }
@@ -162,7 +161,6 @@ public partial class BagController
     private void AssignCorruptionForHand()
     {
         combat.lockedHandIndex=-1;
-        if(RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"purifying_bell")){combat.corruptNextHand=false;return;}
         if(!combat.corruptNextHand)return;combat.corruptNextHand=false;
         var candidates=new List<int>();bool hadRecipe=HasHandRecipe(-1);
         for(int i=0;i<handTokens.Count;i++)if(!hadRecipe||HasHandRecipe(i))candidates.Add(i);

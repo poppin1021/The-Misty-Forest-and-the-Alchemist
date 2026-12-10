@@ -29,7 +29,7 @@ public static class RelicCatalog
         new RelicDefinition("cracked_lens","금 간 렌즈","물약으로 부여하는 적 취약 +1턴"),
         new RelicDefinition("bloodroot_bandage","붉은뿌리 붕대","최대 체력을 넘는 물약 회복량을 방어도로 전환"),
         new RelicDefinition("clear_mind_charm","맑은 정신 부적","같은 재료 2개로 제조하면 사용한 재료 1개를 손으로 반환 · 매 턴 1회"),
-        new RelicDefinition("purifying_bell","정화의 방울","재료 오염 무효"),
+        new RelicDefinition("purifying_bell","연성의 방울","물약을 제조할 때마다 적에게 3의 기본 피해를 줍니다."),
         new RelicDefinition("scout_compass","길잡이 나침반","매 전투 첫 턴에 가방의 남은 재료 중 원하는 1개를 선택해 손으로 가져옵니다")
     };
     public static RelicDefinition Find(string id)=>Array.Find(All,r=>r.id==id);
@@ -77,7 +77,6 @@ public static class RelicCatalog
     public static int PoisonDamage(ForestRunData run)=>PotionEffects.PoisonDamagePerTurn+Math.Max(0,run?.growth?.poisonDamage??0);
     public static EnemyActionPlan PrepareEnemyAction(EnemyActionPlan action,ForestRunData run)
     {
-        if(action.corrupt&&Has(run,"purifying_bell")){action.corrupt=false;action.explanation="정화의 방울로 재료 오염을 막습니다.";}
         return action;
     }
     public static void EnsureReward(ForestRunData run)

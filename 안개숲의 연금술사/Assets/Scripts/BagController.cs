@@ -668,7 +668,7 @@ public partial class BagController : MonoBehaviour
             if (RelicCatalog.Has(run,"alchemy_spoon") && combat.craftedPotions % 3 == 0)
             { playerArmor += 3; ShowCombatFeedback(playerTarget,"나무 숟가락 +3 방어도",CombatFeedbackKind.Armor); }
         }
-        ApplyPotionEffects(potion);
+        ApplyPotionEffects(potion, true);
         ReturnCraftedIngredient();
         if (combat.craftedPotions == 1 && RelicCatalog.Has(run,"glass_hourglass") && playerHP > 0 && enemyHP > 0)
             DrawAdditionalTokensWithFeedback(1);
@@ -686,7 +686,7 @@ public partial class BagController : MonoBehaviour
     }
 
     // 물약 데이터의 효과를 적용한다. 즉시 사용과 다음 턴 재발동이 공유한다.
-    private void ApplyPotionEffects(PotionData potion)
+    private void ApplyPotionEffects(PotionData potion, bool crafted = false)
     {
         if (potion == null) return;
         if (potion.healthCost > 0)
@@ -743,6 +743,9 @@ public partial class BagController : MonoBehaviour
             hasAfterheat = true;
             ShowCombatFeedback(playerTarget, "잔열 획득", CombatFeedbackKind.Heat);
         }
+
+        if (crafted && enemyHP > 0 && RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"purifying_bell"))
+            ApplyPlayerPotionHit(new PotionData { damage = 3 });
 
         if (potion.drawCount > 0 && playerHP > 0 && enemyHP > 0)
         {
