@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6d7bc9f922c7c44abd0d8a4687ad901, type: 3}
+  m_Name: CatalystVisuals
+  m_EditorClassIdentifier: Assembly-CSharp::CatalystVisuals
+  heat: {fileID: -8563417266931407619, guid: 3053f640129113a4f99255fd08e12f21, type: 3}
+  amplify: {fileID: 1982423694737951799, guid: 3053f640129113a4f99255fd08e12f21, type: 3}
+  draw: {fileID: 5684515652975588881, guid: 4209aea6e311c9545af8171909a39631, type: 3}
+  guard: {fileID: 8524627882968034462, guid: 3053f640129113a4f99255fd08e12f21, type: 3}

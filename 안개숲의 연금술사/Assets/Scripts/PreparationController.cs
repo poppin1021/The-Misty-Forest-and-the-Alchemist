@@ -108,8 +108,8 @@ public class PreparationController : MonoBehaviour
             cards[i].Initialize(
                 i, PreparationMarket.GetDisplayName(i), icon, ChangeCount
             );
-            var hover = cards[i].GetComponent<ShopIngredientTooltip>();
-            if (hover == null) hover = cards[i].gameObject.AddComponent<ShopIngredientTooltip>();
+            var hover = cards[i].TooltipTarget.GetComponent<ShopIngredientTooltip>();
+            if (hover == null) hover = cards[i].TooltipTarget.AddComponent<ShopIngredientTooltip>();
             hover.Initialize(ingredientTooltip, i, index => { if (tutorialDirector != null) tutorialDirector.IngredientInspected(index); });
         }
     }

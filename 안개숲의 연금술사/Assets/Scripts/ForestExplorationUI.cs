@@ -53,9 +53,10 @@ public class ForestExplorationUI : MonoBehaviour
     [Header("이미지 상단과 선택지")]
     [SerializeField] private ExplorationHeaderUI imageHeader;
     [SerializeField] private ExplorationChoiceUI[] imageChoices;
+    [SerializeField]private CatalystLoadoutUI catalystsUI;
     private bool busy;
     public bool IsJournalOpen=>journalRoot!=null&&journalRoot.activeSelf;
-    public bool CanUseHotkeys=>!(offeringUI!=null&&offeringUI.IsOpen)&&!(teaUI!=null&&teaUI.panel.activeSelf)&&!busy&&!SceneTransition.IsTransitioning&&(routeMap==null||!routeMap.IsAnimating)&&(journalGraph==null||!journalGraph.IsAnimating);
+    public bool CanUseHotkeys=>!(catalystsUI!=null&&catalystsUI.IsOpen)&&!(offeringUI!=null&&offeringUI.IsOpen)&&!(teaUI!=null&&teaUI.panel.activeSelf)&&!busy&&!SceneTransition.IsTransitioning&&(routeMap==null||!routeMap.IsAnimating)&&(journalGraph==null||!journalGraph.IsAnimating);
     public bool ToggleJournalHotkey(){if(!CanUseHotkeys)return false;if(IsJournalOpen)CloseJournal();else OpenJournal();return true;}
     private GameSaveData Data => GameSession.CurrentSave;
 
@@ -80,6 +81,7 @@ public class ForestExplorationUI : MonoBehaviour
     private void Update()
     {
         if(ControlBindingsUI.BlocksGameplayInput||Keyboard.current==null||!Keyboard.current.escapeKey.wasPressedThisFrame)return;
+        if(catalystsUI!=null&&catalystsUI.IsOpen){catalystsUI.Close();return;}
         if(offeringUI!=null&&offeringUI.IsOpen){offeringUI.Close();return;}
         if(teaUI!=null&&teaUI.panel.activeSelf){teaUI.Close();return;}
         if(journalRoot.activeSelf)CloseJournal();
@@ -267,6 +269,7 @@ public class ForestExplorationUI : MonoBehaviour
         siteTitle.text = r.phase == ForestPhase.Reward ? "전투 보상" : p.title;
         if (r.phase == ForestPhase.Reward)
         {
+            if(r.catalystReward){siteTitle.text="촉매제 선택";siteDescription.text="촉매제 하나를 고르세요.";if(materialRewards!=null)materialRewards.Show(r.offers);ShowContinue("받지 않고 계속");return;}
             if (r.relicReward && relicRewards != null)
             {
                 siteTitle.text = "정예 전투 보상 · 유물 선택";

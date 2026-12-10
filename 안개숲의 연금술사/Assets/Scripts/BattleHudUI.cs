@@ -98,15 +98,14 @@ public class BattleHudUI : MonoBehaviour
 
     public void ShowProgress(string message)
     {
-        progressText.text = message;
-        progress.alpha = 1f;
-        progressUntil = Time.unscaledTime + progressDuration;
+        ClearProgress();
     }
 
     public void ClearProgress()
     {
         progressUntil = 0f;
         progress.alpha = 0f;
+        progress.gameObject.SetActive(false);
     }
 
     private void LateUpdate()

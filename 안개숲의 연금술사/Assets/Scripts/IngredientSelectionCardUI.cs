@@ -18,9 +18,18 @@ public class IngredientSelectionCardUI : MonoBehaviour
     [SerializeField] private TMP_Text marketFlagLabel;
     [SerializeField] private Sprite harvestFlag;
     [SerializeField] private Sprite shortageFlag;
+    public GameObject TooltipTarget => ingredientIcon.gameObject;
     public RectTransform CardRect => transform as RectTransform;
     public RectTransform PlusRect => plusButton.transform as RectTransform;
+    [SerializeField]private Outline tutorialGlow;
     private int ingredientIndex;
+    private void LateUpdate()
+    {
+        if(tutorialGlow==null)return;var d=GameSession.CurrentSave;int step=d?.tutorial?.shopStep??-1;
+        bool active=TutorialFlow.IsShop(d)&&plusButton.interactable&&(step==7||step==2&&ingredientIndex==0||step==3&&ingredientIndex==1);
+        tutorialGlow.enabled=active;
+        if(active)tutorialGlow.effectColor=new Color(.55f,1f,.2f,.65f+.3f*Mathf.Sin(Time.unscaledTime*4f));
+    }
     private Action<int, int> onCountChanged;
 
     private void Awake()

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -25,20 +25,21 @@ public class TutorialGuideUI:MonoBehaviour
     [SerializeField]private Image focusOutline;
     [SerializeField]private Color dimColor=new Color(0,0,0,.66f);
     [SerializeField]private Color focusColor=new Color32(126,231,244,255);
+    private bool dimBackground=true;
     private RectTransform target,canvas;
     private readonly Vector3[] corners=new Vector3[4];
     private Image[] focusEdges;
     public event Action Next;
     public event Action Skip;
     private void Awake(){canvas=GetComponentInParent<Canvas>().rootCanvas.transform as RectTransform;focusEdges=focusFrame.GetComponentsInChildren<Image>(true);nextButton.onClick.AddListener(()=>Next?.Invoke());skipButton.onClick.AddListener(()=>Skip?.Invoke());Hide();}
-    public void Show(TutorialPage page,string progress,RectTransform focus,bool showNext,bool canNext,bool canSkip,string prompt=null)
+    public void Show(TutorialPage page,string progress,RectTransform focus,bool showNext,bool canNext,bool canSkip,string prompt=null,bool shade=true,bool showSkip=true)
     {
         if(visibility.alpha==0)transform.SetAsLastSibling();
         visibility.alpha=1;visibility.interactable=true;visibility.blocksRaycasts=true;
         title.text=progressLabel!=null?page.title:progress+"  "+page.title;
         if(progressLabel!=null)progressLabel.text=progress;
         description.text=page.description;instruction.text=prompt??page.action;nextLabel.text="다음";
-        nextButton.gameObject.SetActive(showNext);nextButton.interactable=canNext;skipButton.interactable=canSkip;
+        nextButton.gameObject.SetActive(showNext);nextButton.interactable=canNext;skipButton.interactable=canSkip;skipButton.gameObject.SetActive(showSkip);dimBackground=shade;
         target=focus;focusFrame.gameObject.SetActive(focus!=null);UpdateFocus();
     }
     public void Hide(){visibility.alpha=0;visibility.interactable=false;visibility.blocksRaycasts=false;target=null;if(focusFrame!=null)focusFrame.gameObject.SetActive(false);foreach(var dim in dimPanels??Array.Empty<Image>())if(dim!=null)dim.gameObject.SetActive(false);}
@@ -53,6 +54,7 @@ public class TutorialGuideUI:MonoBehaviour
         focusFrame.gameObject.SetActive(focused);
         foreach(var edge in focusEdges??Array.Empty<Image>())edge.color=Color.Lerp(focusColor,Color.white,(Mathf.Sin(Time.unscaledTime*3f)+1f)*.2f);
         if(dimPanels==null||dimPanels.Length!=4)return;
+        if(!dimBackground){foreach(var dim in dimPanels)dim.gameObject.SetActive(false);return;}
         if(!focused){Shade(0,bounds.xMin,bounds.yMin,bounds.xMax,bounds.yMax);for(int i=1;i<4;i++)dimPanels[i].gameObject.SetActive(false);return;}
         Shade(0,bounds.xMin,max.y,bounds.xMax,bounds.yMax);
         Shade(1,bounds.xMin,bounds.yMin,bounds.xMax,min.y);

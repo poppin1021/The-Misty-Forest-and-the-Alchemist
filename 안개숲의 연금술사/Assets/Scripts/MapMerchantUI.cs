@@ -12,6 +12,7 @@ public class MapMerchantUI:MonoBehaviour
     public Button leave;
     public RelicVisualLibrary relicLibrary;
     public Sprite[] ingredients;
+    public CatalystVisuals catalystVisuals;
     public bool coinPriceIcon;
     private ForestExplorationUI owner;
     void Awake(){for(int i=0;i<slots.Length;i++){int index=i;slots[i].buy.onClick.AddListener(()=>owner?.Act(index));}leave.onClick.AddListener(()=>owner?.Continue());}
@@ -23,14 +24,15 @@ public class MapMerchantUI:MonoBehaviour
         for(int i=0;i<slots.Length;i++){
             var slot=slots[i];string id=i<r.offers.Length?r.offers[i]:null;bool valid=!string.IsNullOrEmpty(id);
             slot.root.SetActive(true);slot.buy.interactable=valid&&!r.bought[i]&&data.coins>=ForestMerchant.Price(data,i)&&(i<3||!RelicCatalog.Has(r,id));
-            var relic=i>=3?RelicCatalog.Find(id):null;
-            slot.name.text=valid?(relic?.name??IngredientCatalog.DisplayName(id)):"판매 가능한 유물 없음";
+            var relic=i>=3?RelicCatalog.Find(id):null;var catalyst=CatalystCatalog.Find(id);
+            slot.buy.interactable &= catalyst==null||!CatalystCatalog.Has(r,id);
+            slot.name.text=valid?(catalyst?.name??relic?.name??IngredientCatalog.DisplayName(id)):(i==5?"새 촉매제 없음":"새 유물 없음");
             slot.price.text=valid?ForestMerchant.Price(data,i)+(coinPriceIcon?"":" 코인"):"—";
             slot.stock.text=valid?(r.bought[i]?"품절":"재고 1"):"";slot.label.text=valid&&r.bought[i]?"품절":"구매";
             int ingredientIndex=Array.IndexOf(IngredientCatalog.AllIngredients,id);
-            slot.icon.sprite=i>=3?relicLibrary.Get(id):ingredientIndex>=0&&ingredientIndex<ingredients.Length?ingredients[ingredientIndex]:null;
+            slot.icon.sprite=catalyst!=null?catalystVisuals.Get(id):i>=3?relicLibrary.Get(id):ingredientIndex>=0&&ingredientIndex<ingredients.Length?ingredients[ingredientIndex]:null;
             slot.icon.enabled=slot.icon.sprite!=null;slot.icon.color=r.bought[i]?new Color(1,1,1,.3f):Color.white;
-            slot.hint.title=slot.name.text;slot.hint.category=i>=3?"유물":"재료";slot.hint.description=relic?.description??(valid?IngredientCatalog.Description(id):"보유하지 않은 유물을 모두 모았습니다.");
+            slot.hint.title=slot.name.text;slot.hint.category=catalyst!=null?"촉매제 · 대기 "+catalyst.cooldown+"턴":i>=3?"유물":"재료";slot.hint.description=catalyst?.description??relic?.description??(valid?IngredientCatalog.Description(id):"보유하지 않은 유물을 모두 모았습니다.");
         }
     }
 }

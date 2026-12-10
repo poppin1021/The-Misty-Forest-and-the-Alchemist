@@ -24,6 +24,8 @@ public class CombatState
     public int relicChoiceVersion;
     public bool compassChoiceUsed;
     public int lastRefundTurn;
+    public string selectedCatalyst;
+    public int[] catalystReadyTurns = new int[4];
     public CombatState Copy() => JsonUtility.FromJson<CombatState>(JsonUtility.ToJson(this));
     public static CombatState New(int turn=1) => new CombatState { initialized=true,relicChoiceVersion=1,statusDurationVersion=1,step=Math.Max(0,turn-1),actionsCompleted=Math.Max(0,turn-1),lockedHandIndex=-1 };
 }

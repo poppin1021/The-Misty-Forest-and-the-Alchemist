@@ -8,27 +8,34 @@ public static class ForestRouteGraph
     public static void Generate(ForestRunData run)
     {
         var random=new Random(run.seed);var nodes=new List<ForestPath>();
-        for(int round=1;round<=8;round++)
+        int total=run.version>=4?10:8;
+        bool current=run.version>=5;int firstRest=current?5:4;
+        int firstShop=current?random.Next(2,5):-1,secondShop=current?random.Next(6,9):-1;
+        for(int round=1;round<=total;round++)
         {
-            int count=round==1||round==4||round==7||round==8?1:random.Next(2,4);
+            int count=round==1||round==firstRest||round==total-1||round==total?1:random.Next(2,4);
             var pool=new List<ForestNodeKind>{ForestNodeKind.Battle,ForestNodeKind.Battle,ForestNodeKind.Event,ForestNodeKind.Event,ForestNodeKind.Merchant};
             if(round>=3)pool.Add(ForestNodeKind.Elite);
+            bool shopColumn=round==firstShop||round==secondShop;
+            if(shopColumn)pool.RemoveAll(k=>k==ForestNodeKind.Merchant);
             for(int lane=0;lane<count;lane++)
             {
                 ForestNodeKind kind;
                 if(round==1)kind=ForestNodeKind.Battle;
-                else if(round==4||round==7)kind=ForestNodeKind.Rest;
-                else if(round==8)kind=ForestNodeKind.Boss;
+                else if(round==firstRest||round==total-1)kind=ForestNodeKind.Rest;
+                else if(round==total)kind=ForestNodeKind.Boss;
+                else if(shopColumn&&lane==count/2)kind=ForestNodeKind.Merchant;
                 else {int pick=random.Next(pool.Count);kind=pool[pick];pool.RemoveAll(k=>k==kind);}
                 int terrain=random.Next(3);
                 var node=new ForestPath{id=round*100+lane,round=round,kind=kind,
                     terrain=new[]{"덤불길","개울길","폐허길"}[terrain],ingredient=new[]{"홍등열매","새살꽃","갑각잎"}[terrain],
+                    guaranteedMerchant=shopColumn&&lane==count/2,
                     enemyHP=24+round*4+lane*3,enemyAttack=5+round,coinReward=10+round*2,
                     mapY=.5f+(lane-(count-1)/2f)*.27f+(count==1?0f:(float)(random.NextDouble()-.5)*.035f)};
                 ForestJourney.DescribePath(node,lane);ForestBalance.Apply(node,DifficultyRules.ModeOf(run));ForestEnemyCatalog.Assign(node,run.seed);nodes.Add(node);
             }
         }
-        run.totalRounds=8;run.mapNodes=nodes.ToArray();Connect(run,random,false);ForestEvents.Upgrade(run);
+        run.totalRounds=total;run.mapNodes=nodes.ToArray();Connect(run,random,false);ForestEvents.Upgrade(run);
     }
     public static void Ensure(ForestRunData run)
     {
@@ -71,6 +78,7 @@ public static class ForestRouteGraph
             else
             {
                 foreach(var a in from)add(a,to.OrderBy(b=>Math.Abs(b.mapY-a.mapY)).First());
+                foreach(var shop in to.Where(n=>n.guaranteedMerchant))foreach(var a in from)add(a,shop);
                 foreach(var b in to)if(!edges.Any(e=>e.Item2.id==b.id))add(from.OrderBy(a=>Math.Abs(a.mapY-b.mapY)).First(),b);
                 foreach(var a in from)foreach(var b in to)
                     if(random.NextDouble()<.32&&!edges.Any(e=>(e.Item1.mapY-a.mapY)*(e.Item2.mapY-b.mapY)<0))add(a,b);

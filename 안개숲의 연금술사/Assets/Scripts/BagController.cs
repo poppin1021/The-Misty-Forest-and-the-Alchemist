@@ -345,7 +345,7 @@ public partial class BagController : MonoBehaviour
 
     public void EndTurn()
     {
-        if (!CanPlayerAct() || !TutorialAllowsEnd())
+        if (!CanPlayerAct() || !TutorialAllowsEnd() || CompassPending)
         {
             return;
         }
@@ -362,6 +362,7 @@ public partial class BagController : MonoBehaviour
         TutorialTurnEnded();
         combat.playerWeakTurns=Mathf.Max(0,combat.playerWeakTurns-1);
         UpdatePlayerStatusUI();
+        combat.selectedCatalyst=null;
         isEnemyTurn = true;
         RefreshHandUI();
         StartCoroutine(EnemyTurnRoutine());
@@ -532,9 +533,9 @@ public partial class BagController : MonoBehaviour
     // 4. 물약 제조와 사용
     private bool CanCraftPotion()
     {
-        if (!CanPlayerAct() || preparedPotion != null || !TutorialAllowsCraft()) return false;
+        if (!CanPlayerAct() || preparedPotion != null || !TutorialAllowsCraft() || CompassPending) return false;
         PotionData potion = PotionRecipes.Create(cauldronTokens);
-        return potion != null && playerHP > potion.healthCost;
+        return potion != null && playerHP > potion.healthCost && CanUseSelectedCatalyst(potion);
     }
 
     // 물약을 제조한 뒤 대상에게 날려 보낸다.
@@ -572,6 +573,7 @@ public partial class BagController : MonoBehaviour
         projectileImage.preserveAspect = true;
 
         preparedPotion = PotionRecipes.Create(cauldronTokens);
+        CommitCatalyst();
         preparedRefundIngredient = RelicCatalog.MatchingRefundIngredient(cauldronTokens);
         GameAudioPlayer.Emit(GameSfx.Craft);
         TutorialCrafted();
@@ -652,7 +654,7 @@ public partial class BagController : MonoBehaviour
     private void UsePreparedPotion(PotionTarget target)
     {
         if (!CanPlayerAct() || preparedPotion == null || preparedPotion.target != target) return;
-        PotionData potion = RelicCatalog.Enhance(PotionEffects.WithAfterheat(preparedPotion, hasAfterheat), GameSession.CurrentSave?.forestRun);
+        PotionData potion = EffectivePotion(preparedPotion,pendingCatalyst);
         if (playerHP <= potion.healthCost) return;
 
         if (hasAfterheat)
@@ -677,6 +679,7 @@ public partial class BagController : MonoBehaviour
         }
 
         preparedPotion = null;
+        pendingCatalyst=null;
         preparedPotionButton.SetActive(false);
         RefreshHandUI();
         CheckBattleEnd();
@@ -797,6 +800,7 @@ public partial class BagController : MonoBehaviour
 
     public bool TryCloseBattleMenu()
     {
+        if(CompassModalOpen){DismissCompassChoice();return true;}
         if (RelicCollectionUI.AnyOpen) { RelicCollectionUI.Current.Close(); return true; }
         if (battleHud != null && battleHud.IsPanelOpen)
         {
@@ -1083,9 +1087,10 @@ public partial class BagController : MonoBehaviour
     // 8. 표시용 물약 설명과 재료 색상
     private string GetPotionDescription(PotionData potion)
     {
-        PotionData effective = RelicCatalog.Enhance(PotionEffects.WithAfterheat(potion, hasAfterheat), GameSession.CurrentSave?.forestRun);
+        PotionData effective = EffectivePotion(potion,CanUseSelectedCatalyst(potion)?combat.selectedCatalyst:null);
         if (effective != null) { effective.damage = EnemyPatterns.HitDamage(effective.damage, combat.playerWeakTurns); effective.piercingDamage = EnemyPatterns.HitDamage(effective.piercingDamage, combat.playerWeakTurns); }
         string description = PotionEffects.Describe(effective);
+        if(!string.IsNullOrEmpty(combat.selectedCatalyst))description+="\n<color=#FFD166>"+(CanUseSelectedCatalyst(potion)?CatalystCatalog.Find(combat.selectedCatalyst).name:"촉매제 적용 불가")+"</color>";
         if (effective == null) return description;
 
         if ((potion.damage > 0 || potion.piercingDamage > 0) && combat.playerWeakTurns > 0) description += "\n약화 "+combat.playerWeakTurns+"턴 · 기본·관통 피해 25% 감소";

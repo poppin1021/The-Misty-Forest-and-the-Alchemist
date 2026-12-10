@@ -58,7 +58,7 @@ public class TutorialDirector : MonoBehaviour
             bool next=s!=2&&s!=3&&s!=7;
             RectTransform focus=s==0?shop.TutorialList:s<=3?shop.TutorialPlus(s==3?1:0):s==4?shop.TutorialCoins:s==5?shop.TutorialNews:s==6?shop.TutorialCard(0):shop.TutorialDepart;
             var selected=CurrentGuide;if(selected!=guide)guide.Hide();else if(shopFreeGuide!=null)shopFreeGuide.Hide();
-            selected.Show(shopPages[s],"상점 "+(s==0?1:s)+" / 7",focus,next,true,true,s==7?shop.TutorialPrompt:null);
+            selected.Show(shopPages[s],"상점 "+(s==0?1:s)+" / 7",focus,next,true,true,s==7?shop.TutorialPrompt:null,shade:s!=7,showSkip:s!=7);
         }
         else
         {
@@ -111,7 +111,7 @@ public class TutorialDirector : MonoBehaviour
     }
     private void Skip()
     {
-        if(IsLeaving)return;
+        if(IsLeaving||shop!=null&&GameSession.CurrentSave?.tutorial?.shopStep>=TutorialFlow.ShopFreeStep)return;
         var next=ForestJourney.Copy(GameSession.CurrentSave);
         if(shop!=null)
         {

@@ -3,6 +3,22 @@
 public partial class BagController
 {
     private bool isCompassChoosing;
+    public bool CompassPending=>turnNumber==1&&!combat.compassChoiceUsed&&!isBattleOver
+        &&RelicCatalog.Has(GameSession.CurrentSave?.forestRun,"scout_compass")&&remainingTokens.Count>0;
+    public bool CompassModalOpen=>isCompassChoosing&&isChoosingToken&&tokenChoiceUI!=null&&tokenChoiceUI.IsOpen;
+    public bool CanEndTurnNow=>CanDragTokens()&&TutorialAllowsEnd()&&!CompassPending;
+    public bool DismissCompassChoice()
+    {
+        if(!CompassModalOpen)return false;
+        tokenChoiceUI.Hide();isChoosingToken=false;
+        UnityEngine.EventSystems.EventSystem.current?.SetSelectedGameObject(null);
+        RefreshHandUI();return true;
+    }
+    public bool ReopenCompassChoice()
+    {
+        if(!CompassPending||!CanOpenBattleMenu())return false;
+        BeginCompassChoice();return CompassModalOpen;
+    }
     private string preparedRefundIngredient;
     private void ReturnCraftedIngredient()
     {
@@ -23,7 +39,7 @@ public partial class BagController
         combat.relicChoiceVersion=1;
         if(remainingTokens.Count==0){combat.compassChoiceUsed=true;return;}
         isChoosingToken=true;isCompassChoosing=true;CloseBagPanel();
-        if(tokenChoiceUI.Show(remainingTokens,GetTokenSprite,CompleteCompassChoice,"길잡이 나침반","가방에 남은 재료 중 원하는 1개를 골라 손으로 가져오세요.")){
+        if(tokenChoiceUI.Show(remainingTokens,GetTokenSprite,CompleteCompassChoice,"길잡이 나침반","재료 1개 선택 · 창을 닫아 손패를 볼 수 있습니다.")){
             if(battleHud!=null)battleHud.ShowProgress("길잡이 나침반 · 가져올 재료 선택");
         }else{isChoosingToken=false;isCompassChoosing=false;combat.compassChoiceUsed=true;}
         RefreshHandUI();

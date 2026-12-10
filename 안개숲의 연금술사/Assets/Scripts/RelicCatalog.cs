@@ -82,7 +82,7 @@ public static class RelicCatalog
     }
     public static void EnsureReward(ForestRunData run)
     {
-        if(run?.phase==ForestPhase.Reward&&run.activePath?.kind==ForestNodeKind.Elite&&!run.relicReward)
+        if(run?.phase==ForestPhase.Reward&&run.activePath?.kind==ForestNodeKind.Elite&&!run.relicReward&&!run.catalystReward)
         {run.relicReward=true;run.offers=Offers(run);}
     }
 }

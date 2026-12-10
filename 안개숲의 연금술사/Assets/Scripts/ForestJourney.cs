@@ -22,6 +22,7 @@ public class ForestPath
     public string enemyId;
     public string eventId;
     public bool eventBattle;
+    public bool guaranteedMerchant;
     public float mapY = .5f;
     public int[] nextNodeIds = new int[0];
 }
@@ -61,6 +62,9 @@ public class ForestRunData
     public string siteResult;
     public int lastVictoryHeal;
     public int shopStockVersion;
+    public int catalystShopVersion;
+    public string[] catalysts = new string[0], equippedCatalysts = new string[0];
+    public bool firstCatalystRewardOffered, catalystBonusPending, catalystReward;
     public RunDifficulty difficulty;
     public int difficultyVersion;
 }
@@ -70,8 +74,8 @@ public static class ForestJourney
 {
     public const string Scene = "Exploration";
     public const string BattleScene = "BattleTest";
-    public const int Rounds = 8;
-    public static int RoundsFor(ForestRunData run) => run == null ? Rounds : run.totalRounds > 0 ? run.totalRounds : run.version >= 2 ? Rounds : 7;
+    public const int Rounds = 10;
+    public static int RoundsFor(ForestRunData run) => run == null ? Rounds : run.totalRounds > 0 ? run.totalRounds : run.version >= 4 ? Rounds : run.version >= 2 ? 8 : 7;
     public const int RestPercent = 30;
     public static bool HasRun(GameSaveData d) => d?.forestRun != null && d.forestRun.initialized;
     public static bool IsBattle(ForestPath p) => p != null && p.round > 0 &&
@@ -83,7 +87,7 @@ public static class ForestJourney
     public static void Start(GameSaveData d, int seed)
     {
         DifficultyRules.SetNew(d,DifficultyRules.ModeOf(d));
-        d.forestRun = new ForestRunData { initialized = true, version = 3, totalRounds = 8, seed = seed, phase = ForestPhase.Paths, difficulty=d.difficulty,difficultyVersion=1 };
+        d.forestRun = new ForestRunData { initialized = true, version = 5, totalRounds = Rounds, seed = seed, phase = ForestPhase.Paths, difficulty=d.difficulty,difficultyVersion=1 };
         d.forestRun.paths = MakePaths(d.forestRun);
         d.sceneName = Scene;
         ClearCombat(d);
@@ -222,6 +226,7 @@ public static class ForestJourney
         d.sceneName = Scene; ClearCombat(d);
         if (r.activePath.kind == ForestNodeKind.Boss)
         { Finish(d, "마기에 잠식된 안개뿔 사슴을 물리쳤습니다."); return true; }
+        CatalystCatalog.PrepareBonus(r);
         r.phase = ForestPhase.Reward;
         r.offers = MakeOffers(r);
         if (r.activePath.kind == ForestNodeKind.Elite)
@@ -237,6 +242,12 @@ public static class ForestJourney
         ForestRunData r = d?.forestRun;
         if (r == null || r.phase != ForestPhase.Reward) return false;
         if (index < -1 || (index >= 0 && (r.offers == null || index >= r.offers.Length))) return false;
+        if (r.catalystReward)
+        {
+            string result="촉매제를 받지 않고 이동";
+            if(index>=0){string id=r.offers[index];if(!CatalystCatalog.Gain(d,id))return false;result=CatalystCatalog.Find(id).name+" 획득";}
+            Finish(d,result);return true;
+        }
         RelicCatalog.EnsureReward(r);
         string outcome = r.relicReward ? "유물을 받지 않고 이동" : "재료를 받지 않고 이동";
         if (index >= 0)
@@ -249,6 +260,7 @@ public static class ForestJourney
             }
             else { int count = RewardAmount(r.offers[index]); for(int n=0;n<count;n++) Add(d, r.offers[index]); outcome = IngredientCatalog.DisplayName(r.offers[index]) + " " + count + "개 획득"; }
         }
+        if(CatalystCatalog.ShowBonus(r)){r.siteResult=outcome;return true;}
         Finish(d, outcome); return true;
     }
 
@@ -264,7 +276,8 @@ public static class ForestJourney
             || r.bought[index]) return false;
         int cost = ForestMerchant.Price(d, index);
         if (d.coins < cost) return false;
-        if (index >= 3) { if (!RelicCatalog.Gain(d, r.offers[index])) return false; }
+        if (CatalystCatalog.Find(r.offers[index])!=null) { if(!CatalystCatalog.Gain(d,r.offers[index]))return false; }
+        else if (index >= 3) { if (!RelicCatalog.Gain(d, r.offers[index])) return false; }
         else Add(d, r.offers[index]);
         d.coins -= cost; r.bought[index] = true; return true;
     }
@@ -314,6 +327,8 @@ public static class ForestJourney
     private static void Finish(GameSaveData d, string outcome)
     {
         ForestRunData r = d.forestRun;
+        if(r.catalystReward&&!string.IsNullOrEmpty(r.siteResult))outcome=r.siteResult+" · "+outcome;
+        r.catalystReward=r.catalystBonusPending=false;
         if (r.activePath.eventBattle && r.eventState != null) outcome = "나무 구멍에서 기습 전투 발생 · 승리\n" + outcome;
         var visits = new List<ForestVisit>(r.visits ?? new ForestVisit[0]);
         visits.Add(new ForestVisit { nodeId = r.activePath.id, round = r.activePath.round, title = r.activePath.title, kind = r.activePath.kind, outcome = outcome, eventId = r.activePath.eventId });
