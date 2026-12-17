@@ -5161,19 +5161,19 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.81960785, g: 0.85882354, b: 0.8745098, a: 1}
-    m_PressedColor: {r: 0.5882353, g: 0.64705884, b: 0.6745098, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_DisabledColor: {r: 0.40392157, g: 0.41568628, b: 0.4392157, a: 0.5882353}
+    m_NormalColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.96, b: 0.75, a: 1}
+    m_PressedColor: {r: 0.86, g: 0.78, b: 0.60, a: 1}
+    m_SelectedColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.68}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_PressedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_SelectedSprite: {fileID: -6937262021703395483, guid: 751ebff291f96ef4792c6d536e91c9d7, type: 3}
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -7197,19 +7197,19 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.81960785, g: 0.85882354, b: 0.8745098, a: 1}
-    m_PressedColor: {r: 0.5882353, g: 0.64705884, b: 0.6745098, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_DisabledColor: {r: 0.40392157, g: 0.41568628, b: 0.4392157, a: 0.5882353}
+    m_NormalColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.96, b: 0.75, a: 1}
+    m_PressedColor: {r: 0.86, g: 0.78, b: 0.60, a: 1}
+    m_SelectedColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.68}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_PressedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_SelectedSprite: {fileID: -6937262021703395483, guid: 751ebff291f96ef4792c6d536e91c9d7, type: 3}
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
@@ -7953,19 +7953,19 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 2
+  m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.81960785, g: 0.85882354, b: 0.8745098, a: 1}
-    m_PressedColor: {r: 0.5882353, g: 0.64705884, b: 0.6745098, a: 1}
-    m_SelectedColor: {r: 1, g: 1, b: 1, a: 1}
-    m_DisabledColor: {r: 0.40392157, g: 0.41568628, b: 0.4392157, a: 0.5882353}
+    m_NormalColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.96, b: 0.75, a: 1}
+    m_PressedColor: {r: 0.86, g: 0.78, b: 0.60, a: 1}
+    m_SelectedColor: {r: 0.84, g: 0.84, b: 0.84, a: 1}
+    m_DisabledColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.68}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
-    m_HighlightedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_PressedSprite: {fileID: 2038952285875453536, guid: 81c9068d69b63644ca95c36a4ab21a46, type: 3}
-    m_SelectedSprite: {fileID: -6937262021703395483, guid: 751ebff291f96ef4792c6d536e91c9d7, type: 3}
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
