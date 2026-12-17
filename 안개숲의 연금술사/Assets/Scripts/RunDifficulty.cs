@@ -43,33 +43,76 @@ public static class DifficultyRules
     }
 }
 
-// 슬롯 삭제와 사망에도 유지하는 노말 클리어 이력이다.
+// 슬롯 삭제와 사망에도 유지하는 난이도 해금 기록이다.
 public static class DifficultyProgress
 {
-    [Serializable]private class Record{public bool normalCleared;}
+    [Serializable]
+    private class Record
+    {
+        public bool normalCleared;
+        public bool hardUnlocked;
+    }
+
     public static string FilePath=>Path.Combine(Path.GetDirectoryName(GameSettings.FilePath),"difficulty_progress.json");
-    private static bool? cached;
+    private static Record cached;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]static void Reset(){cached=null;}
     public static bool IsNormalClear(GameSaveData data)=>data!=null&&!RunLifecycle.HasEnded(data)&&data.playerHP>0
         &&DifficultyRules.ModeOf(data)==RunDifficulty.Normal&&ForestJourney.HasRun(data)
         &&data.forestRun.phase==ForestPhase.Cleared&&data.forestRun.completedRounds>=ForestJourney.RoundsFor(data.forestRun);
     public static bool HardUnlocked
     {
-        get{
-            if(cached.HasValue)return cached.Value;bool unlocked=false;
-            try{if(File.Exists(FilePath))unlocked=JsonUtility.FromJson<Record>(File.ReadAllText(FilePath))?.normalCleared??false;}
-            catch(Exception e){Debug.LogWarning("난이도 해금 기록을 확인하지 못했습니다: "+e.Message);}
-            cached=unlocked;
-            if(!unlocked)for(int i=1;i<=3;i++)if(IsNormalClear(SaveSystem.Load(i))){cached=true;Store();break;}
-            return cached.Value;
+        get
+        {
+            var record = Load();
+            return record.normalCleared || record.hardUnlocked;
         }
     }
-    public static void RecordClear(GameSaveData data){if(!IsNormalClear(data))return;cached=true;Store();}
-    static void Store()
+
+    public static void UnlockHard()
+    {
+        var record = Load();
+        if (record.normalCleared) return;
+        record.hardUnlocked = true;
+        Store(record);
+    }
+
+    public static void RecordClear(GameSaveData data)
+    {
+        if (!IsNormalClear(data)) return;
+        var record = Load();
+        record.normalCleared = true;
+        Store(record);
+    }
+
+    private static Record Load()
+    {
+        if (cached != null) return cached;
+        try
+        {
+            if (File.Exists(FilePath)) cached = JsonUtility.FromJson<Record>(File.ReadAllText(FilePath));
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("난이도 해금 기록을 확인하지 못했습니다: " + e.Message);
+        }
+
+        cached ??= new Record();
+        if (cached.normalCleared || cached.hardUnlocked) return cached;
+        for (int slot = 1; slot <= 3; slot++)
+        {
+            if (!IsNormalClear(SaveSystem.Load(slot))) continue;
+            cached.normalCleared = true;
+            Store(cached);
+            break;
+        }
+        return cached;
+    }
+
+    private static void Store(Record record)
     {
         string temp=FilePath+".tmp";
         try{
-            Directory.CreateDirectory(Path.GetDirectoryName(FilePath));File.WriteAllText(temp,JsonUtility.ToJson(new Record{normalCleared=true}));
+            Directory.CreateDirectory(Path.GetDirectoryName(FilePath));File.WriteAllText(temp,JsonUtility.ToJson(record));
             if(File.Exists(FilePath)){File.Copy(temp,FilePath,true);File.Delete(temp);}else File.Move(temp,FilePath);
         }catch(Exception e){Debug.LogWarning("난이도 해금 기록을 저장하지 못했습니다: "+e.Message);}
     }

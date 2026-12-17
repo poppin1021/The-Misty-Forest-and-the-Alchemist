@@ -155,6 +155,7 @@ public partial class BagController : MonoBehaviour
         if (ForestJourney.IsActiveBattle(data))
         {
             ForestPath path = data.forestRun.activePath;
+            ForestBalance.UpdateSavedTigerHealth(data, path);
             enemyMaxHP = path.enemyHP;
             enemyAttackDamage = path.enemyAttack;
             battleAreaName = "안개숲 · " + path.round + " / " + ForestJourney.RoundsFor(data.forestRun);
@@ -1036,7 +1037,7 @@ public partial class BagController : MonoBehaviour
 
         EnemyActionPlan action = GetEnemyActionPlan();
         var preview = EnemyAttackPreview.Calculate(action, enemyWeakTurns, playerArmor);
-        bool poisonedOut = combat.playerBleed >= playerHP;
+        bool poisonedOut = PotionEffects.CalculateBleedDamage(combat.playerBleed) >= playerHP;
         if (enemyIntentUI != null)
         {
             var nextState = combat.Copy(); nextState.step++;

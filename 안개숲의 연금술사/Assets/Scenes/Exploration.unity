@@ -58845,7 +58845,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1259865426
 RectTransform:
   m_ObjectHideFlags: 0
@@ -84928,6 +84928,7 @@ MonoBehaviour:
   pauseWindow: {fileID: 1682328971}
   settingsUI: {fileID: 1987814419}
   exploration: {fileID: 148462847}
+  preparation: {fileID: 0}
 --- !u!4 &1684199125
 Transform:
   m_ObjectHideFlags: 0
@@ -86175,7 +86176,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 38, y: -18}
+  m_SizeDelta: {x: 30, y: 43}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1710788786
 MonoBehaviour:

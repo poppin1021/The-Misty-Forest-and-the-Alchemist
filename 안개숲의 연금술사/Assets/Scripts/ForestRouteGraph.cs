@@ -32,7 +32,10 @@ public static class ForestRouteGraph
                     guaranteedMerchant=shopColumn&&lane==count/2,
                     enemyHP=24+round*4+lane*3,enemyAttack=5+round,coinReward=10+round*2,
                     mapY=.5f+(lane-(count-1)/2f)*.27f+(count==1?0f:(float)(random.NextDouble()-.5)*.035f)};
-                ForestJourney.DescribePath(node,lane);ForestBalance.Apply(node,DifficultyRules.ModeOf(run));ForestEnemyCatalog.Assign(node,run.seed);nodes.Add(node);
+                ForestJourney.DescribePath(node,lane);
+                ForestEnemyCatalog.AssignForEntry(node,run);
+                ForestBalance.Apply(node,DifficultyRules.ModeOf(run));
+                nodes.Add(node);
             }
         }
         run.totalRounds=total;run.mapNodes=nodes.ToArray();Connect(run,random,false);ForestEvents.Upgrade(run);
@@ -46,7 +49,8 @@ public static class ForestRouteGraph
         var nodes=new List<ForestPath>();
         for(int round=1;round<=7;round++)
         {
-            var temp=new ForestRunData{seed=run.seed,completedRounds=round-1,visits=new ForestVisit[round-1]};
+            var temp=new ForestRunData{seed=run.seed,completedRounds=round-1,visits=new ForestVisit[round-1],
+                difficulty=run.difficulty,difficultyVersion=run.difficultyVersion};
             var column=ForestJourney.MakeLegacyPaths(temp);
             if(run.phase==ForestPhase.Paths&&round==run.completedRounds+1&&run.paths!=null&&run.paths.Length>0)column=run.paths;
             for(int i=0;i<column.Length;i++)

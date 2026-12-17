@@ -16,14 +16,9 @@ public partial class BagController
     private void RestoreCombatRules(GameSaveData data)
     {
         CatalystCatalog.Normalize(GameSession.CurrentSave?.forestRun);
-        combat=data.combatState!=null&&data.combatState.initialized?data.combatState.Copy():CombatState.New(data.turnNumber);
-        if(data.combatState==null||!data.combatState.initialized)
-        {
-            if(CurrentEnemyId()=="wolf")combat.strength=(combat.actionsCompleted/3)*EnemyPatterns.WolfGrowth;
-            if(CurrentEnemyId()=="roe"&&combat.step%3==2)combat.nextAttackBonus=EnemyPatterns.RoeBonus;
-            if(CurrentEnemyId()=="stag"&&combat.step%4==2)combat.nextAttackBonus=EnemyPatterns.BossBonus;
-            if(enemyPoisonStacks>0)combat.poisonTurns=EnemyPatterns.PoisonDuration;
-        }
+        bool hasSavedCombat = data.combatState != null && data.combatState.initialized;
+        combat = hasSavedCombat ? data.combatState.Copy() : EnemyPatterns.StateForTurn(CurrentEnemyId(), data.turnNumber);
+        if (!hasSavedCombat && enemyPoisonStacks > 0) combat.poisonTurns = EnemyPatterns.PoisonDuration;
         if(combat.statusDurationVersion==0){combat.playerWeakTurns=Mathf.Max(0,combat.playerWeakPotions);combat.playerWeakPotions=0;combat.statusDurationVersion=1;}
         // 이전 버전의 첫 턴 저장은 이미 무작위 추가 추출을 받았으므로 다시 선택하지 않는다.
         if(combat.relicChoiceVersion==0){combat.compassChoiceUsed=turnNumber>1||hasDrawn;combat.relicChoiceVersion=1;}
@@ -43,7 +38,7 @@ public partial class BagController
     {
         if(combat.playerBleed>0)
         {
-            int damage=combat.playerBleed--;playerHP=Mathf.Max(0,playerHP-damage);
+            int damage=PotionEffects.CalculateBleedDamage(combat.playerBleed);combat.playerBleed--;playerHP=Mathf.Max(0,playerHP-damage);
             ShowCombatFeedback(playerTarget,"-"+damage+" 출혈",CombatFeedbackKind.Damage);
             if(combatFeedback!=null)combatFeedback.FlashPlayerDamage();
             UpdatePlayerStatusUI();if(CheckBattleEnd())yield break;
@@ -73,8 +68,9 @@ public partial class BagController
             {
                 int damage=EnemyPatterns.HitDamage(raw,enemyWeakTurns);
                 int blocked=Mathf.Min(playerArmor,damage);playerArmor-=blocked;int hpDamage=damage-blocked;
+                int bleed = action.BleedForHit(hpDamage, healthLost);
                 total+=damage;healthLost+=hpDamage;playerHP=Mathf.Max(0,playerHP-hpDamage);
-                if(hpDamage>0&&action.bleed>0)combat.playerBleed+=action.bleed;
+                if(bleed>0)combat.playerBleed=PotionEffects.AddStatusDuration(combat.playerBleed,bleed);
                 if(blocked>0)ShowCombatFeedback(playerTarget,blocked+" 방어",CombatFeedbackKind.Armor);
                 if(hpDamage>0)
                 {
@@ -188,13 +184,13 @@ public partial class BagController
     {
         var a=GetEnemyActionPlan();var p=EnemyAttackPreview.Calculate(a,enemyWeakTurns,playerArmor);
         var text=new StringBuilder(a.name+(p.hits.Length>0?" "+p.DamageText():""));
-        if(combat.playerBleed>=playerHP){text.Append("\n턴 종료의 출혈 피해로 쓰러질 예정입니다.");return text.ToString();}
+        if(PotionEffects.CalculateBleedDamage(combat.playerBleed)>=playerHP){text.Append("\n턴 종료의 출혈 피해로 쓰러질 예정입니다.");return text.ToString();}
         if(p.hits.Length>0){text.Append("\n이 적은 "+p.hits[0]+"의 피해로 "+(p.hits.Length>1?p.hits.Length+"번 ":"")+"공격하려고 합니다.");}
         if(a.shield>0)text.Append("\n방어도를 "+a.shield+" 얻으려고 합니다.");
         if(a.strengthGain>0)text.Append("\n힘을 "+a.strengthGain+" 얻으려고 합니다.");
         if(a.nextBonus>0)text.Append("\n다음 공격 강화 "+a.nextBonus+"을 얻으려고 합니다.");
         if(a.weakTurns>0)text.Append("\n플레이어에게 약화 "+a.weakTurns+"을 부여하려고 합니다.");
-        if(a.bleed>0)text.Append("\n체력에 피해를 주면 출혈 "+a.bleed+"을 부여합니다.");
+        if(a.bleed>0)text.Append("\n체력에 피해를 주면 "+(a.bleedOncePerAction?"이 행동에 한 번만 ":"")+"출혈 "+a.bleed+"턴을 부여합니다.");
         if(a.corrupt)text.Append("\n오염 1을 부여해 손패 재료 1개를 돌진이 끝날 때까지 사용할 수 없게 합니다.");
         if(a.charge)text.Append("\n이 공격을 온전히 방어하면 다음 턴에 그로기 상태가 됩니다.");
         if(a.stagger)text.Append("\n이번 턴에는 행동하지 못하고 취약이 걸려 있습니다.");
@@ -219,7 +215,7 @@ public partial class BagController
             case CombatMark.Poison:return "중독 "+value+"\n적 턴이 끝날 때마다 피해를 "+RelicCatalog.PoisonDamage(GameSession.CurrentSave?.forestRun)+" 받습니다. "+value+"턴 동안 유지됩니다.";
             case CombatMark.Burn:return "화상 "+value+"\n내 턴 종료 시 화상 피해를 "+value+" 받고 수치가 1 감소합니다. 방어도로 막을 수 있습니다.";
             case CombatMark.Vulnerable:id="STA-E07";break;
-            case CombatMark.Bleed:return "출혈 "+value+"\n내 턴 종료 시 방어도를 무시하는 피해를 "+value+" 받고 수치가 1 감소합니다.";
+            case CombatMark.Bleed:return "출혈 "+value+"\n내 턴 종료 시 방어도를 무시하는 피해를 "+PotionEffects.BleedDamagePerTurn+" 받습니다. "+value+"턴 동안 유지됩니다.";
             case CombatMark.Corruption:return "오염 "+value+"\n표시된 손패 재료 "+value+"개를 돌진이 끝날 때까지 사용할 수 없습니다.";
             case CombatMark.Afterheat:id="STA-P04";break;
             default:return "";

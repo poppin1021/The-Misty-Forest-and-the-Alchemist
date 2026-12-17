@@ -228,7 +228,7 @@ public class ForestExplorationUI : MonoBehaviour
     public void Refresh()
     {
         ForestRunData r = Data.forestRun;
-        ForestEvents.Upgrade(r); RelicCatalog.EnsureReward(r);
+        ForestEvents.Upgrade(r); RelicCatalog.EnsureReward(r); ForestJourney.EnsureMaterialRewards(r);
         if (merchantUI != null) merchantUI.Hide();
         if (relicRewards != null) relicRewards.Hide();
         if (materialRewards != null) materialRewards.Hide();

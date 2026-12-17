@@ -24,6 +24,12 @@ public class TitleMenuController : MonoBehaviour
         saveSlotPanel.SetActive(true);
     }
 
+    public void UnlockHardFromTitle()
+    {
+        if (titlePanel.activeInHierarchy && !SceneTransition.IsTransitioning)
+            DifficultyProgress.UnlockHard();
+    }
+
     public void QuitGame()
     {
         Debug.Log("게임 종료 요청");

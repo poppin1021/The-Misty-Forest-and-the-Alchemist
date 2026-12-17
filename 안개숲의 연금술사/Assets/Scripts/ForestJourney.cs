@@ -146,7 +146,7 @@ public static class ForestJourney
                 enemyAttack = 5 + round, coinReward = 10 + round * 2
             };
             DescribePath(p, i);
-            ForestEnemyCatalog.Assign(p, run.seed);
+            ForestEnemyCatalog.AssignForEntry(p, run);
             result[i] = p;
         }
         // 장소가 저장되기 전 한 번만 순서를 정한다. 불러올 때는 저장된 배열을 사용한다.
@@ -186,9 +186,9 @@ public static class ForestJourney
         if (!ForestRouteGraph.CanChoose(r, pathId)) return false;
         ForestPath p = Array.Find(r.mapNodes, x => x != null && x.id == pathId);
         if (p == null) return false;
-        // 이미 진행 중인 전투는 보존하고, 새로 입장하는 전투에 최신 수치를 적용한다.
+        // 새로 입장하는 전투에 최신 적 배정과 수치를 적용한다.
+        ForestEnemyCatalog.AssignForEntry(p, r);
         if (IsBattle(p)) ForestBalance.Apply(p,DifficultyRules.ModeOf(r));
-        ForestEnemyCatalog.Assign(p, r.seed);
         r.activePath = p; r.phase = ForestPhase.Encounter; r.battleEntryHP = d.playerHP;
         r.offers = MakeOffers(r); r.bought = new bool[r.offers.Length];
         if (p.kind == ForestNodeKind.Merchant) ForestMerchant.Prepare(d);
@@ -204,12 +204,23 @@ public static class ForestJourney
     private static string[] MakeOffers(ForestRunData r)
     {
         var random = new System.Random(unchecked(r.seed + r.activePath.id * 19349663));
-        string first = r.activePath.ingredient;
+        string first = IngredientCatalog.Normalize(r.activePath.ingredient);
         if (!IngredientCatalog.IsBase(first)) first = "홍등열매";
         var others = Array.FindAll(IngredientCatalog.BaseIngredients, item => item != first);
         string second = others[random.Next(others.Length)];
-        string additive = IngredientCatalog.Additives[random.Next(IngredientCatalog.Additives.Length)];
+        var remaining = Array.FindAll(IngredientCatalog.Additives, item => item != first && item != second);
+        string additive = remaining[random.Next(remaining.Length)];
         return new[] { first, second, additive };
+    }
+
+    // 저장된 중복 후보만 수정하고 정상적인 보상은 유지한다.
+    public static void EnsureMaterialRewards(ForestRunData run)
+    {
+        if(run==null||run.phase!=ForestPhase.Reward||run.activePath==null||run.relicReward||run.catalystReward)return;
+        var seen=new HashSet<string>();bool valid=run.offers!=null&&run.offers.Length==3;
+        if(valid)foreach(string item in run.offers)
+            if(!IngredientCatalog.IsIngredient(item)||!seen.Add(IngredientCatalog.Normalize(item))){valid=false;break;}
+        if(!valid)run.offers=MakeOffers(run);
     }
 
     public static bool CompleteBattle(GameSaveData d, int hp)
@@ -226,7 +237,12 @@ public static class ForestJourney
         r.statistics.battlesWon++; if (r.activePath.kind == ForestNodeKind.Elite) r.statistics.eliteWins++;
         d.sceneName = Scene; ClearCombat(d);
         if (r.activePath.kind == ForestNodeKind.Boss)
-        { Finish(d, "마기에 잠식된 안개뿔 사슴을 물리쳤습니다."); return true; }
+        {
+            string id = ForestEnemyCatalog.Resolve(r.activePath, r.seed);
+            string name = id == "stag" ? "마기에 잠식된 안개뿔 사슴" : ForestEnemyCatalog.Name(id);
+            Finish(d, name + "을 물리쳤습니다.");
+            return true;
+        }
         CatalystCatalog.PrepareBonus(r);
         r.phase = ForestPhase.Reward;
         r.offers = MakeOffers(r);
@@ -243,6 +259,7 @@ public static class ForestJourney
     {
         ForestRunData r = d?.forestRun;
         if (r == null || r.phase != ForestPhase.Reward) return false;
+        RelicCatalog.EnsureReward(r);EnsureMaterialRewards(r);
         if (index < -1 || (index >= 0 && (r.offers == null || index >= r.offers.Length))) return false;
         if (r.catalystReward)
         {
@@ -250,7 +267,6 @@ public static class ForestJourney
             if(index>=0){string id=r.offers[index];if(!CatalystCatalog.Gain(d,id,replaceCatalyst))return false;result=CatalystCatalog.Find(id).name+" 획득";}
             Finish(d,result);return true;
         }
-        RelicCatalog.EnsureReward(r);
         string outcome = r.relicReward ? "유물을 받지 않고 이동" : "재료를 받지 않고 이동";
         if (index >= 0)
         {

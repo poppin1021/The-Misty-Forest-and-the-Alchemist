@@ -15,7 +15,7 @@ public class CombatState
     public bool bossGuarded;
     public bool corruptNextHand;
     public int lockedHandIndex = -1;
-    public int playerBleed;
+    public int playerBleed; // 출혈의 남은 턴 수. 구형 저장 필드 이름은 유지한다.
     [HideInInspector] public int playerWeakPotions; // 구형 저장의 횟수 값
     public int playerWeakTurns;
     public int statusDurationVersion;

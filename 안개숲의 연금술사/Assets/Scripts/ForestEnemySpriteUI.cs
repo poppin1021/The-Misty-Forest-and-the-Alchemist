@@ -7,12 +7,19 @@ using UnityEngine.UI;
 public class ForestEnemySpriteUI : MonoBehaviour
 {
     [Serializable]
-    public class Entry { public string id; public Sprite sprite; }
+    public class Entry
+    {
+        public string id;
+        public Sprite sprite;
+        [Tooltip("0이면 씬에 설정한 원래 크기를 사용합니다.")]
+        public Vector2 size;
+    }
     [SerializeField] private Entry[] monsterSprites;
     [SerializeField] private bool alignFeet = true;
     [Header("BattleTest 씬을 직접 재생할 때")]
     [SerializeField] private bool randomizePreview = true;
     [SerializeField] private string previewId = "roe";
+    private Vector2? defaultSize;
     public string CurrentId { get; private set; }
 
     public void Apply(GameSaveData data)
@@ -31,16 +38,29 @@ public class ForestEnemySpriteUI : MonoBehaviour
     {
         id = ForestEnemyCatalog.ActiveId(id);
         var entry = Array.Find(monsterSprites ?? new Entry[0], e => e != null && e.id == id);
+        var image = GetComponent<Image>();
+        if (id == "tiger" && (entry == null || entry.sprite == null))
+        {
+            CurrentId = id;
+            image.sprite = null;
+            image.enabled = false;
+            return;
+        }
         if (entry == null || entry.sprite == null) { Debug.LogWarning("적 이미지 연결을 확인해주세요: " + id, this); return; }
         CurrentId = id;
-        var image = GetComponent<Image>(); image.sprite = entry.sprite;
+        image.enabled = true;
+        image.sprite = entry.sprite;
         image.color = Color.white; image.preserveAspect = true;
+        var rect = image.rectTransform;
+        defaultSize ??= rect.rect.size;
         if (alignFeet)
         {
-            var rect = image.rectTransform;
             var pivot = new Vector2(rect.pivot.x, 0f);
             var shift = Vector2.Scale(pivot - rect.pivot, rect.rect.size);
             rect.pivot = pivot; rect.anchoredPosition += shift;
         }
+        Vector2 size = entry.size.x > 0f && entry.size.y > 0f ? entry.size : defaultSize.Value;
+        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
     }
 }

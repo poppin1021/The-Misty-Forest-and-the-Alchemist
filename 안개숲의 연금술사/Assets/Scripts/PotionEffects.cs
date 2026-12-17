@@ -13,6 +13,8 @@ public struct PotionDamage
 public static class PotionEffects
 {
     public const int PoisonDamagePerTurn = 2;
+    public const int BleedDamagePerTurn = 3;
+    public static int CalculateBleedDamage(int remainingTurns) => remainingTurns > 0 ? BleedDamagePerTurn : 0;
     public const int PoisonExplosionPercent = 150;
     public static int GetPoisonDuration(PotionData potion) => potion == null ? 0
         : potion.poisonDuration > 0 ? potion.poisonDuration

@@ -12,12 +12,15 @@ public sealed class EnemyActionPlan
     public int weakTurns;
     public int weakPotions { get=>weakTurns;set=>weakTurns=value; } // 이전 코드 연결용
     public int bleed;
+    public bool bleedOncePerAction;
     public bool corrupt;
     public bool charge;
     public bool rage;
     public bool stagger;
     public bool IsPreparation => hits.Length==0;
     public int Total => hits.Sum();
+    public int BleedForHit(int healthDamage, int previousHealthDamage) =>
+        healthDamage > 0 && (!bleedOncePerAction || previousHealthDamage == 0) ? bleed : 0;
 }
 public sealed class EnemyAttackPreview
 {
@@ -43,9 +46,17 @@ public sealed class EnemyAttackPreview
 public static class EnemyPatterns
 {
     public const int RoeBonus=4, WolfGrowth=2, BearRage=3, BearBonus=4, BossBonus=6, PoisonDuration=3;
+    private const int TigerCycleLength = 6, TigerRoarBonus = 4, TigerStrengthGain = 2, TigerBleed = 2;
     public static int HitDamage(int raw,int weak)=>weak>0?(int)Math.Floor(Math.Max(0,raw)*.75d):Math.Max(0,raw);
     static EnemyActionPlan Hit(string name,int damage,CombatState state,int count=1)
         =>new EnemyActionPlan{name=name,hits=Enumerable.Repeat(Math.Max(1,damage+state.strength+state.nextAttackBonus),count).ToArray()};
+    private static EnemyActionPlan TigerHit(string name, int damage, CombatState state, int count = 1)
+    {
+        var action = Hit(name, damage, state, count);
+        action.bleed = TigerBleed;
+        action.bleedOncePerAction = true;
+        return action;
+    }
     public static EnemyActionPlan Build(string id,CombatState s,int baseDamage)
     {
         int scale=Math.Max(0,baseDamage-6);
@@ -66,7 +77,7 @@ public static class EnemyPatterns
             case "fox":
                 if(s.step%3==2)return new EnemyActionPlan{name="몸 숨기기",shield=8+scale,nextBonus=2,explanation="방어도와 다음 공격 피해 +2를 얻습니다. 방어도는 다음 자기 행동 시작 시 사라집니다."};
                 if(s.step%3==0)return Hit("날카로운 물기",6+scale,s);
-                a=Hit("출혈 물기",6+scale,s);a.bleed=3;a.explanation="체력에 피해를 주면 출혈 3을 추가합니다.";return a;
+                a=Hit("출혈 물기",6+scale,s);a.bleed=3;a.explanation="체력에 피해를 주면 출혈 3턴을 추가합니다.";return a;
             case "owl":
                 switch(s.step%3)
                 {
@@ -101,6 +112,16 @@ public static class EnemyPatterns
                     case 2:a=Hit("마기 돌진",baseDamage,s);a.charge=true;a.explanation="방어도로 피해를 모두 막으면 다음 플레이어 턴에 취약해지고 다음 행동은 그로기로 바뀝니다.";return a;
                     default:return s.bossGuarded?new EnemyActionPlan{name="그로기",stagger=true,explanation="완전 방어로 균형을 잃었습니다. 이번에는 행동하지 못합니다."}:Hit("추격 연타",Math.Max(1,baseDamage/2-1),s,2);
                 }
+            case "tiger":
+                switch (s.step % TigerCycleLength)
+                {
+                    case 0: return TigerHit("앞발 강타", 8, s);
+                    case 1: return TigerHit("발톱 연타", 4, s, 2);
+                    case 2: return new EnemyActionPlan { name = "위압의 포효", shield = 10, nextBonus = TigerRoarBonus };
+                    case 3: return TigerHit("도약 물어뜯기", 12, s);
+                    case 4: return TigerHit("사나운 할퀴기", 3, s, 3);
+                    default: return new EnemyActionPlan { name = "숨 고르기", shield = 8, strengthGain = TigerStrengthGain };
+                }
             case "boar":
                 switch(s.step%3)
                 {
@@ -114,11 +135,19 @@ public static class EnemyPatterns
     public static EnemyActionPlan Build(string id,CombatState state,int damage,RunDifficulty mode)
         =>DifficultyRules.ApplyDamage(Build(id,state,damage),mode);
     public static EnemyActionPlan Build(string id,int turn,int damage)
+        => Build(id, StateForTurn(id, turn), damage);
+
+    public static CombatState StateForTurn(string id, int turn)
     {
         var s=CombatState.New(turn);
         if(id=="roe"&&s.step%3==2)s.nextAttackBonus=RoeBonus;
         if(id=="stag"&&s.step%4==2)s.nextAttackBonus=BossBonus;
         if(id=="wolf")s.strength=(s.actionsCompleted/3)*WolfGrowth;
-        return Build(id,s,damage);
+        if (id == "tiger")
+        {
+            s.strength = (s.actionsCompleted / TigerCycleLength) * TigerStrengthGain;
+            if (s.step % TigerCycleLength == 3) s.nextAttackBonus = TigerRoarBonus;
+        }
+        return s;
     }
 }
